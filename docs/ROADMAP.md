@@ -4,8 +4,8 @@
 
 ## Текущая точка
 
-- **Активная ветка:** `feat/nuxt-ui-layout` (от `dev`)
-- **Текущий шаг:** Этап 2, Шаг 2.2 — написать `app/components/AppHeader.vue` (адаптивный header, навигация `Home / Projects / About / Contact`, `<UColorModeButton />`) и подключить его в `app/layouts/default.vue`.
+- **Активная ветка:** `feat/nuxt-ui-layout` (готов к merge в `dev`, далее — новая ветка под Этап 3)
+- **Текущий шаг:** Этап 3, Шаг 3.1 — подключение `@nuxtjs/i18n` (EN + UK, опционально RU) и переключатель языка в `AppHeader`.
 
 ## Этапы
 
@@ -17,13 +17,13 @@
 - [x] `AGENTS.md`, `CLAUDE.md`, `.claude/rules/{workflow,architecture,mentor-mode}.md`
 - [x] GitHub Actions CI (`.github/workflows/ci.yml`)
 
-### Этап 2. UI-система и Layout — в работе (`feat/nuxt-ui-layout`)
+### Этап 2. UI-система и Layout — готово (`feat/nuxt-ui-layout`)
 
 - [x] Подключение `@nuxt/ui` (Tailwind CSS v4, Reka UI, `@nuxt/fonts`, `@iconify-json/lucide`)
 - [x] Палитра `emerald` + `zinc` (`app/app.config.ts`) и шрифты `Inter` / `Rubik` / `JetBrains Mono` (`app/assets/css/main.css`)
 - [x] Обёртка `<UApp>` в `app/app.vue` и базовая заготовка `app/layouts/default.vue`
-- [ ] `app/components/AppHeader.vue` (навигация, `<UColorModeButton />`, мобильное меню)
-- [ ] `app/components/AppFooter.vue` и страницы-заглушки (`projects/index.vue`, `about.vue`, `contact.vue`)
+- [x] `app/components/AppHeader.vue` (навигация, `<UColorModeButton />`, мобильное меню)
+- [x] `app/components/AppFooter.vue` и страницы-заглушки (`projects/index.vue`, `about.vue`, `contact.vue`)
 
 ### Этап 3. Контент и мультиязычность
 
