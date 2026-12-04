@@ -12,5 +12,7 @@
   "bracketSameLine": false,
   "quoteProps": "as-needed",
   "singleAttributePerLine": true,
+  "tailwindStylesheet": "./app/assets/css/main.css",
+  "tailwindFunctions": ["tv"],
   "plugins": ["prettier-plugin-tailwindcss"]
 }
