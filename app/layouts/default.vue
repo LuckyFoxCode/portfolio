@@ -1,5 +1,8 @@
 <template>
   <div class="min-h-screen bg-default text-default">
-    <slot />
+    <AppHeader />
+    <UMain>
+      <slot />
+    </UMain>
   </div>
 </template>
