@@ -19,6 +19,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@nuxt/content": "^3.17.0",
     "@nuxt/eslint": "1.17.0",
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "^10.8.0",
