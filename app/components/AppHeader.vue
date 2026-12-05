@@ -1,23 +1,38 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui';
+import type { NavigationMenuItem, DropdownMenuItem } from '@nuxt/ui';
 
-const items: NavigationMenuItem[] = [
-  { label: 'Home', to: '/' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-];
+const { t, locale, locales, setLocale } = useI18n();
+const localePath = useLocalePath();
+
+const localeItems = computed<DropdownMenuItem[]>(() =>
+  locales.value.map((loc) => ({ label: loc.name, onSelect: () => setLocale(loc.code) })),
+);
+
+const items = computed<NavigationMenuItem[]>(() => [
+  { label: t('nav.home'), to: localePath('/') },
+  { label: t('nav.projects'), to: localePath('/projects') },
+  { label: t('nav.about'), to: localePath('/about') },
+  { label: t('nav.contact'), to: localePath('/contact') },
+]);
 </script>
 
 <template>
   <UHeader
-    to="/"
+    :to="localePath('/')"
     title="LuckyFoxCode"
   >
     <UNavigationMenu :items="items" />
 
     <template #right>
       <UColorModeButton />
+      <UDropdownMenu :items="localeItems">
+        <UButton
+          icon="i-lucide-globe"
+          :label="locale.toUpperCase()"
+          color="neutral"
+          variant="ghost"
+        />
+      </UDropdownMenu>
     </template>
 
     <template #body>
