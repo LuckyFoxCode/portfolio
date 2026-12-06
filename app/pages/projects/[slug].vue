@@ -35,7 +35,7 @@ if (!project.value) {
         color="neutral"
         icon="i-lucide-arrow-left"
         size="sm"
-        class="-ml-2.5 mb-8"
+        class="mb-8 -ml-2.5"
       >
         Back to projects
       </UButton>
