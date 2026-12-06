@@ -104,6 +104,17 @@ if (!project.value) {
 
       <USeparator class="my-8" />
 
+      <NuxtImg
+        v-if="project.image"
+        :src="project.image"
+        :alt="project.title"
+        width="1200"
+        height="675"
+        sizes="100vw md:768px"
+        format="webp"
+        class="mb-8 aspect-video w-full rounded-lg border border-default object-cover"
+      />
+
       <article
         class="space-y-4 text-base leading-relaxed [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:text-muted [&_p]:text-muted [&_strong]:font-semibold [&_strong]:text-default [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
       >
