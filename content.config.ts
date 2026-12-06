@@ -5,6 +5,7 @@ const projectSchema = z.object({
   description: z.string(),
   date: z.string(),
   featured: z.boolean().default(false),
+  image: z.string().optional(),
   stack: z.array(z.string()).default([]),
   repoUrl: z.string().url().optional(),
   liveUrl: z.string().url().optional(),

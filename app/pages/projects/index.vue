@@ -37,6 +37,18 @@ const { data: projects } = await useAsyncData(
       >
         <UCard class="h-full transition-colors group-hover:border-primary/50">
           <div class="flex h-full flex-col justify-between gap-4">
+            <NuxtImg
+              v-if="project.image"
+              :src="project.image"
+              :alt="project.title"
+              width="800"
+              height="450"
+              sizes="100vw md:50vw"
+              format="webp"
+              loading="lazy"
+              class="aspect-video w-full rounded-md object-cover"
+            />
+
             <div class="space-y-2">
               <div class="flex items-baseline justify-between gap-4">
                 <h2
