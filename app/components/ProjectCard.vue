@@ -35,7 +35,7 @@ const { t } = useI18n();
       <div class="space-y-4">
         <div
           v-if="props.project.image"
-          class="overflow-hidden rounded-xl border border-zinc-200/80 bg-zinc-950 dark:border-white/[0.08]"
+          class="overflow-hidden rounded-xl border border-zinc-200/90 bg-zinc-100/80 p-1 dark:border-white/[0.08] dark:bg-zinc-950/70 dark:p-0"
         >
           <NuxtImg
             :src="props.project.image"
@@ -44,7 +44,7 @@ const { t } = useI18n();
             height="450"
             sizes="100vw md:50vw"
             loading="lazy"
-            class="w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            class="w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-[1.02] dark:rounded-none"
             :class="props.highlighted ? 'aspect-video md:aspect-[21/9]' : 'aspect-video'"
           />
         </div>

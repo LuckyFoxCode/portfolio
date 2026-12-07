@@ -51,7 +51,7 @@ const approachCards = computed(() => [
     icon: 'i-lucide-git-commit-horizontal',
     title: t('home.approach.cards.growth.title'),
     description: t('home.approach.cards.growth.description'),
-    span: 'md:col-span-2 lg:col-span-1',
+    span: '',
   },
 ]);
 </script>
@@ -211,7 +211,7 @@ const approachCards = computed(() => [
         </p>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-4 md:grid-cols-3">
         <div
           v-for="card in approachCards"
           :key="card.key"

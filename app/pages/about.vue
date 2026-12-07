@@ -80,6 +80,12 @@ const timeline = computed(() => [
             {{ t('about.bento.status.body') }}
           </p>
         </div>
+
+        <div class="flex flex-wrap gap-1.5 pt-2">
+          <span class="tech-pill">Remote</span>
+          <span class="tech-pill">Ukraine · UTC+2</span>
+          <span class="tech-pill">Junior / Trainee</span>
+        </div>
       </div>
 
       <!-- Timeline (2 cols) -->
