@@ -4,8 +4,8 @@
 
 ## Текущая точка
 
-- **Активная ветка:** `feat/nuxt-image` (готов к merge в `dev`, далее — Этап 4)
-- **Текущий шаг:** Этап 4, Шаг 4.1 — Zod-схема и типы контракта в `shared/` (+ unit-тесты в `tests/` с покрытием >= 90%).
+- **Активная ветка:** `feat/contact-form` (готов к merge в `dev`, далее — Этап 5)
+- **Текущий шаг:** Этап 5, Шаг 5.1 — GSAP (`timeline`, `ScrollTrigger`, `gsap.context()`).
 
 ## Этапы
 
@@ -31,11 +31,11 @@
 - [x] `@nuxt/content` — схема коллекций для кейсов проектов (по языкам) и динамический маршрут `projects/[slug].vue`
 - [x] `@nuxt/image` для оптимизации превью и медиа
 
-### Этап 4. Серверная часть (Nitro) и форма обратной связи
+### Этап 4. Серверная часть (Nitro) и форма обратной связи — готово (`feat/contact-form`)
 
-- [ ] Zod-схема и типы контракта в `shared/` (+ unit-тесты в `tests/` с покрытием >= 90%)
-- [ ] Форма обратной связи на `/contact` (Nuxt UI Form + Zod)
-- [ ] Nitro API `server/api/contact.post.ts` с повторной валидацией, `runtimeConfig` (`.env.example`) и отправкой через Resend
+- [x] Zod-схема и типы контракта в `shared/` (+ unit-тесты в `tests/` с покрытием >= 90%)
+- [x] Форма обратной связи на `/contact` (Nuxt UI Form + Zod)
+- [x] Nitro API `server/api/contact.post.ts` с повторной валидацией, `runtimeConfig` (`.env.example`) и отправкой через Resend
 
 ### Этап 5. Анимации и полировка UI
 
