@@ -3,6 +3,7 @@ title: Portfolio Website
 description: Personal engineering portfolio built with Nuxt 4, Nuxt UI, and TypeScript.
 date: '2026-12-05'
 featured: true
+image: /images/projects/portfolio-v1.svg
 stack:
   - Nuxt 4
   - TypeScript

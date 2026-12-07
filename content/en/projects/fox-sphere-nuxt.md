@@ -3,6 +3,7 @@ title: FoxSphere Overlay
 description: Custom Twitch stream overlay, chat games, and control dashboard rebuilt on Nuxt 4 after simplifying an over-engineered monorepo.
 date: '2026-11-20'
 featured: true
+image: /images/projects/fox-sphere-nuxt.jpg
 stack:
   - Nuxt 4
   - Vue 3

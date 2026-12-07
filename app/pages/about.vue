@@ -126,16 +126,13 @@ const timeline = computed(() => [
             {{ t('about.bento.stack.usedLabel') }}
           </p>
           <div class="flex flex-wrap gap-1.5">
-            <UBadge
+            <span
               v-for="item in usedStack"
               :key="item"
-              color="neutral"
-              variant="subtle"
-              size="sm"
-              class="font-mono"
+              class="tech-pill"
             >
               {{ item }}
-            </UBadge>
+            </span>
           </div>
         </div>
 
@@ -144,16 +141,13 @@ const timeline = computed(() => [
             {{ t('about.bento.stack.learningLabel') }}
           </p>
           <div class="flex flex-wrap gap-1.5">
-            <UBadge
+            <span
               v-for="item in learningStack"
               :key="item"
-              color="primary"
-              variant="subtle"
-              size="sm"
-              class="font-mono"
+              class="inline-flex items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-300"
             >
               {{ item }}
-            </UBadge>
+            </span>
           </div>
         </div>
       </div>

@@ -19,14 +19,29 @@
 
 @layer components {
   .bento-card {
-    @apply rounded-2xl border border-zinc-200/80 bg-zinc-50/70 transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-900/50;
+    @apply rounded-2xl border border-zinc-200/90 bg-white/80 shadow-xs transition-colors duration-200 dark:border-white/[0.08] dark:bg-zinc-900/75 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)];
   }
 
   .bento-card-interactive {
-    @apply rounded-2xl border border-zinc-200/80 bg-zinc-50/70 transition-all duration-200 hover:border-emerald-500/40 hover:bg-zinc-100/70 dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-emerald-500/40 dark:hover:bg-zinc-900/80;
+    @apply rounded-2xl border border-zinc-200/90 bg-white/80 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/45 hover:bg-white hover:shadow-md dark:border-white/[0.08] dark:bg-zinc-900/75 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] dark:hover:border-emerald-400/40 dark:hover:bg-zinc-900/95 dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1),0_12px_32px_-12px_rgba(16,185,129,0.18)];
   }
 
   .glass-surface {
-    @apply border border-zinc-200/70 bg-white/75 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/75;
+    @apply border border-zinc-200/80 bg-white/75 shadow-sm backdrop-blur-xl dark:border-white/[0.1] dark:bg-zinc-900/65 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)];
+  }
+
+  .tech-pill {
+    @apply inline-flex items-center rounded-md border border-zinc-200/90 bg-zinc-100/90 px-2.5 py-0.5 font-mono text-xs font-medium text-zinc-700 dark:border-white/[0.1] dark:bg-zinc-800/90 dark:text-zinc-200;
+  }
+
+  .hero-dot-grid {
+    background-image: radial-gradient(rgba(113, 113, 122, 0.25) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 40%, transparent 100%);
+  }
+
+  .dark .hero-dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
   }
 }

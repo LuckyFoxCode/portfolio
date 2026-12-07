@@ -29,21 +29,25 @@ const { t } = useI18n();
     class="group block h-full focus:outline-none"
   >
     <article
-      class="bento-card-interactive flex h-full flex-col justify-between gap-5 p-6 group-focus-visible:ring-2 group-focus-visible:ring-emerald-500"
-      :class="props.highlighted ? 'md:p-8' : ''"
+      class="bento-card-interactive flex h-full flex-col justify-between gap-5 p-5 group-focus-visible:ring-2 group-focus-visible:ring-emerald-500"
+      :class="props.highlighted ? 'md:p-7' : ''"
     >
       <div class="space-y-4">
-        <NuxtImg
+        <div
           v-if="props.project.image"
-          :src="props.project.image"
-          :alt="props.project.title"
-          width="800"
-          height="450"
-          sizes="100vw md:50vw"
-          format="webp"
-          loading="lazy"
-          class="aspect-video w-full rounded-xl object-cover"
-        />
+          class="overflow-hidden rounded-xl border border-zinc-200/80 bg-zinc-950 dark:border-white/[0.08]"
+        >
+          <NuxtImg
+            :src="props.project.image"
+            :alt="props.project.title"
+            width="800"
+            height="450"
+            sizes="100vw md:50vw"
+            loading="lazy"
+            class="w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            :class="props.highlighted ? 'aspect-video md:aspect-[21/9]' : 'aspect-video'"
+          />
+        </div>
 
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -82,18 +86,15 @@ const { t } = useI18n();
 
       <div
         v-if="props.project.stack?.length"
-        class="flex flex-wrap gap-1.5 pt-2"
+        class="flex flex-wrap gap-1.5 pt-1"
       >
-        <UBadge
+        <span
           v-for="tech in props.project.stack"
           :key="tech"
-          color="neutral"
-          variant="subtle"
-          size="sm"
-          class="font-mono"
+          class="tech-pill"
         >
           {{ tech }}
-        </UBadge>
+        </span>
       </div>
     </article>
   </NuxtLink>

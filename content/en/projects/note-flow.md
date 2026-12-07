@@ -3,6 +3,7 @@ title: Note Flow
 description: Note management SPA built with Vue 3, TypeScript, Pinia, Tailwind CSS v4, and Chart.js analytics.
 date: '2026-03-01'
 featured: true
+image: /images/projects/note-flow.jpg
 stack:
   - Vue 3
   - TypeScript

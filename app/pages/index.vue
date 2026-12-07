@@ -59,7 +59,11 @@ const approachCards = computed(() => [
 <template>
   <UContainer class="space-y-24 py-12 md:py-20">
     <!-- Hero (2 columns) -->
-    <section class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <section class="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div
+        aria-hidden="true"
+        class="hero-dot-grid pointer-events-none absolute -inset-x-6 -inset-y-10 -z-10"
+      />
       <div class="space-y-6 lg:col-span-7">
         <div
           class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-600 dark:text-emerald-400"
