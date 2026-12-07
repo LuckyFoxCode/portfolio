@@ -1,6 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxtjs/i18n', '@nuxt/ui', '@nuxt/content', '@nuxt/image'],
+  runtimeConfig: {
+    resendApiKey: '',
+    contactEmailFrom: 'Portfolio <onboarding@resend.dev>',
+    contactEmailTo: '',
+  },
   content: {
     experimental: {
       sqliteConnector: 'native',
