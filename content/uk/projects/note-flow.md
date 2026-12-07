@@ -3,7 +3,7 @@ title: Note Flow
 description: SPA для роботи з нотатками на Vue 3, TypeScript, Pinia, Tailwind CSS v4 та графіками Chart.js.
 date: '2026-03-01'
 featured: true
-image: /images/projects/note-flow.jpg
+image: /images/projects/note-flow.jpeg
 stack:
   - Vue 3
   - TypeScript
