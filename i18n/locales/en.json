@@ -4,5 +4,31 @@
     "projects": "Projects",
     "about": "About",
     "contact": "Contact"
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Have a role, project, or engineering question in mind? Send me a message and I will get back to you.",
+    "form": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Jane Doe"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "jane{'@'}example.com"
+      },
+      "message": {
+        "label": "Message",
+        "placeholder": "Tell me about your team, role, or project..."
+      },
+      "submit": "Send message",
+      "submitting": "Sending...",
+      "status": {
+        "successTitle": "Message sent",
+        "successDescription": "Thanks for reaching out. I will reply as soon as possible.",
+        "errorTitle": "Could not send message",
+        "errorDescription": "Something went wrong while sending your message. Please try again later."
+      }
+    }
   }
 }
