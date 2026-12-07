@@ -3,7 +3,7 @@
 
 @theme {
   --font-sans: 'Inter', sans-serif;
-  --font-display: 'Rubik', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
@@ -13,5 +13,20 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer components {
+  .bento-card {
+    @apply rounded-2xl border border-zinc-200/80 bg-zinc-50/70 transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-900/50;
+  }
+
+  .bento-card-interactive {
+    @apply rounded-2xl border border-zinc-200/80 bg-zinc-50/70 transition-all duration-200 hover:border-emerald-500/40 hover:bg-zinc-100/70 dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-emerald-500/40 dark:hover:bg-zinc-900/80;
+  }
+
+  .glass-surface {
+    @apply border border-zinc-200/70 bg-white/75 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/75;
   }
 }

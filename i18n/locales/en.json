@@ -5,9 +5,113 @@
     "about": "About",
     "contact": "Contact"
   },
+  "home": {
+    "eyebrow": "Junior / Trainee Frontend Developer",
+    "title": "Building clean, responsive interfaces with Vue, Nuxt, and TypeScript.",
+    "subtitle": "Previously worked ~9 months as a Junior Frontend Developer (React & Webflow) at Merge Rocks. Returning to development with modern TypeScript, Vue 3, and Nuxt 4 projects.",
+    "ctaPrimary": "View projects",
+    "ctaSecondary": "Get in touch",
+    "profileCard": {
+      "statusLabel": "Current status",
+      "statusValue": "Open to Junior / Trainee roles",
+      "location": "Ukraine · Remote",
+      "focusLabel": "Current focus",
+      "focusValue": "Vue 3, Nuxt 4, TypeScript, Tailwind CSS",
+      "experienceLabel": "Commercial background",
+      "experienceValue": "~9 months at Merge Rocks (2021)",
+      "linksLabel": "Profiles"
+    },
+    "featured": {
+      "title": "Selected Projects",
+      "description": "Real apps and pet projects I built to practice modern frontend architecture and UI.",
+      "viewAll": "All projects"
+    },
+    "approach": {
+      "title": "What I Focus On",
+      "description": "Core habits I practice in every project.",
+      "cards": {
+        "ui": {
+          "title": "Clean & Responsive UI",
+          "description": "Building readable layouts from 390px mobile screens to desktop with Tailwind CSS and accessible components."
+        },
+        "types": {
+          "title": "TypeScript & State",
+          "description": "Using strict TypeScript, Pinia stores, and Zod validation so data flows stay predictable."
+        },
+        "growth": {
+          "title": "Consistent Practice",
+          "description": "Shipping real projects step by step, reviewing code, and improving linting, formatting, and test coverage."
+        }
+      }
+    },
+    "cta": {
+      "title": "Looking for a Junior / Trainee Frontend role",
+      "description": "Ready to join a remote team, contribute to real product tasks, and keep growing alongside experienced developers.",
+      "button": "Contact me"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "Personal and practical projects built with Vue, Nuxt, and TypeScript.",
+    "empty": "No projects found.",
+    "featuredBadge": "Featured",
+    "readMore": "Read case study"
+  },
+  "about": {
+    "title": "About",
+    "subtitle": "Junior / Trainee Frontend Developer from Ukraine, returning to active development with Vue, Nuxt, and TypeScript.",
+    "bento": {
+      "story": {
+        "eyebrow": "Story",
+        "title": "Returning to frontend with a clearer focus",
+        "body": "I started in commercial frontend development in 2021 at Merge Rocks (~9 months with React and Webflow) after completing a Front-End course at Beetroot Academy. After a break between 2022 and 2025, I returned to coding in late 2025 from home in Ukraine — rebuilding momentum daily through real projects on Vue 3, TypeScript, Tailwind CSS, and Nuxt 4, while sharing my learning process via live-coding streams on Twitch and dev notes on Telegram."
+      },
+      "status": {
+        "eyebrow": "Availability",
+        "title": "Open for work",
+        "body": "Looking for Junior or Trainee Frontend Developer positions (remote). Comfortable with English documentation and team workflows."
+      },
+      "timeline": {
+        "eyebrow": "Experience & Path",
+        "title": "Timeline",
+        "items": {
+          "current": {
+            "period": "Late 2025 — Present",
+            "role": "Self-driven Frontend Practice",
+            "details": "Building Note Flow (Vue 3 + Pinia), FoxSphere (Nuxt 4), and this portfolio with TypeScript and automated checks."
+          },
+          "mergeRocks": {
+            "period": "2021 (~9 months)",
+            "role": "Junior Frontend Developer · Merge Rocks",
+            "details": "Commercial web development with React and Webflow in a product team."
+          },
+          "beetroot": {
+            "period": "Foundation",
+            "role": "Beetroot Academy",
+            "details": "Completed Front-End development course (certified)."
+          }
+        }
+      },
+      "stack": {
+        "eyebrow": "Tech Stack",
+        "title": "Skills & Current Focus",
+        "usedLabel": "Used in projects",
+        "learningLabel": "Learning & practicing now"
+      },
+      "cta": {
+        "title": "Want to check out my code or talk about a role?",
+        "projects": "View projects",
+        "contact": "Send a message"
+      }
+    }
+  },
   "contact": {
     "title": "Contact",
-    "description": "Have a role, project, or engineering question in mind? Send me a message and I will get back to you.",
+    "description": "Have a Junior / Trainee role, internship, or project question? Send a message or reach out directly.",
+    "direct": {
+      "title": "Direct links",
+      "description": "You can also find my code, dev updates, and streams here."
+    },
     "form": {
       "name": {
         "label": "Name",
