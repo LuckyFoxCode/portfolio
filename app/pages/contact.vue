@@ -54,7 +54,7 @@ useGsap(pageRef, () => {
                 />
                 <span class="truncate">{{ t(link.labelKey) }}</span>
               </span>
-              <span class="shrink-0 font-mono text-xs text-muted">{{ link.handle }}</span>
+              <span class="min-w-0 truncate font-mono text-xs text-muted">{{ link.handle }}</span>
             </NuxtLink>
           </div>
         </div>

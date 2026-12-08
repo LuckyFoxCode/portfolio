@@ -66,7 +66,9 @@ const timeline = computed(() => [
           data-motion="bento-card"
           class="bento-card space-y-3 p-6 md:col-span-2 md:p-8"
         >
-          <p class="font-mono text-xs tracking-wider text-primary uppercase">
+          <p
+            class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
+          >
             {{ t('about.bento.story.eyebrow') }}
           </p>
           <h2 class="text-xl font-semibold sm:text-2xl">
@@ -83,7 +85,9 @@ const timeline = computed(() => [
           class="bento-card flex flex-col justify-between gap-4 p-6 md:p-8"
         >
           <div class="space-y-3">
-            <p class="font-mono text-xs tracking-wider text-primary uppercase">
+            <p
+              class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
+            >
               {{ t('about.bento.status.eyebrow') }}
             </p>
             <div class="flex items-center gap-2">
@@ -113,7 +117,9 @@ const timeline = computed(() => [
           class="bento-card space-y-5 p-6 md:col-span-2 md:p-8"
         >
           <div class="space-y-1">
-            <p class="font-mono text-xs tracking-wider text-primary uppercase">
+            <p
+              class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
+            >
               {{ t('about.bento.timeline.eyebrow') }}
             </p>
             <h2 class="text-xl font-semibold">
@@ -145,7 +151,9 @@ const timeline = computed(() => [
           class="bento-card space-y-5 p-6 md:p-8"
         >
           <div class="space-y-1">
-            <p class="font-mono text-xs tracking-wider text-primary uppercase">
+            <p
+              class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
+            >
               {{ t('about.bento.stack.eyebrow') }}
             </p>
             <h2 class="text-xl font-semibold">
