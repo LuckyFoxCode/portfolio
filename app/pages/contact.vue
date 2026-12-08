@@ -1,26 +1,5 @@
 <script setup lang="ts">
 const { t } = useI18n();
-
-const directLinks = [
-  {
-    label: 'GitHub',
-    handle: '@LuckyFoxCode',
-    icon: 'i-lucide-github',
-    to: 'https://github.com/LuckyFoxCode',
-  },
-  {
-    label: 'Telegram · Dev Notes',
-    handle: '@TheCodingFox',
-    icon: 'i-lucide-newspaper',
-    to: 'https://t.me/TheCodingFox',
-  },
-  {
-    label: 'Twitch · Live Coding',
-    handle: 'luckyfoxcode',
-    icon: 'i-lucide-tv',
-    to: 'https://www.twitch.tv/luckyfoxcode',
-  },
-];
 </script>
 
 <template>
@@ -45,8 +24,8 @@ const directLinks = [
 
         <div class="space-y-2.5">
           <NuxtLink
-            v-for="link in directLinks"
-            :key="link.label"
+            v-for="link in SOCIAL_LINKS"
+            :key="link.key"
             :to="link.to"
             target="_blank"
             class="flex items-center justify-between gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-4 py-3 text-sm transition-colors hover:border-emerald-500/45 dark:border-white/[0.08] dark:bg-zinc-950/50 dark:hover:border-emerald-400/45"
@@ -56,7 +35,7 @@ const directLinks = [
                 :name="link.icon"
                 class="size-4 shrink-0 text-primary"
               />
-              <span class="truncate">{{ link.label }}</span>
+              <span class="truncate">{{ t(link.labelKey) }}</span>
             </span>
             <span class="shrink-0 font-mono text-xs text-muted">{{ link.handle }}</span>
           </NuxtLink>

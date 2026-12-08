@@ -13,45 +13,24 @@ const { data: featuredProjects } = await useAsyncData(
   { watch: [locale] },
 );
 
-const profileLinks = [
-  {
-    label: 'GitHub',
-    icon: 'i-lucide-github',
-    to: 'https://github.com/LuckyFoxCode',
-  },
-  {
-    label: 'Telegram (Dev Notes)',
-    icon: 'i-lucide-newspaper',
-    to: 'https://t.me/TheCodingFox',
-  },
-  {
-    label: 'Twitch (Live Coding)',
-    icon: 'i-lucide-tv',
-    to: 'https://www.twitch.tv/luckyfoxcode',
-  },
-];
-
 const approachCards = computed(() => [
   {
     key: 'ui',
     icon: 'i-lucide-layout-grid',
     title: t('home.approach.cards.ui.title'),
     description: t('home.approach.cards.ui.description'),
-    span: '',
   },
   {
     key: 'types',
     icon: 'i-lucide-file-code-2',
     title: t('home.approach.cards.types.title'),
     description: t('home.approach.cards.types.description'),
-    span: '',
   },
   {
     key: 'growth',
     icon: 'i-lucide-git-commit-horizontal',
     title: t('home.approach.cards.growth.title'),
     description: t('home.approach.cards.growth.description'),
-    span: '',
   },
 ]);
 </script>
@@ -148,15 +127,15 @@ const approachCards = computed(() => [
           </span>
           <div class="flex items-center gap-1.5">
             <UButton
-              v-for="link in profileLinks"
-              :key="link.label"
+              v-for="link in SOCIAL_LINKS"
+              :key="link.key"
               :to="link.to"
               target="_blank"
               color="neutral"
               variant="ghost"
               size="sm"
               :icon="link.icon"
-              :aria-label="link.label"
+              :aria-label="t(link.labelKey)"
             />
           </div>
         </div>
@@ -216,7 +195,6 @@ const approachCards = computed(() => [
           v-for="card in approachCards"
           :key="card.key"
           class="bento-card space-y-3 p-6"
-          :class="card.span"
         >
           <div
             class="inline-flex size-10 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
