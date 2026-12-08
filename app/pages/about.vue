@@ -87,7 +87,10 @@ const timeline = computed(() => [
               {{ t('about.bento.status.eyebrow') }}
             </p>
             <div class="flex items-center gap-2">
-              <span class="size-2.5 rounded-full bg-emerald-500" />
+              <span
+                aria-hidden="true"
+                class="size-2.5 rounded-full bg-emerald-500"
+              />
               <h2 class="text-xl font-semibold">
                 {{ t('about.bento.status.title') }}
               </h2>
@@ -125,6 +128,7 @@ const timeline = computed(() => [
               class="relative space-y-1"
             >
               <span
+                aria-hidden="true"
                 class="absolute top-1.5 -left-[25px] size-2.5 rounded-full border-2 border-default"
                 :class="item.active ? 'bg-emerald-500' : 'bg-zinc-400 dark:bg-zinc-600'"
               />

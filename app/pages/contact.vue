@@ -44,7 +44,8 @@ useGsap(pageRef, () => {
               :key="link.key"
               :to="link.to"
               target="_blank"
-              class="flex items-center justify-between gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-4 py-3 text-sm transition-colors hover:border-emerald-500/45 dark:border-white/8 dark:bg-zinc-950/50 dark:hover:border-emerald-400/45"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-4 py-3 text-sm transition-colors hover:border-emerald-500/45 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none dark:border-white/8 dark:bg-zinc-950/50 dark:hover:border-emerald-400/45"
             >
               <span class="flex min-w-0 items-center gap-3 font-medium">
                 <UIcon

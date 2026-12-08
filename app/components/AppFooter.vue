@@ -17,6 +17,7 @@ const { t } = useI18n();
         :icon="link.icon"
         :to="link.to"
         target="_blank"
+        rel="noopener noreferrer"
         :aria-label="t(link.labelKey)"
       />
     </template>

@@ -81,23 +81,26 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
       />
     </UFormField>
 
-    <UAlert
-      v-if="status === 'success'"
-      color="success"
-      variant="subtle"
-      icon="i-lucide-circle-check"
-      :title="t('contact.form.status.successTitle')"
-      :description="t('contact.form.status.successDescription')"
-    />
+    <div aria-live="polite">
+      <UAlert
+        v-if="status === 'success'"
+        color="success"
+        variant="subtle"
+        icon="i-lucide-circle-check"
+        :title="t('contact.form.status.successTitle')"
+        :description="t('contact.form.status.successDescription')"
+      />
 
-    <UAlert
-      v-if="status === 'error'"
-      color="error"
-      variant="subtle"
-      icon="i-lucide-circle-alert"
-      :title="t('contact.form.status.errorTitle')"
-      :description="t('contact.form.status.errorDescription')"
-    />
+      <UAlert
+        v-if="status === 'error'"
+        role="alert"
+        color="error"
+        variant="subtle"
+        icon="i-lucide-circle-alert"
+        :title="t('contact.form.status.errorTitle')"
+        :description="t('contact.form.status.errorDescription')"
+      />
+    </div>
 
     <UButton
       type="submit"

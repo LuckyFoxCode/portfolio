@@ -61,7 +61,10 @@ const approachCards = computed(() => [
             data-motion="hero"
             class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-600 dark:text-emerald-400"
           >
-            <span class="size-1.5 rounded-full bg-emerald-500" />
+            <span
+              aria-hidden="true"
+              class="size-1.5 rounded-full bg-emerald-500"
+            />
             <span>{{ t('home.eyebrow') }}</span>
           </div>
 
@@ -109,7 +112,7 @@ const approachCards = computed(() => [
           class="glass-surface space-y-5 rounded-2xl p-6 lg:col-span-5"
         >
           <div class="flex items-start justify-between gap-4">
-            <div class="space-y-1">
+            <div class="min-w-0 space-y-1">
               <p class="font-mono text-xs tracking-wider text-primary uppercase">
                 {{ t('home.profileCard.statusLabel') }}
               </p>
@@ -157,6 +160,7 @@ const approachCards = computed(() => [
                 :key="link.key"
                 :to="link.to"
                 target="_blank"
+                rel="noopener noreferrer"
                 color="neutral"
                 variant="ghost"
                 size="sm"
