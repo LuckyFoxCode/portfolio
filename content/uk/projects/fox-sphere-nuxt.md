@@ -3,7 +3,7 @@ title: FoxSphere Overlay
 description: Кастомний оверлей для Twitch-стрімів, інтерактиви в чаті та панель керування на Nuxt 4 після спрощення переускладненої монорепи.
 date: '2026-11-20'
 featured: true
-image: /images/projects/fox-sphere-nuxt.jpeg
+image: /images/projects/fox-sphere-nuxt.webp
 stack:
   - Nuxt 4
   - Vue 3

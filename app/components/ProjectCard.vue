@@ -43,6 +43,7 @@ const { t } = useI18n();
             width="800"
             height="450"
             sizes="100vw md:50vw"
+            format="webp"
             loading="lazy"
             class="w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-[1.02] dark:rounded-none"
             :class="props.highlighted ? 'aspect-video md:aspect-[21/9]' : 'aspect-video'"
