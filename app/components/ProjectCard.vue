@@ -39,7 +39,7 @@ const { t } = useI18n();
         >
           <NuxtImg
             :src="props.project.image"
-            :alt="props.project.title"
+            alt=""
             width="800"
             height="450"
             sizes="100vw md:50vw"
@@ -61,9 +61,12 @@ const { t } = useI18n();
               >
                 {{ t('projects.featuredBadge') }}
               </UBadge>
-              <span class="font-mono text-xs text-muted">
+              <time
+                :datetime="props.project.date"
+                class="font-mono text-xs text-muted"
+              >
                 {{ props.project.date }}
-              </span>
+              </time>
             </div>
 
             <UIcon
