@@ -17,6 +17,9 @@ export default defineNuxtConfig({
   typescript: {
     strict: true,
   },
+  colorMode: {
+    preference: 'dark',
+  },
   i18n: {
     defaultLocale: 'en',
     strategy: 'prefix_except_default',

@@ -3,7 +3,7 @@
 
 @theme {
   --font-sans: 'Inter', sans-serif;
-  --font-display: 'Rubik', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
@@ -13,5 +13,35 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer components {
+  .bento-card {
+    @apply rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-colors duration-200 dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)];
+  }
+
+  .bento-card-interactive {
+    @apply rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/45 hover:bg-white/95 hover:shadow-md dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] dark:hover:border-emerald-400/45 dark:hover:bg-zinc-900/85 dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_16px_36px_-14px_rgba(16,185,129,0.22)];
+  }
+
+  .glass-surface {
+    @apply border border-zinc-200/80 bg-white/75 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/65 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)];
+  }
+
+  .tech-pill {
+    @apply inline-flex items-center rounded-md border border-zinc-200/90 bg-zinc-100/90 px-2.5 py-0.5 font-mono text-xs font-medium text-zinc-700 dark:border-white/10 dark:bg-zinc-800/90 dark:text-zinc-200;
+  }
+
+  .hero-dot-grid {
+    background-image: radial-gradient(rgba(113, 113, 122, 0.25) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 40%, transparent 100%);
+  }
+
+  .dark .hero-dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
   }
 }

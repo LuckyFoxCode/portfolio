@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const { t } = useI18n();
+</script>
+
 <template>
   <UFooter>
     <template #left>
@@ -6,12 +10,14 @@
 
     <template #right>
       <UButton
+        v-for="link in SOCIAL_LINKS"
+        :key="link.key"
         color="neutral"
         variant="ghost"
-        icon="i-lucide-github"
-        to="https://github.com/LuckyFoxCode"
+        :icon="link.icon"
+        :to="link.to"
         target="_blank"
-        aria-label="GitHub"
+        :aria-label="t(link.labelKey)"
       />
     </template>
   </UFooter>

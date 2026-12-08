@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const route = useRoute();
-const { locale } = useI18n();
+const { t, locale } = useI18n();
 const localePath = useLocalePath();
 
 const slug = computed(() => String(route.params.slug));
@@ -17,7 +17,7 @@ const { data: project } = await useAsyncData(
 if (!project.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: 'Project not found',
+    statusMessage: t('projects.notFound'),
     fatal: true,
   });
 }
@@ -37,7 +37,7 @@ if (!project.value) {
         size="sm"
         class="mb-8 -ml-2.5"
       >
-        Back to projects
+        {{ t('projects.backToProjects') }}
       </UButton>
 
       <header class="space-y-4">
@@ -85,7 +85,7 @@ if (!project.value) {
             icon="i-lucide-github"
             size="sm"
           >
-            Source code
+            {{ t('projects.sourceCode') }}
           </UButton>
 
           <UButton
@@ -97,7 +97,7 @@ if (!project.value) {
             icon="i-lucide-external-link"
             size="sm"
           >
-            Live demo
+            {{ t('projects.liveDemo') }}
           </UButton>
         </div>
       </header>

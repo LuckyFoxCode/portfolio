@@ -4,8 +4,8 @@
 
 ## Текущая точка
 
-- **Активная ветка:** `feat/contact-form` (готов к merge в `dev`, далее — Этап 5)
-- **Текущий шаг:** Этап 5, Шаг 5.1 — GSAP (`timeline`, `ScrollTrigger`, `gsap.context()`).
+- **Активная ветка:** `feat/ui-bento-polish` (от `dev`)
+- **Текущий шаг:** Этап 5, Шаг 5.1 — Визуальная полировка (Bento-сетка, Refactoring UI, дозированный glassmorphism, адаптив).
 
 ## Этапы
 

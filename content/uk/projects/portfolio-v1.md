@@ -3,6 +3,7 @@ title: Сайт-портфоліо
 description: Особисте інженерне портфоліо на Nuxt 4, Nuxt UI та TypeScript.
 date: '2026-12-05'
 featured: true
+image: /images/projects/portfolio-v1.svg
 stack:
   - Nuxt 4
   - TypeScript

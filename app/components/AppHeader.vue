@@ -20,11 +20,17 @@ const items = computed<NavigationMenuItem[]>(() => [
   <UHeader
     :to="localePath('/')"
     title="LuckyFoxCode"
+    class="glass-surface border-x-0 border-t-0"
   >
     <UNavigationMenu :items="items" />
 
     <template #right>
-      <UColorModeButton />
+      <ClientOnly>
+        <UColorModeButton />
+        <template #fallback>
+          <div class="size-8" />
+        </template>
+      </ClientOnly>
       <UDropdownMenu :items="localeItems">
         <UButton
           icon="i-lucide-globe"
