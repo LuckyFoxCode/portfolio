@@ -173,7 +173,7 @@ const approachCards = computed(() => [
           :key="project.path"
           :project="project"
           :to="localePath(`/projects/${getProjectSlug(project.path)}`)"
-          :highlighted="index === 0"
+          :highlighted="index === 0 && featuredProjects.length > 2"
           :class="index === 0 && featuredProjects.length > 2 ? 'md:col-span-2' : ''"
         />
       </div>
