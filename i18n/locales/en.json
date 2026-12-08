@@ -5,6 +5,11 @@
     "about": "About",
     "contact": "Contact"
   },
+  "social": {
+    "github": "GitHub",
+    "telegram": "Telegram · Dev Notes",
+    "twitch": "Twitch · Live Coding"
+  },
   "home": {
     "eyebrow": "Junior / Trainee Frontend Developer",
     "title": "Building clean, responsive interfaces with Vue, Nuxt, and TypeScript.",
@@ -55,7 +60,10 @@
     "description": "Personal and practical projects built with Vue, Nuxt, and TypeScript.",
     "empty": "No projects found.",
     "featuredBadge": "Featured",
-    "readMore": "Read case study"
+    "backToProjects": "Back to projects",
+    "sourceCode": "Source code",
+    "liveDemo": "Live demo",
+    "notFound": "Project not found"
   },
   "about": {
     "title": "About",
@@ -69,7 +77,12 @@
       "status": {
         "eyebrow": "Availability",
         "title": "Open for work",
-        "body": "Looking for Junior or Trainee Frontend Developer positions (remote). Comfortable with English documentation and team workflows."
+        "body": "Looking for Junior or Trainee Frontend Developer positions (remote). Comfortable with English documentation and team workflows.",
+        "tags": {
+          "remote": "Remote",
+          "location": "Ukraine · UTC+2",
+          "level": "Junior / Trainee"
+        }
       },
       "timeline": {
         "eyebrow": "Experience & Path",

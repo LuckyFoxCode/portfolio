@@ -82,9 +82,9 @@ const timeline = computed(() => [
         </div>
 
         <div class="flex flex-wrap gap-1.5 pt-2">
-          <span class="tech-pill">Remote</span>
-          <span class="tech-pill">Ukraine · UTC+2</span>
-          <span class="tech-pill">Junior / Trainee</span>
+          <span class="tech-pill">{{ t('about.bento.status.tags.remote') }}</span>
+          <span class="tech-pill">{{ t('about.bento.status.tags.location') }}</span>
+          <span class="tech-pill">{{ t('about.bento.status.tags.level') }}</span>
         </div>
       </div>
 

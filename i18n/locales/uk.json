@@ -5,6 +5,11 @@
     "about": "Про мене",
     "contact": "Контакти"
   },
+  "social": {
+    "github": "GitHub",
+    "telegram": "Telegram · Нотатки",
+    "twitch": "Twitch · Лайв-кодинг"
+  },
   "home": {
     "eyebrow": "Junior / Trainee Frontend Developer",
     "title": "Роблю чисті та адаптивні інтерфейси на Vue, Nuxt і TypeScript.",
@@ -55,7 +60,10 @@
     "description": "Особисті та практичні проєкти на Vue, Nuxt і TypeScript.",
     "empty": "Проєктів поки немає.",
     "featuredBadge": "Вибране",
-    "readMore": "Читати кейс"
+    "backToProjects": "Назад до проєктів",
+    "sourceCode": "Вихідний код",
+    "liveDemo": "Демо",
+    "notFound": "Проєкт не знайдено"
   },
   "about": {
     "title": "Про мене",
@@ -69,7 +77,12 @@
       "status": {
         "eyebrow": "Доступність",
         "title": "Відкритий до пропозицій",
-        "body": "Розглядаю позиції Junior або Trainee Frontend Developer (remote). Впевнено працюю з англомовною документацією."
+        "body": "Розглядаю позиції Junior або Trainee Frontend Developer (remote). Впевнено працюю з англомовною документацією.",
+        "tags": {
+          "remote": "Remote",
+          "location": "Україна · UTC+2",
+          "level": "Junior / Trainee"
+        }
       },
       "timeline": {
         "eyebrow": "Досвід та шлях",
