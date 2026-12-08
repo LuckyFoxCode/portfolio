@@ -13,6 +13,16 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2025-07-15',
+  app: {
+    head: {
+      script: [
+        {
+          innerHTML:
+            "if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-ready')}",
+        },
+      ],
+    },
+  },
   experimental: {
     viewTransition: true,
   },
