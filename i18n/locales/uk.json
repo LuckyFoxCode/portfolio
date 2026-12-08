@@ -3,7 +3,9 @@
     "home": "Головна",
     "projects": "Проєкти",
     "about": "Про мене",
-    "contact": "Контакти"
+    "contact": "Контакти",
+    "skipToContent": "Перейти до основного вмісту",
+    "changeLanguage": "Змінити мову"
   },
   "social": {
     "github": "GitHub",

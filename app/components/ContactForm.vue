@@ -83,6 +83,7 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
 
     <UAlert
       v-if="status === 'success'"
+      role="status"
       color="success"
       variant="subtle"
       icon="i-lucide-circle-check"
@@ -92,6 +93,7 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
 
     <UAlert
       v-if="status === 'error'"
+      role="alert"
       color="error"
       variant="subtle"
       icon="i-lucide-circle-alert"

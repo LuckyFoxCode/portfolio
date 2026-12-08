@@ -4,8 +4,8 @@
 
 ## Текущая точка
 
-- **Активная ветка:** `feat/ui-bento-polish` (от `dev`)
-- **Текущий шаг:** Этап 5, Шаг 5.1 — Визуальная полировка (Bento-сетка, Refactoring UI, дозированный glassmorphism, адаптив).
+- **Активная ветка:** `feat/responsive-a11y` (от `dev`)
+- **Текущий шаг:** Этап 5 завершён (анимации, адаптив и a11y); следующий — Этап 6 (SEO, OG-картинки, `routeRules`, деплой на Vercel).
 
 ## Этапы
 
@@ -37,11 +37,11 @@
 - [x] Форма обратной связи на `/contact` (Nuxt UI Form + Zod)
 - [x] Nitro API `server/api/contact.post.ts` с повторной валидацией, `runtimeConfig` (`.env.example`) и отправкой через Resend
 
-### Этап 5. Анимации и полировка UI
+### Этап 5. Анимации и полировка UI — готово
 
-- [ ] GSAP (`timeline`, `ScrollTrigger`, корректная очистка через `gsap.context()` в `onMounted`/`onUnmounted`)
-- [ ] View Transitions API для переходов между страницами и проверка `prefers-reduced-motion`
-- [ ] Адаптив (390 px — десктоп) и доступность (a11y) в стиле Refactoring UI
+- [x] GSAP (`timeline`, `ScrollTrigger`, корректная очистка через `gsap.context()` в `onMounted`/`onUnmounted`)
+- [x] View Transitions API для переходов между страницами и проверка `prefers-reduced-motion`
+- [x] Адаптив (390 px — десктоп) и доступность (a11y) в стиле Refactoring UI
 
 ### Этап 6. SEO, тесты и деплой на Vercel
 

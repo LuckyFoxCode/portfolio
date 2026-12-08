@@ -49,7 +49,7 @@ const approachCards = computed(() => [
 
 <template>
   <div ref="pageRef">
-    <UContainer class="space-y-24 py-12 md:py-20">
+    <UContainer class="space-y-16 py-12 md:space-y-24 md:py-20">
       <!-- Hero (2 columns) -->
       <section class="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div
@@ -59,9 +59,12 @@ const approachCards = computed(() => [
         <div class="space-y-6 lg:col-span-7">
           <div
             data-motion="hero"
-            class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-600 dark:text-emerald-400"
+            class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-700 dark:text-emerald-400"
           >
-            <span class="size-1.5 rounded-full bg-emerald-500" />
+            <span
+              aria-hidden="true"
+              class="size-1.5 rounded-full bg-emerald-500"
+            />
             <span>{{ t('home.eyebrow') }}</span>
           </div>
 
@@ -106,11 +109,14 @@ const approachCards = computed(() => [
         <!-- Compact Profile Bento Card -->
         <aside
           data-motion="hero-card"
+          :aria-label="t('home.profileCard.statusLabel')"
           class="glass-surface space-y-5 rounded-2xl p-6 lg:col-span-5"
         >
           <div class="flex items-start justify-between gap-4">
-            <div class="space-y-1">
-              <p class="font-mono text-xs tracking-wider text-primary uppercase">
+            <div class="min-w-0 space-y-1">
+              <p
+                class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
+              >
                 {{ t('home.profileCard.statusLabel') }}
               </p>
               <p class="font-semibold">
@@ -157,9 +163,9 @@ const approachCards = computed(() => [
                 :key="link.key"
                 :to="link.to"
                 target="_blank"
+                rel="noopener noreferrer"
                 color="neutral"
                 variant="ghost"
-                size="sm"
                 :icon="link.icon"
                 :aria-label="t(link.labelKey)"
               />
@@ -251,7 +257,7 @@ const approachCards = computed(() => [
       <!-- Final CTA -->
       <section
         data-motion="cta"
-        class="glass-surface rounded-2xl p-8 md:p-10"
+        class="glass-surface rounded-2xl p-6 md:p-10"
       >
         <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div class="max-w-xl space-y-2">

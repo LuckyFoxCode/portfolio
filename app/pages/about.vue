@@ -66,7 +66,9 @@ const timeline = computed(() => [
           data-motion="bento-card"
           class="bento-card space-y-3 p-6 md:col-span-2 md:p-8"
         >
-          <p class="font-mono text-xs tracking-wider text-primary uppercase">
+          <p
+            class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
+          >
             {{ t('about.bento.story.eyebrow') }}
           </p>
           <h2 class="text-xl font-semibold sm:text-2xl">
@@ -83,11 +85,16 @@ const timeline = computed(() => [
           class="bento-card flex flex-col justify-between gap-4 p-6 md:p-8"
         >
           <div class="space-y-3">
-            <p class="font-mono text-xs tracking-wider text-primary uppercase">
+            <p
+              class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
+            >
               {{ t('about.bento.status.eyebrow') }}
             </p>
             <div class="flex items-center gap-2">
-              <span class="size-2.5 rounded-full bg-emerald-500" />
+              <span
+                aria-hidden="true"
+                class="size-2.5 rounded-full bg-emerald-500"
+              />
               <h2 class="text-xl font-semibold">
                 {{ t('about.bento.status.title') }}
               </h2>
@@ -110,7 +117,9 @@ const timeline = computed(() => [
           class="bento-card space-y-5 p-6 md:col-span-2 md:p-8"
         >
           <div class="space-y-1">
-            <p class="font-mono text-xs tracking-wider text-primary uppercase">
+            <p
+              class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
+            >
               {{ t('about.bento.timeline.eyebrow') }}
             </p>
             <h2 class="text-xl font-semibold">
@@ -125,6 +134,7 @@ const timeline = computed(() => [
               class="relative space-y-1"
             >
               <span
+                aria-hidden="true"
                 class="absolute top-1.5 -left-[25px] size-2.5 rounded-full border-2 border-default"
                 :class="item.active ? 'bg-emerald-500' : 'bg-zinc-400 dark:bg-zinc-600'"
               />
@@ -141,7 +151,9 @@ const timeline = computed(() => [
           class="bento-card space-y-5 p-6 md:p-8"
         >
           <div class="space-y-1">
-            <p class="font-mono text-xs tracking-wider text-primary uppercase">
+            <p
+              class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
+            >
               {{ t('about.bento.stack.eyebrow') }}
             </p>
             <h2 class="text-xl font-semibold">

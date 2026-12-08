@@ -31,7 +31,7 @@ if (!project.value) {
 
 <template>
   <div ref="pageRef">
-    <UContainer class="py-16">
+    <UContainer class="py-12 md:py-16">
       <div
         v-if="project"
         class="mx-auto max-w-3xl"
@@ -53,12 +53,15 @@ if (!project.value) {
           class="space-y-4"
         >
           <div class="flex flex-wrap items-center gap-3">
-            <span class="font-mono text-xs text-muted">
+            <time
+              :datetime="project.date"
+              class="font-mono text-xs text-muted"
+            >
               {{ project.date }}
-            </span>
+            </time>
           </div>
 
-          <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 class="text-3xl font-bold sm:text-4xl">
             {{ project.title }}
           </h1>
 

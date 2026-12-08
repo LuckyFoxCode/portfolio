@@ -90,6 +90,14 @@ html.motion-ready [data-motion] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .bento-card-interactive {
+    transition: none;
+  }
+
+  .bento-card-interactive:hover {
+    transform: none;
+  }
+
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;

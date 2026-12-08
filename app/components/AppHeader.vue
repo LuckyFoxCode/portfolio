@@ -35,6 +35,7 @@ const items = computed<NavigationMenuItem[]>(() => [
         <UButton
           icon="i-lucide-globe"
           :label="locale.toUpperCase()"
+          :aria-label="t('nav.changeLanguage')"
           color="neutral"
           variant="ghost"
         />
