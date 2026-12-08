@@ -13,6 +13,9 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2025-07-15',
+  experimental: {
+    viewTransition: true,
+  },
   devtools: { enabled: true },
   typescript: {
     strict: true,
