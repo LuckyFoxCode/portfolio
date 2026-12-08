@@ -35,7 +35,7 @@ const { t } = useI18n();
       <div class="space-y-4">
         <div
           v-if="props.project.image"
-          class="overflow-hidden rounded-xl border border-zinc-200/90 bg-zinc-100/80 p-1 dark:border-white/[0.08] dark:bg-zinc-950/70 dark:p-0"
+          class="overflow-hidden rounded-xl border border-zinc-200/90 bg-zinc-100/80 p-1 dark:border-white/8 dark:bg-zinc-950/70 dark:p-0"
         >
           <NuxtImg
             :src="props.project.image"
