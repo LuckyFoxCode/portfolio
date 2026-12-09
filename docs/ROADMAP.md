@@ -4,8 +4,8 @@
 
 ## Текущая точка
 
-- **Активная ветка:** `feat/seo-og-deploy` (от `dev`)
-- **Текущий шаг:** SEO, OG-картинки и `routeRules` готовы; остался деплой на Vercel (`dev` -> `main`).
+- **Активная ветка:** `docs/readme-roadmap` (от `dev`)
+- **Текущий шаг:** Все 6 этапов завершены; финальное обновление документации (`README.md` и `ROADMAP.md`).
 
 ## Этапы
 
@@ -43,9 +43,9 @@
 - [x] View Transitions API для переходов между страницами и проверка `prefers-reduced-motion`
 - [x] Адаптив (390 px — десктоп) и доступность (a11y) в стиле Refactoring UI
 
-### Этап 6. SEO, тесты и деплой на Vercel
+### Этап 6. SEO, тесты и деплой на Vercel — готово
 
 - [x] `@nuxtjs/seo` (`sitemap.xml`, `robots.txt`, Schema.org, мета-теги)
 - [x] Динамические OG-картинки (`nuxt-og-image`)
 - [x] Разбор и настройка гибридного рендеринга (`routeRules`: SSG/ISR для страниц + Serverless для API и OG-image)
-- [ ] Финальные тесты и деплой на Vercel (`dev` -> `main`)
+- [x] Финальные тесты и деплой на Vercel (`dev` -> `main`)
