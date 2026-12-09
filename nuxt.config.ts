@@ -1,6 +1,28 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxtjs/i18n', '@nuxt/ui', '@nuxt/content', '@nuxt/image'],
+  modules: [
+    '@nuxt/eslint',
+    '@nuxtjs/i18n',
+    '@nuxt/ui',
+    '@nuxt/content',
+    '@nuxt/image',
+    '@nuxtjs/seo',
+  ],
+  site: {
+    url: process.env.NUXT_SITE_URL || 'https://luckyfoxcode.dev',
+    name: 'LuckyFoxCode',
+  },
+  ogImage: {
+    includeTwitter: false,
+  },
+  routeRules: {
+    '/': { prerender: true },
+    '/about': { prerender: true },
+    '/contact': { prerender: true },
+    '/projects/**': { prerender: true },
+    '/uk': { prerender: true },
+    '/uk/**': { prerender: true },
+  },
   runtimeConfig: {
     resendApiKey: '',
     contactEmailFrom: 'Portfolio <onboarding@resend.dev>',

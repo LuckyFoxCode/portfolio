@@ -4,8 +4,8 @@
 
 ## Текущая точка
 
-- **Активная ветка:** `feat/responsive-a11y` (от `dev`)
-- **Текущий шаг:** Этап 5 завершён (анимации, адаптив и a11y); следующий — Этап 6 (SEO, OG-картинки, `routeRules`, деплой на Vercel).
+- **Активная ветка:** `feat/seo-og-deploy` (от `dev`)
+- **Текущий шаг:** SEO, OG-картинки и `routeRules` готовы; остался деплой на Vercel (`dev` -> `main`).
 
 ## Этапы
 
@@ -45,7 +45,7 @@
 
 ### Этап 6. SEO, тесты и деплой на Vercel
 
-- [ ] `@nuxtjs/seo` (`sitemap.xml`, `robots.txt`, Schema.org, мета-теги)
-- [ ] Динамические OG-картинки (`nuxt-og-image`)
-- [ ] Разбор и настройка гибридного рендеринга (`routeRules`: SSG/ISR для страниц + Serverless для API и OG-image)
+- [x] `@nuxtjs/seo` (`sitemap.xml`, `robots.txt`, Schema.org, мета-теги)
+- [x] Динамические OG-картинки (`nuxt-og-image`)
+- [x] Разбор и настройка гибридного рендеринга (`routeRules`: SSG/ISR для страниц + Serverless для API и OG-image)
 - [ ] Финальные тесты и деплой на Vercel (`dev` -> `main`)

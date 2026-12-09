@@ -27,6 +27,22 @@ if (!project.value) {
     fatal: true,
   });
 }
+
+usePageSeo({
+  title: () => project.value?.title ?? t('seo.projects.title'),
+  description: () => project.value?.description ?? '',
+  badge: () => t('seo.caseStudyBadge'),
+  tags: () => project.value?.stack,
+  ogType: 'article',
+});
+
+useSchemaOrg([
+  defineArticle({
+    headline: () => project.value?.title ?? '',
+    description: () => project.value?.description ?? '',
+    datePublished: () => project.value?.date ?? '',
+  }),
+]);
 </script>
 
 <template>

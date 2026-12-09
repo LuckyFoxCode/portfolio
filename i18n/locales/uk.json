@@ -149,5 +149,24 @@
         "errorDescription": "Під час надсилання сталася помилка. Будь ласка, спробуйте пізніше."
       }
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Портфоліо Frontend-розробника",
+      "description": "Портфоліо Junior / Trainee Frontend-розробника: кейси та проєкти на Vue 3, Nuxt 4, TypeScript і Tailwind CSS."
+    },
+    "projects": {
+      "title": "Проєкти",
+      "description": "Інженерні кейси та пет-проєкти на Vue 3, Nuxt 4, TypeScript і Tailwind CSS."
+    },
+    "about": {
+      "title": "Про мене",
+      "description": "Досвід роботи в Merge Rocks, поточний стек технологій і шлях у фронтенд-розробці."
+    },
+    "contact": {
+      "title": "Контакти",
+      "description": "Зв'яжіться зі мною щодо Junior / Trainee Frontend позицій або співпраці."
+    },
+    "caseStudyBadge": "Кейс"
   }
 }
