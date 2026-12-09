@@ -2,6 +2,12 @@
 const { t } = useI18n();
 const pageRef = ref<HTMLElement | null>(null);
 
+usePageSeo({
+  title: () => t('seo.contact.title'),
+  description: () => t('seo.contact.description'),
+  badge: 'LuckyFoxCode',
+});
+
 useGsap(pageRef, () => {
   revealHero();
   revealBatch('[data-motion="contact-card"]', { stagger: 0.1 });

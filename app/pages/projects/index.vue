@@ -3,6 +3,12 @@ const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const pageRef = ref<HTMLElement | null>(null);
 
+usePageSeo({
+  title: () => t('seo.projects.title'),
+  description: () => t('seo.projects.description'),
+  badge: 'LuckyFoxCode',
+});
+
 useGsap(pageRef, () => {
   revealHero();
   revealBatch('[data-motion="project-card"]', { stagger: 0.08 });

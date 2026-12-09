@@ -3,6 +3,13 @@ const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const pageRef = ref<HTMLElement | null>(null);
 
+usePageSeo({
+  title: () => t('seo.home.title'),
+  description: () => t('seo.home.description'),
+  badge: () => t('home.eyebrow'),
+  tags: ['Vue 3', 'Nuxt 4', 'TypeScript', 'Tailwind CSS'],
+});
+
 useGsap(pageRef, () => {
   revealHero('[data-motion="hero"]', { duration: 0.55 });
   revealHero('[data-motion="hero-card"]', { y: 20, duration: 0.6, delay: 0.2, stagger: 0 });

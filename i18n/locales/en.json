@@ -149,5 +149,24 @@
         "errorDescription": "Something went wrong while sending your message. Please try again later."
       }
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Frontend Developer Portfolio",
+      "description": "Junior / Trainee Frontend Developer portfolio: Vue 3, Nuxt 4, TypeScript, Tailwind CSS, and engineering case studies."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Engineering case studies and pet projects built with Vue 3, Nuxt 4, TypeScript, and Tailwind CSS."
+    },
+    "about": {
+      "title": "About",
+      "description": "Background, commercial experience at Merge Rocks, current tech stack, and frontend development path."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Get in touch regarding Junior / Trainee Frontend Developer opportunities or collaboration."
+    },
+    "caseStudyBadge": "Case Study"
   }
 }
