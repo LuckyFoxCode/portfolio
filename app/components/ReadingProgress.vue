@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { isHoliday } = useHolidayMode();
 const progress = ref(0);
 let rafId: number | null = null;
 
@@ -33,6 +34,7 @@ onUnmounted(() => {
 
 <template>
   <div
+    v-if="!isHoliday"
     aria-hidden="true"
     class="pointer-events-none fixed inset-x-0 top-(--ui-header-height) z-30 h-0.5 bg-zinc-200/40 dark:bg-white/5"
   >
