@@ -112,6 +112,51 @@ html.motion-ready [data-motion] {
   }
 }
 
+@keyframes garland-twinkle-idle {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes garland-twinkle-lit {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes garland-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.garland-bulb-idle {
+  animation: garland-twinkle-idle var(--twinkle-duration, 3.2s) ease-in-out var(--twinkle-delay, 0s)
+    infinite;
+}
+
+.garland-bulb-lit {
+  animation: garland-twinkle-lit var(--twinkle-duration, 2.8s) ease-in-out var(--twinkle-delay, 0s)
+    infinite;
+}
+
+.garland-halo-lit {
+  animation: garland-glow-pulse var(--twinkle-duration, 2.8s) ease-in-out var(--twinkle-delay, 0s)
+    infinite;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -137,6 +182,12 @@ html.motion-ready [data-motion] {
 
   .bento-card-interactive:hover {
     transform: none;
+  }
+
+  .garland-bulb-idle,
+  .garland-bulb-lit,
+  .garland-halo-lit {
+    animation: none !important;
   }
 
   ::view-transition-old(*),
