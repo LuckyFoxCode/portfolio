@@ -7,8 +7,12 @@
     "skipToContent": "Skip to main content",
     "changeLanguage": "Change language"
   },
+  "person": {
+    "fullName": "Serhii Shabala"
+  },
   "social": {
     "github": "GitHub",
+    "linkedin": "LinkedIn",
     "telegram": "Telegram · Dev Notes",
     "twitch": "Twitch · Live Coding"
   },

@@ -120,15 +120,11 @@ const approachCards = computed(() => [
           class="glass-surface space-y-5 rounded-2xl p-6 lg:col-span-5"
         >
           <div class="flex items-start justify-between gap-4">
-            <div class="min-w-0 space-y-1">
-              <p
-                class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
-              >
-                {{ t('home.profileCard.statusLabel') }}
+            <div class="min-w-0 space-y-0.5">
+              <p class="text-base font-semibold">
+                {{ t('person.fullName') }}
               </p>
-              <p class="font-semibold">
-                {{ t('home.profileCard.statusValue') }}
-              </p>
+              <p class="font-mono text-xs text-muted">LuckyFoxCode</p>
             </div>
             <UBadge
               color="primary"
@@ -141,6 +137,17 @@ const approachCards = computed(() => [
           </div>
 
           <div class="space-y-4 border-y border-zinc-200/70 py-4 dark:border-zinc-800/70">
+            <div class="space-y-1">
+              <p
+                class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
+              >
+                {{ t('home.profileCard.statusLabel') }}
+              </p>
+              <p class="text-sm font-medium">
+                {{ t('home.profileCard.statusValue') }}
+              </p>
+            </div>
+
             <div class="space-y-1">
               <p class="font-mono text-xs text-muted">
                 {{ t('home.profileCard.focusLabel') }}

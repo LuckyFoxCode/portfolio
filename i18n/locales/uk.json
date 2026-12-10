@@ -7,8 +7,12 @@
     "skipToContent": "Перейти до основного вмісту",
     "changeLanguage": "Змінити мову"
   },
+  "person": {
+    "fullName": "Сергій Шабала"
+  },
   "social": {
     "github": "GitHub",
+    "linkedin": "LinkedIn",
     "telegram": "Telegram · Нотатки",
     "twitch": "Twitch · Лайв-кодинг"
   },
