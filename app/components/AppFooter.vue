@@ -1,13 +1,21 @@
 <script setup lang="ts">
 const { t } = useI18n();
+const localePath = useLocalePath();
 </script>
 
 <template>
   <UFooter>
     <template #left>
-      <p class="text-sm text-muted">
-        © {{ new Date().getFullYear() }} {{ t('person.fullName') }} · LuckyFoxCode
-      </p>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+        <p>© {{ new Date().getFullYear() }} {{ t('person.fullName') }} · LuckyFoxCode</p>
+        <span aria-hidden="true">·</span>
+        <NuxtLink
+          :to="localePath('/privacy')"
+          class="transition-colors hover:text-default focus-visible:rounded focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none"
+        >
+          {{ t('nav.privacy') }}
+        </NuxtLink>
+      </div>
     </template>
 
     <template #right>

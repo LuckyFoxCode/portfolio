@@ -3,6 +3,7 @@ import type { FormSubmitEvent } from '@nuxt/ui';
 import { contactSchema, type ContactInput } from '#shared/schemas/contact';
 
 const { t } = useI18n();
+const localePath = useLocalePath();
 
 const state = reactive<ContactInput>({
   name: '',
@@ -101,12 +102,29 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
       :description="t('contact.form.status.errorDescription')"
     />
 
-    <UButton
-      type="submit"
-      icon="i-lucide-send"
-      :loading="status === 'submitting'"
-    >
-      {{ status === 'submitting' ? t('contact.form.submitting') : t('contact.form.submit') }}
-    </UButton>
+    <div class="space-y-3">
+      <UButton
+        type="submit"
+        icon="i-lucide-send"
+        :loading="status === 'submitting'"
+      >
+        {{ status === 'submitting' ? t('contact.form.submitting') : t('contact.form.submit') }}
+      </UButton>
+
+      <i18n-t
+        keypath="contact.form.privacyNotice"
+        tag="p"
+        class="text-xs leading-relaxed text-muted"
+      >
+        <template #link>
+          <NuxtLink
+            :to="localePath('/privacy')"
+            class="underline decoration-zinc-400/60 underline-offset-4 transition-colors hover:text-default dark:decoration-zinc-500/60"
+          >
+            {{ t('contact.form.privacyLink') }}
+          </NuxtLink>
+        </template>
+      </i18n-t>
+    </div>
   </UForm>
 </template>

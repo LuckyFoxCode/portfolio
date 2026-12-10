@@ -19,6 +19,7 @@ export default defineNuxtConfig({
     '/': { prerender: true },
     '/about': { prerender: true },
     '/contact': { prerender: true },
+    '/privacy': { prerender: true },
     '/projects/**': { prerender: true },
     '/uk': { prerender: true },
     '/uk/**': { prerender: true },
