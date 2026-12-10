@@ -26,8 +26,44 @@
     @apply rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-colors duration-200 dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)];
   }
 
+  .bento-card-spotlight {
+    @apply relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-colors duration-200 hover:border-emerald-500/35 dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] dark:hover:border-emerald-400/35;
+  }
+
   .bento-card-interactive {
-    @apply rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-emerald-500/45 hover:bg-white/95 hover:shadow-md dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] dark:hover:border-emerald-400/45 dark:hover:bg-zinc-900/85 dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_16px_36px_-14px_rgba(16,185,129,0.22)];
+    @apply relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-emerald-500/45 hover:bg-white/95 hover:shadow-md dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] dark:hover:border-emerald-400/45 dark:hover:bg-zinc-900/85 dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_16px_36px_-14px_rgba(16,185,129,0.22)];
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .bento-card-interactive::before,
+    .bento-card-spotlight::before {
+      content: '';
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(
+        420px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+        rgba(16, 185, 129, 0.11),
+        transparent 65%
+      );
+      transition: opacity 250ms ease;
+    }
+
+    .dark .bento-card-interactive::before,
+    .dark .bento-card-spotlight::before {
+      background: radial-gradient(
+        420px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+        rgba(16, 185, 129, 0.15),
+        transparent 65%
+      );
+    }
+
+    .bento-card-interactive:hover::before,
+    .bento-card-spotlight:hover::before {
+      opacity: 1;
+    }
   }
 
   .glass-surface {
@@ -76,6 +112,51 @@ html.motion-ready [data-motion] {
   }
 }
 
+@keyframes garland-twinkle-idle {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes garland-twinkle-lit {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes garland-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.garland-bulb-idle {
+  animation: garland-twinkle-idle var(--twinkle-duration, 3.2s) ease-in-out var(--twinkle-delay, 0s)
+    infinite;
+}
+
+.garland-bulb-lit {
+  animation: garland-twinkle-lit var(--twinkle-duration, 2.8s) ease-in-out var(--twinkle-delay, 0s)
+    infinite;
+}
+
+.garland-halo-lit {
+  animation: garland-glow-pulse var(--twinkle-duration, 2.8s) ease-in-out var(--twinkle-delay, 0s)
+    infinite;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -94,8 +175,19 @@ html.motion-ready [data-motion] {
     transition: none;
   }
 
+  .bento-card-interactive::before,
+  .bento-card-spotlight::before {
+    display: none;
+  }
+
   .bento-card-interactive:hover {
     transform: none;
+  }
+
+  .garland-bulb-idle,
+  .garland-bulb-lit,
+  .garland-halo-lit {
+    animation: none !important;
   }
 
   ::view-transition-old(*),

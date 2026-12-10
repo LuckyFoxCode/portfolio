@@ -4,23 +4,28 @@
     "projects": "Projects",
     "about": "About",
     "contact": "Contact",
+    "privacy": "Privacy",
     "skipToContent": "Skip to main content",
     "changeLanguage": "Change language"
   },
+  "person": {
+    "fullName": "Serhii Shabala"
+  },
   "social": {
     "github": "GitHub",
+    "linkedin": "LinkedIn",
     "telegram": "Telegram · Dev Notes",
     "twitch": "Twitch · Live Coding"
   },
   "home": {
-    "eyebrow": "Junior / Trainee Frontend Developer",
+    "eyebrow": "Junior Frontend Developer · Vue / Nuxt / TypeScript",
     "title": "Building clean, responsive interfaces with Vue, Nuxt, and TypeScript.",
-    "subtitle": "Previously worked ~9 months as a Junior Frontend Developer (React & Webflow) at Merge Rocks. Returning to development with modern TypeScript, Vue 3, and Nuxt 4 projects.",
+    "subtitle": "Commercial frontend experience (~9 months at Merge Rocks with React, TypeScript, and Storybook). Focused on modern Vue 3, Nuxt 4, and TypeScript applications.",
     "ctaPrimary": "View projects",
     "ctaSecondary": "Get in touch",
     "profileCard": {
       "statusLabel": "Current status",
-      "statusValue": "Open to Junior / Trainee roles",
+      "statusValue": "Open to Junior Frontend roles",
       "location": "Ukraine · Remote",
       "focusLabel": "Current focus",
       "focusValue": "Vue 3, Nuxt 4, TypeScript, Tailwind CSS",
@@ -30,60 +35,78 @@
     },
     "featured": {
       "title": "Selected Projects",
-      "description": "Real apps and pet projects I built to practice modern frontend architecture and UI.",
+      "description": "Production apps and engineering case studies built with Vue 3, Nuxt 4, and TypeScript.",
       "viewAll": "All projects"
     },
     "approach": {
       "title": "What I Focus On",
-      "description": "Core habits I practice in every project.",
+      "description": "Engineering habits I bring to every project.",
       "cards": {
         "ui": {
+          "metric": "390px+",
           "title": "Clean & Responsive UI",
-          "description": "Building readable layouts from 390px mobile screens to desktop with Tailwind CSS and accessible components."
+          "description": "Building readable interfaces from 390px mobile screens to desktop with Tailwind CSS and accessible components."
         },
         "types": {
-          "title": "TypeScript & State",
-          "description": "Using strict TypeScript, Pinia stores, and Zod validation so data flows stay predictable."
+          "metric": "strict",
+          "title": "TypeScript & Predictable State",
+          "description": "Using strict TypeScript, Pinia stores, and Zod validation so client and server data flows stay reliable."
         },
         "growth": {
-          "title": "Consistent Practice",
-          "description": "Shipping real projects step by step, reviewing code, and improving linting, formatting, and test coverage."
+          "metric": "90%+ cov",
+          "title": "Maintainable Workflow",
+          "description": "Shipping features iteratively with ESLint, Prettier, Vitest coverage, and GitHub Actions CI checks."
         }
       }
     },
     "cta": {
-      "title": "Looking for a Junior / Trainee Frontend role",
-      "description": "Ready to join a remote team, contribute to real product tasks, and keep growing alongside experienced developers.",
+      "title": "Looking for a Junior Frontend Developer role",
+      "description": "Ready to join a remote product team, take on real UI and feature tasks, and deliver clean code through code reviews and QA cycles.",
       "button": "Contact me"
     }
   },
   "projects": {
     "title": "Projects",
-    "description": "Personal and practical projects built with Vue, Nuxt, and TypeScript.",
+    "description": "Engineering case studies built with Vue 3, Nuxt 4, and TypeScript.",
     "empty": "No projects found.",
     "featuredBadge": "Featured",
     "backToProjects": "Back to projects",
     "sourceCode": "Source code",
     "liveDemo": "Live demo",
+    "onThisPage": "On this page",
     "notFound": "Project not found"
   },
   "about": {
     "title": "About",
-    "subtitle": "Junior / Trainee Frontend Developer from Ukraine, returning to active development with Vue, Nuxt, and TypeScript.",
+    "subtitle": "Junior Frontend Developer from Ukraine focused on Vue 3, Nuxt 4, and TypeScript.",
     "bento": {
       "story": {
         "eyebrow": "Story",
-        "title": "Returning to frontend with a clearer focus",
-        "body": "I started in commercial frontend development in 2021 at Merge Rocks (~9 months with React and Webflow) after completing a Front-End course at Beetroot Academy. After a break between 2022 and 2025, I returned to coding in late 2025 from home in Ukraine — rebuilding momentum daily through real projects on Vue 3, TypeScript, Tailwind CSS, and Nuxt 4, while sharing my learning process via live-coding streams on Twitch and dev notes on Telegram."
+        "title": "Commercial foundation and a focused return to frontend",
+        "body": "I started in commercial frontend development in 2021 at Merge Rocks (~9 months with React, TypeScript, Storybook, and Webflow) after graduating from Beetroot Academy. After pausing development during 2022–2025 due to the war in Ukraine, I returned in late 2025 with a sharper engineering focus — building production applications on Vue 3, Nuxt 4, TypeScript, and Tailwind CSS while sharing my work on Twitch live-coding streams and Telegram dev notes."
       },
       "status": {
         "eyebrow": "Availability",
         "title": "Open for work",
-        "body": "Looking for Junior or Trainee Frontend Developer positions (remote). Comfortable with English documentation and team workflows.",
+        "body": "Looking for remote Junior Frontend Developer roles. Comfortable with English documentation, Git/PR workflows, code reviews, and QA collaboration.",
         "tags": {
           "remote": "Remote",
           "location": "Ukraine · UTC+2",
-          "level": "Junior / Trainee"
+          "level": "Junior Frontend"
+        }
+      },
+      "highlights": {
+        "stack": {
+          "value": "Vue / Nuxt",
+          "label": "Core focus"
+        },
+        "projects": {
+          "value": "3",
+          "label": "Shipped apps"
+        },
+        "quality": {
+          "value": "90%+",
+          "label": "Test coverage"
         }
       },
       "timeline": {
@@ -92,13 +115,18 @@
         "items": {
           "current": {
             "period": "Late 2025 — Present",
-            "role": "Self-driven Frontend Practice",
-            "details": "Building Note Flow (Vue 3 + Pinia), FoxSphere (Nuxt 4), and this portfolio with TypeScript and automated checks."
+            "role": "Frontend Engineering · Vue / Nuxt / TypeScript",
+            "details": "Designed and shipped Note Flow (Vue 3 + Pinia), FoxSphere Overlay (Nuxt 4 + Socket.io in production on Twitch streams), and this portfolio with strict TypeScript, Zod, Vitest, and CI."
           },
           "mergeRocks": {
             "period": "2021 (~9 months)",
             "role": "Junior Frontend Developer · Merge Rocks",
-            "details": "Commercial web development with React and Webflow in a product team."
+            "details": "Worked on the company website redesign and a standalone SPA in a product team:",
+            "points": {
+              "redesign": "Built reusable UI components from Figma mockups in React, TypeScript, and Storybook (after initially prototyping the redesign in Webflow).",
+              "spa": "Developed a standalone React SPA in collaboration with a mid-level frontend developer.",
+              "workflow": "Worked in an Agile team process: daily stand-ups, task tracking, Pull Requests, code reviews with a senior mentor, and QA feedback cycles."
+            }
           },
           "beetroot": {
             "period": "Foundation",
@@ -109,9 +137,9 @@
       },
       "stack": {
         "eyebrow": "Tech Stack",
-        "title": "Skills & Current Focus",
-        "usedLabel": "Used in projects",
-        "learningLabel": "Learning & practicing now"
+        "title": "Skills & Tooling",
+        "coreLabel": "Core stack",
+        "toolingLabel": "Tooling & prior experience"
       },
       "cta": {
         "title": "Want to check out my code or talk about a role?",
@@ -122,10 +150,10 @@
   },
   "contact": {
     "title": "Contact",
-    "description": "Have a Junior / Trainee role, internship, or project question? Send a message or reach out directly.",
+    "description": "Have a Junior Frontend Developer role or project question? Send a message or reach out directly.",
     "direct": {
       "title": "Direct links",
-      "description": "You can also find my code, dev updates, and streams here."
+      "description": "You can also find my code, LinkedIn profile, dev updates, and streams here."
     },
     "form": {
       "name": {
@@ -142,30 +170,84 @@
       },
       "submit": "Send message",
       "submitting": "Sending...",
+      "privacyNotice": "Your message is only used to reply to you. See the {link}.",
+      "privacyLink": "Privacy Policy",
+      "validation": {
+        "nameMin": "Name must be at least 2 characters.",
+        "nameMax": "Name must be at most 100 characters.",
+        "emailInvalid": "Please enter a valid email address.",
+        "messageMin": "Message must be at least 10 characters.",
+        "messageMax": "Message must be at most 2000 characters."
+      },
       "status": {
         "successTitle": "Message sent",
         "successDescription": "Thanks for reaching out. I will reply as soon as possible.",
+        "rateLimitedTitle": "Too many messages",
+        "rateLimitedDescription": "You have sent several messages recently. Please wait a few minutes and try again.",
         "errorTitle": "Could not send message",
         "errorDescription": "Something went wrong while sending your message. Please try again later."
       }
     }
   },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "How personal data is handled on this website.",
+    "contactLink": "contact page",
+    "sections": {
+      "dataCollected": {
+        "title": "1. Data collected",
+        "body": "This site does not require registration or user accounts. The only personal data collected is what you voluntarily submit through the contact form: your name, email address, and message."
+      },
+      "purpose": {
+        "title": "2. Purpose of processing",
+        "body": "Your contact form details are used solely to read your inquiry and reply to you regarding job opportunities, projects, or collaboration. Your data is never sold or used for marketing newsletters."
+      },
+      "thirdParties": {
+        "title": "3. Third-party services",
+        "body": "Contact form submissions are delivered via Resend (email delivery provider) directly to the site owner's inbox and are not stored in a separate database on this site. The site is hosted on Vercel, which may process standard technical server logs (such as IP address and user agent) to ensure security and reliability."
+      },
+      "cookies": {
+        "title": "4. Cookies, analytics, and browser storage",
+        "body": "This site does not use advertising or cross-site tracking cookies. Aggregated, cookieless traffic statistics are collected via Vercel Web Analytics without storing personal data. Only essential browser storage may be used to remember interface preferences such as your selected color theme (light or dark)."
+      },
+      "rights": {
+        "title": "5. Retention and your rights",
+        "body": "Messages are kept in the owner's email inbox only as long as needed to communicate with you. You can request access to, correction of, or deletion of your personal data at any time via the {link}."
+      }
+    }
+  },
+  "error": {
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has been moved."
+    },
+    "server": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred while loading this page. Please try again or return to the home page."
+    },
+    "backHome": "Back to home",
+    "viewProjects": "View projects"
+  },
   "seo": {
     "home": {
-      "title": "Frontend Developer Portfolio",
-      "description": "Junior / Trainee Frontend Developer portfolio: Vue 3, Nuxt 4, TypeScript, Tailwind CSS, and engineering case studies."
+      "title": "Junior Frontend Developer Portfolio",
+      "description": "Junior Frontend Developer portfolio: Vue 3, Nuxt 4, TypeScript, Tailwind CSS, and engineering case studies."
     },
     "projects": {
       "title": "Projects",
-      "description": "Engineering case studies and pet projects built with Vue 3, Nuxt 4, TypeScript, and Tailwind CSS."
+      "description": "Engineering case studies built with Vue 3, Nuxt 4, TypeScript, and Tailwind CSS."
     },
     "about": {
       "title": "About",
-      "description": "Background, commercial experience at Merge Rocks, current tech stack, and frontend development path."
+      "description": "Background, commercial experience at Merge Rocks, tech stack, and frontend development path."
     },
     "contact": {
       "title": "Contact",
-      "description": "Get in touch regarding Junior / Trainee Frontend Developer opportunities or collaboration."
+      "description": "Get in touch regarding Junior Frontend Developer opportunities or collaboration."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How personal data from the contact form and technical browser settings are handled on LuckyFoxCode."
     },
     "caseStudyBadge": "Case Study"
   }

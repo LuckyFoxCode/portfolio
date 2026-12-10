@@ -4,8 +4,8 @@
 
 ## Текущая точка
 
-- **Активная ветка:** `docs/readme-roadmap` (от `dev`)
-- **Текущий шаг:** Все 6 этапов завершены; финальное обновление документации (`README.md` и `ROADMAP.md`).
+- **Активная ветка:** `dev`
+- **Текущий шаг:** Выполнены этапы 7–10 (v1.1); после выкатки `dev` → `main` остаётся финальный аудит Lighthouse на продакшен-URL и мелкий контентный бэклог.
 
 ## Этапы
 
@@ -49,3 +49,41 @@
 - [x] Динамические OG-картинки (`nuxt-og-image`)
 - [x] Разбор и настройка гибридного рендеринга (`routeRules`: SSG/ISR для страниц + Serverless для API и OG-image)
 - [x] Финальные тесты и деплой на Vercel (`dev` -> `main`)
+
+## Пост-релизные улучшения (v1.1)
+
+Каждая задача/этап выполняется в отдельной ветке от `dev` (`feat/...`, `content/...`, `fix/...`, `test/...`). Подробное ТЗ, договорённости и разбивка на ветки — в [`docs/V1_1_PLAN.md`](V1_1_PLAN.md).
+
+### Этап 7. Контент и позиционирование под найм — готово (с небольшим бэклогом)
+
+- [x] Расширить кейсы проектов (`content/{en,uk}/projects/*.md`): продуктовая задача, ключевые фичи, инженерные вызовы и компромиссы, конкретные результаты
+- [x] Актуализировать `portfolio-v1.md`: обновить стек (`Zod`, `Resend`, `GSAP`, `Vitest`, `@nuxtjs/seo`, Vercel) и добавить `liveUrl`
+- [x] Обновить копирайт и позиционирование (`i18n/locales/{en,uk}.json`, `app/pages/about.vue`): убрать занижающие формулировки (`Trainee`, `internship`, `pet projects`), пересмотреть `learningStack` и раскрыть коммерческий опыт в Merge Rocks конкретными задачами
+- [x] Добавить реальное имя (`Serhii Shabala`), `jobTitle` в `definePerson` и LinkedIn
+- [ ] _В долге:_ заменить SVG-заглушку `public/images/projects/portfolio-v1.svg` на реальный скриншот (и при желании добавить доп. скриншоты кейсов)
+- [ ] _В долге:_ добавить кнопку скачивания CV (PDF в `public/`) и при желании прямой email с копированием в буфер
+
+### Этап 8. Приватность, обработка ошибок и безопасность — готово
+
+- [x] Добавить страницу `/privacy` (EN + UK) с описанием обработки данных контактной формы и Resend, ссылку в `AppFooter.vue` и короткую сноску в `ContactForm.vue`
+- [x] Создать кастомную страницу ошибок `app/error.vue` (404 / 500 в стиле сайта с возвратом на главную)
+- [x] Добавить антиспам в `server/api/contact.post.ts` (honeypot-поле + rate limiting по IP) и локализовать сообщения ошибок Zod-валидации для EN/UK
+- [x] Настроить базовые security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`)
+- [ ] _В долге (когда появится свой домен):_ верифицировать домен отправителя в Resend и задать `NUXT_CONTACT_EMAIL_FROM` в Vercel (сейчас работает через `onboarding@resend.dev`)
+
+### Этап 9. UI-полировка и микро-интеракции (Apple Pro × Linear) — готово
+
+- [x] Усилить Hero и статус: более выразительный заголовок с деликатным градиентом в dark mode и живой индикатор статуса `Open to work` (`motion-safe:animate-ping`)
+- [x] Добавить контраст масштабов внутри Bento-сетки (`index.vue`, `about.vue`): витринные акценты и цифры/метрики вместо однообразных текстовых карточек
+- [x] Добавить cursor spotlight на `.bento-card-interactive` и `.bento-card-spotlight` (мягкий `emerald`-блик за курсором через CSS-переменные и `radial-gradient`, с уважением к `prefers-reduced-motion`)
+- [x] Оформить превью проектов в аккуратной рамке окна (`BrowserFrame.vue`) с мягким свечением позади и лёгким `scrub`-масштабированием на странице кейса
+- [x] Добавить скролл-интеракции: тонкий reading progress bar (`2px` под `AppHeader`) и Table of Contents с подсветкой активного раздела на `/projects/[slug]`, а также scroll-прорисовку линии таймлайна на `/about`
+- [x] Разнообразить вёрстку кейсов callout-блоками (`CaseCallout.vue`) и мини-карточками метрик (`CaseMetrics.vue`), плюс добавить сезонную скролл-гирлянду (`HolidayGarland.vue`, 10 дек — 10 янв)
+- [ ] _В долге (когда проектов станет 4+):_ добавить фильтр проектов по стеку на `/projects`
+
+### Этап 10. Аналитика, иконки, тесты и аудит — в завершении
+
+- [x] Подключить privacy-friendly аналитику без cookies (`@vercel/analytics/nuxt`) и обновить `/privacy`
+- [x] Добавить полный набор иконок и манифест (`favicon.svg`, `apple-touch-icon.png`, `site.webmanifest`)
+- [x] Написать unit-тесты для `server/api/contact.post.ts` (валидация, honeypot, rate limit, коды 200/400/500/502, санитизация `\r\n`) и отключить `passWithNoTests` в `vitest.config.ts`
+- [ ] Провести финальный аудит Lighthouse (Performance / Accessibility / Best Practices / SEO) на продакшен-URL после выкатки v1.1 (`dev` → `main`)

@@ -1,5 +1,5 @@
 export interface SocialLink {
-  key: 'github' | 'telegram' | 'twitch';
+  key: 'github' | 'linkedin' | 'telegram' | 'twitch';
   labelKey: string;
   handle: string;
   icon: string;
@@ -13,6 +13,13 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
     handle: '@LuckyFoxCode',
     icon: 'i-lucide-github',
     to: 'https://github.com/LuckyFoxCode',
+  },
+  {
+    key: 'linkedin',
+    labelKey: 'social.linkedin',
+    handle: 'in/luckyfoxcode',
+    icon: 'i-lucide-linkedin',
+    to: 'https://www.linkedin.com/in/luckyfoxcode/',
   },
   {
     key: 'telegram',

@@ -1,16 +1,37 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui';
-import { contactSchema, type ContactInput } from '#shared/schemas/contact';
+import { createContactSchema, type ContactInput } from '#shared/schemas/contact';
 
 const { t } = useI18n();
+const localePath = useLocalePath();
+
+const schema = computed(() =>
+  createContactSchema({
+    nameMin: t('contact.form.validation.nameMin'),
+    nameMax: t('contact.form.validation.nameMax'),
+    emailInvalid: t('contact.form.validation.emailInvalid'),
+    messageMin: t('contact.form.validation.messageMin'),
+    messageMax: t('contact.form.validation.messageMax'),
+  }),
+);
 
 const state = reactive<ContactInput>({
   name: '',
   email: '',
   message: '',
+  website: '',
 });
 
-const status = ref<'idle' | 'submitting' | 'success' | 'error'>('idle');
+const status = ref<'idle' | 'submitting' | 'success' | 'rateLimited' | 'error'>('idle');
+
+function getFetchStatusCode(error: unknown): number | undefined {
+  if (!error || typeof error !== 'object') {
+    return undefined;
+  }
+
+  const fetchError = error as { statusCode?: number; response?: { status?: number } };
+  return fetchError.statusCode ?? fetchError.response?.status;
+}
 
 async function onSubmit(event: FormSubmitEvent<ContactInput>) {
   status.value = 'submitting';
@@ -25,19 +46,35 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
     state.name = '';
     state.email = '';
     state.message = '';
-  } catch {
-    status.value = 'error';
+    state.website = '';
+  } catch (error) {
+    status.value = getFetchStatusCode(error) === 429 ? 'rateLimited' : 'error';
   }
 }
 </script>
 
 <template>
   <UForm
-    :schema="contactSchema"
+    :schema="schema"
     :state="state"
     class="space-y-5"
     @submit="onSubmit"
   >
+    <div
+      aria-hidden="true"
+      class="sr-only"
+    >
+      <label for="contact-website">Website</label>
+      <input
+        id="contact-website"
+        v-model="state.website"
+        name="website"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
     <UFormField
       :label="t('contact.form.name.label')"
       name="name"
@@ -92,6 +129,16 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
     />
 
     <UAlert
+      v-if="status === 'rateLimited'"
+      role="alert"
+      color="warning"
+      variant="subtle"
+      icon="i-lucide-clock"
+      :title="t('contact.form.status.rateLimitedTitle')"
+      :description="t('contact.form.status.rateLimitedDescription')"
+    />
+
+    <UAlert
       v-if="status === 'error'"
       role="alert"
       color="error"
@@ -101,12 +148,29 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
       :description="t('contact.form.status.errorDescription')"
     />
 
-    <UButton
-      type="submit"
-      icon="i-lucide-send"
-      :loading="status === 'submitting'"
-    >
-      {{ status === 'submitting' ? t('contact.form.submitting') : t('contact.form.submit') }}
-    </UButton>
+    <div class="space-y-3">
+      <UButton
+        type="submit"
+        icon="i-lucide-send"
+        :loading="status === 'submitting'"
+      >
+        {{ status === 'submitting' ? t('contact.form.submitting') : t('contact.form.submit') }}
+      </UButton>
+
+      <i18n-t
+        keypath="contact.form.privacyNotice"
+        tag="p"
+        class="text-xs leading-relaxed text-muted"
+      >
+        <template #link>
+          <NuxtLink
+            :to="localePath('/privacy')"
+            class="underline decoration-zinc-400/60 underline-offset-4 transition-colors hover:text-default dark:decoration-zinc-500/60"
+          >
+            {{ t('contact.form.privacyLink') }}
+          </NuxtLink>
+        </template>
+      </i18n-t>
+    </div>
   </UForm>
 </template>

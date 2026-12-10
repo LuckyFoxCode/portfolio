@@ -116,3 +116,69 @@ export function revealBatch(targets: gsap.DOMTarget, options: RevealOptions = {}
     },
   });
 }
+
+export interface ScrollLineOptions {
+  start?: string;
+  end?: string;
+  scrub?: number | boolean;
+}
+
+/**
+ * Progressively draws a vertical line via GPU-friendly `scaleY` tied to scroll.
+ * Must be called inside a `useGsap` setup callback.
+ */
+export function animateScrollLine(
+  target: gsap.DOMTarget,
+  trigger: gsap.DOMTarget,
+  options: ScrollLineOptions = {},
+) {
+  const { start = 'top 78%', end = 'bottom 65%', scrub = 0.4 } = options;
+  if (!gsap.utils.toArray(target).length || !gsap.utils.toArray(trigger).length) return;
+
+  return gsap.fromTo(
+    target,
+    { scaleY: 0 },
+    {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger,
+        start,
+        end,
+        scrub,
+      },
+    },
+  );
+}
+
+export interface ScrollScaleOptions {
+  from?: number;
+  to?: number;
+  start?: string;
+  end?: string;
+  scrub?: number | boolean;
+}
+
+/**
+ * Gently scales a showcase visual as the user scrolls past it using GSAP scrub.
+ * Must be called inside a `useGsap` setup callback.
+ */
+export function animateScrollScale(target: gsap.DOMTarget, options: ScrollScaleOptions = {}) {
+  const { from = 0.96, to = 1, start = 'top 92%', end = 'center 45%', scrub = 0.5 } = options;
+  if (!gsap.utils.toArray(target).length) return;
+
+  return gsap.fromTo(
+    target,
+    { scale: from },
+    {
+      scale: to,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: target,
+        start,
+        end,
+        scrub,
+      },
+    },
+  );
+}
