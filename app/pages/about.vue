@@ -12,7 +12,6 @@ usePageSeo({
 useSpotlight(pageRef);
 
 useGsap(pageRef, () => {
-  revealHero();
   revealBatch('[data-motion="bento-card"]', { stagger: 0.08 });
   animateScrollLine('[data-motion="timeline-line"]', '[data-motion="timeline-list"]');
 });

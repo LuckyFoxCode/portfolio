@@ -9,7 +9,6 @@ usePageSeo({
 });
 
 useGsap(pageRef, () => {
-  revealHero();
   revealBatch('[data-motion="contact-card"]', { stagger: 0.1 });
 });
 </script>

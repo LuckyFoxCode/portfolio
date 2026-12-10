@@ -13,9 +13,6 @@ usePageSeo({
 useSpotlight(pageRef);
 
 useGsap(pageRef, () => {
-  revealHero('[data-motion="hero"]', { duration: 0.55 });
-  revealHero('[data-motion="hero-card"]', { y: 20, duration: 0.6, delay: 0.2, stagger: 0 });
-
   revealOnScroll('[data-motion="featured-header"]');
   revealBatch('[data-motion="featured-card"]', { stagger: 0.1 });
   revealOnScroll('[data-motion="approach-header"]');
