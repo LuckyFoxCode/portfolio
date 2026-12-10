@@ -5,7 +5,7 @@
 ## Текущая точка
 
 - **Активная ветка:** `dev`
-- **Текущий шаг:** Выполнены этапы 7–8 (v1.1); далее по плану — этап 9 (UI-полировка Apple Pro × Linear) и этап 10 (аналитика, иконки, тесты, аудит).
+- **Текущий шаг:** Выполнены этапы 7–10 (v1.1); после выкатки `dev` → `main` остаётся финальный аудит Lighthouse на продакшен-URL и мелкий контентный бэклог.
 
 ## Этапы
 
@@ -71,18 +71,19 @@
 - [x] Настроить базовые security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`)
 - [ ] _В долге (когда появится свой домен):_ верифицировать домен отправителя в Resend и задать `NUXT_CONTACT_EMAIL_FROM` в Vercel (сейчас работает через `onboarding@resend.dev`)
 
-### Этап 9. UI-полировка и микро-интеракции (Apple Pro × Linear) — запланировано
+### Этап 9. UI-полировка и микро-интеракции (Apple Pro × Linear) — готово
 
-- [ ] Усилить Hero и статус: более выразительный заголовок с деликатным градиентом в dark mode и живой индикатор статуса `Open to work` (`animate-ping`)
-- [ ] Добавить контраст масштабов внутри Bento-сетки (`index.vue`, `about.vue`): витринные акценты и цифры/метрики вместо однообразных текстовых карточек
-- [ ] Добавить cursor spotlight на `.bento-card-interactive` (мягкий `emerald`-блик за курсором через CSS-переменные и `radial-gradient`, с уважением к `prefers-reduced-motion`)
-- [ ] Оформить превью проектов в аккуратной рамке окна (macOS/браузер) с мягким свечением позади и лёгким `scrub`-масштабированием на странице кейса
-- [ ] Добавить скролл-интеракции: тонкий reading progress bar (`2px` под `AppHeader`) и Table of Contents с подсветкой активного раздела на `/projects/[slug]`, а также scroll-прорисовку линии таймлайна на `/about`
-- [ ] Разнообразить верстку кейсов callout-блоками («Главный компромисс», «Результат») и мини-карточками метрик; добавить фильтр проектов по стеку на `/projects` (по мере роста числа кейсов)
+- [x] Усилить Hero и статус: более выразительный заголовок с деликатным градиентом в dark mode и живой индикатор статуса `Open to work` (`motion-safe:animate-ping`)
+- [x] Добавить контраст масштабов внутри Bento-сетки (`index.vue`, `about.vue`): витринные акценты и цифры/метрики вместо однообразных текстовых карточек
+- [x] Добавить cursor spotlight на `.bento-card-interactive` и `.bento-card-spotlight` (мягкий `emerald`-блик за курсором через CSS-переменные и `radial-gradient`, с уважением к `prefers-reduced-motion`)
+- [x] Оформить превью проектов в аккуратной рамке окна (`BrowserFrame.vue`) с мягким свечением позади и лёгким `scrub`-масштабированием на странице кейса
+- [x] Добавить скролл-интеракции: тонкий reading progress bar (`2px` под `AppHeader`) и Table of Contents с подсветкой активного раздела на `/projects/[slug]`, а также scroll-прорисовку линии таймлайна на `/about`
+- [x] Разнообразить вёрстку кейсов callout-блоками (`CaseCallout.vue`) и мини-карточками метрик (`CaseMetrics.vue`), плюс добавить сезонную скролл-гирлянду (`HolidayGarland.vue`, 10 дек — 10 янв)
+- [ ] _В долге (когда проектов станет 4+):_ добавить фильтр проектов по стеку на `/projects`
 
-### Этап 10. Аналитика, иконки, тесты и аудит — запланировано
+### Этап 10. Аналитика, иконки, тесты и аудит — в завершении
 
-- [ ] Подключить privacy-friendly аналитику без cookies (Vercel Web Analytics или Umami)
-- [ ] Добавить полный набор иконок и манифест (`favicon.svg`, `apple-touch-icon.png`, `site.webmanifest`)
-- [ ] Написать unit-тесты для `server/api/contact.post.ts` (валидация, honeypot, rate limit, коды 200/400/500/502) и отключить `passWithNoTests` в `vitest.config.ts` (+ опционально E2E smoke-тест на Playwright)
-- [ ] Провести финальный аудит Lighthouse (Performance / Accessibility / Best Practices / SEO) на продакшен-URL после выкатки v1.1
+- [x] Подключить privacy-friendly аналитику без cookies (`@vercel/analytics/nuxt`) и обновить `/privacy`
+- [x] Добавить полный набор иконок и манифест (`favicon.svg`, `apple-touch-icon.png`, `site.webmanifest`)
+- [x] Написать unit-тесты для `server/api/contact.post.ts` (валидация, honeypot, rate limit, коды 200/400/500/502, санитизация `\r\n`) и отключить `passWithNoTests` в `vitest.config.ts`
+- [ ] Провести финальный аудит Lighthouse (Performance / Accessibility / Best Practices / SEO) на продакшен-URL после выкатки v1.1 (`dev` → `main`)

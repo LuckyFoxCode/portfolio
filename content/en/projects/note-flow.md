@@ -48,6 +48,6 @@ Chose **client-side Pinia persistence** (`pinia-plugin-persistedstate`) instead 
 
 ## Outcome
 
-::case-callout{title="Outcome" variant="outcome"}
+::case-callout{title="Key takeaway" variant="outcome"}
 Shipped a live interactive demo on GitHub Pages with clean Vue 3 Composition API architecture, predictable Pinia state management, and strict TypeScript checking.
 ::

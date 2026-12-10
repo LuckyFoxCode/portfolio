@@ -53,6 +53,6 @@ Chose **hybrid rendering** (`routeRules` prerendering for content pages + Server
 
 ## Outcome
 
-::case-callout{title="Outcome" variant="outcome"}
+::case-callout{title="In production" variant="outcome"}
 Deployed to production on Vercel with 46 prerendered routes, 100% unit test coverage on shared validation contracts, and automated CI gates on every pull request.
 ::

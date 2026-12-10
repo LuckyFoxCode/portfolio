@@ -48,6 +48,6 @@ metrics:
 
 ## Результат
 
-::case-callout{title="Результат" variant="outcome"}
+::case-callout{title="Головний підсумок" variant="outcome"}
 Задеплоєно робоче інтерактивне демо на GitHub Pages із чистою архітектурою Vue 3 Composition API, передбачуваним станом у Pinia та суворою перевіркою типів.
 ::
