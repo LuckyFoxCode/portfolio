@@ -18,6 +18,16 @@ stack:
   - Vercel
 repoUrl: https://github.com/LuckyFoxCode/portfolio
 liveUrl: https://portfolio-luckyfoxcodes.vercel.app
+metrics:
+  - value: '46'
+    label: Prerendered routes
+    detail: Static pages, i18n & OG assets
+  - value: '100%'
+    label: Shared test coverage
+    detail: Enforced 90%+ Vitest threshold
+  - value: EN / UK
+    label: Bilingual SEO
+    detail: Sitemap, Schema.org & Satori OG
 ---
 
 ## Problem & Context
@@ -37,6 +47,12 @@ Needed a fast, accessible, bilingual (EN/UK) portfolio designed specifically for
 - **Hybrid rendering on Vercel:** Configured `routeRules` to prerender static pages and localized routes at build time for instant loads, while keeping `/api/contact` and dynamic OG images running as Serverless functions.
 - **Test coverage & CI:** Enforced 90%+ Vitest coverage thresholds on `shared/` (currently 100%) alongside Prettier, ESLint, `nuxt typecheck`, and production build checks in GitHub Actions.
 
+::case-callout{title="Key trade-off" variant="tradeoff"}
+Chose **hybrid rendering** (`routeRules` prerendering for content pages + Serverless Nitro functions for `/api/contact` and dynamic OG images) over a purely static bundle. This adds a thin server layer on Vercel, but keeps Resend API keys strictly server-side and enables real-time rate limiting and honeypot filtering.
+::
+
 ## Outcome
 
-Deployed to production on Vercel with 40 prerendered routes, 100% unit test coverage on shared validation contracts, and a clean foundation for incremental v1.1 iterations.
+::case-callout{title="Outcome" variant="outcome"}
+Deployed to production on Vercel with 46 prerendered routes, 100% unit test coverage on shared validation contracts, and automated CI gates on every pull request.
+::

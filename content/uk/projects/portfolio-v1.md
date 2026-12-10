@@ -18,6 +18,16 @@ stack:
   - Vercel
 repoUrl: https://github.com/LuckyFoxCode/portfolio
 liveUrl: https://portfolio-luckyfoxcodes.vercel.app
+metrics:
+  - value: '46'
+    label: Спререндерених маршрутів
+    detail: Сторінки, i18n та OG-зображення
+  - value: '100%'
+    label: Покриття shared/
+    detail: Поріг Vitest зафіксовано на 90%+
+  - value: EN / UK
+    label: Двомовне SEO
+    detail: Sitemap, Schema.org і Satori OG
 ---
 
 ## Задача та контекст
@@ -37,6 +47,12 @@ liveUrl: https://portfolio-luckyfoxcodes.vercel.app
 - **Гібридний рендеринг на Vercel:** через `routeRules` статичні сторінки й локалізовані маршрути пререндеряться під час збірки для миттєвого завантаження, а `/api/contact` і генерація OG-картинок працюють як Serverless-функції.
 - **Покриття тестами та CI:** у Vitest зафіксовані пороги покриття 90%+ для `shared/` (фактично 100%), а в GitHub Actions автоматично проганяються Prettier, ESLint, `nuxt typecheck` і production build.
 
+::case-callout{title="Головний компроміс" variant="tradeoff"}
+Обрано **гібридний рендеринг** (пререндер контентних сторінок через `routeRules` + Serverless-функції Nitro для `/api/contact` та динамічних OG-картинок) замість суто статичної збірки. Це додає тонкий серверний шар на Vercel, але тримає ключі Resend суто на сервері й дозволяє робити rate limiting і honeypot-захист.
+::
+
 ## Результат
 
-Задеплоєно в продакшн на Vercel: 40 спререндерених маршрутів, 100% покриття unit-тестами спільних контрактів валідації та чиста база для поетапних покращень v1.1.
+::case-callout{title="Результат" variant="outcome"}
+Задеплоєно в продакшн на Vercel: 46 спререндерених маршрутів, 100% покриття unit-тестами спільних контрактів валідації та автоматичні перевірки CI на кожен Pull Request.
+::

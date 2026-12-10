@@ -33,9 +33,9 @@ const { t } = useI18n();
       :class="props.highlighted ? 'md:p-7' : ''"
     >
       <div class="space-y-4">
-        <div
+        <BrowserFrame
           v-if="props.project.image"
-          class="overflow-hidden rounded-xl border border-zinc-200/90 bg-zinc-100/80 p-1 dark:border-white/8 dark:bg-zinc-950/70 dark:p-0"
+          compact
         >
           <NuxtImg
             :src="props.project.image"
@@ -45,10 +45,10 @@ const { t } = useI18n();
             sizes="100vw md:50vw"
             format="webp"
             loading="lazy"
-            class="w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-[1.02] dark:rounded-none"
+            class="w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             :class="props.highlighted ? 'aspect-video md:aspect-[21/9]' : 'aspect-video'"
           />
-        </div>
+        </BrowserFrame>
 
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">

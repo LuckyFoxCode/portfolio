@@ -150,3 +150,35 @@ export function animateScrollLine(
     },
   );
 }
+
+export interface ScrollScaleOptions {
+  from?: number;
+  to?: number;
+  start?: string;
+  end?: string;
+  scrub?: number | boolean;
+}
+
+/**
+ * Gently scales a showcase visual as the user scrolls past it using GSAP scrub.
+ * Must be called inside a `useGsap` setup callback.
+ */
+export function animateScrollScale(target: gsap.DOMTarget, options: ScrollScaleOptions = {}) {
+  const { from = 0.96, to = 1, start = 'top 92%', end = 'center 45%', scrub = 0.5 } = options;
+  if (!gsap.utils.toArray(target).length) return;
+
+  return gsap.fromTo(
+    target,
+    { scale: from },
+    {
+      scale: to,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: target,
+        start,
+        end,
+        scrub,
+      },
+    },
+  );
+}

@@ -13,6 +13,16 @@ stack:
   - Socket.io
 repoUrl: https://github.com/LuckyFoxCode/fox-sphere-nuxt
 liveUrl: https://fox-sphere.duckdns.org
+metrics:
+  - value: '2'
+    label: Процеси в рантаймі
+    detail: Nuxt 4 додаток + окремий Twitch-бот
+  - value: Live
+    label: WebSocket-синхронізація
+    detail: Типізовані події Socket.io в OBS
+  - value: SQLite
+    label: База без контейнерів
+    detail: Prisma + libSQL і прості бекапи
 ---
 
 ## Задача та контекст
@@ -32,6 +42,12 @@ liveUrl: https://fox-sphere.duckdns.org
 - **SQLite замість PostgreSQL:** перехід на SQLite (Prisma + libSQL) прибрав зайву інфраструктуру контейнерів і спростив бекапи, при цьому повністю закрив навантаження одного стрім-каналу.
 - **Типізовані події `Socket.io`:** спільні контракти подій між Nuxt-додатком і ботом виключили тихі розсинхрони при додаванні нових інтерактивів.
 
+::case-callout{title="Головний компроміс" variant="tradeoff"}
+Замість переускладненої монорепи з Docker, PostgreSQL та Express проєкт перезібрали на **Nuxt 4 + SQLite (Prisma + libSQL) + один процес бота**. Відмова від зайвої мультисервісної інфраструктури на користь простоти для одного каналу різко прискорила розробку фіч.
+::
+
 ## Результат
 
+::case-callout{title="Результат" variant="outcome"}
 Працює в продакшні на реальних Twitch-стрімах, прискорив доставку нових фіч і дав практичний інженерний урок: складність архітектури має відповідати реальному масштабу продукту.
+::

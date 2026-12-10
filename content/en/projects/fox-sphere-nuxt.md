@@ -13,6 +13,16 @@ stack:
   - Socket.io
 repoUrl: https://github.com/LuckyFoxCode/fox-sphere-nuxt
 liveUrl: https://fox-sphere.duckdns.org
+metrics:
+  - value: '2'
+    label: Runtime processes
+    detail: Nuxt 4 app + standalone Twitch bot
+  - value: Live
+    label: WebSocket sync
+    detail: Typed Socket.io events to OBS
+  - value: SQLite
+    label: Zero-container DB
+    detail: Prisma + libSQL with simple backups
 ---
 
 ## Problem & Context
@@ -32,6 +42,12 @@ Running interactive coding streams on Twitch requires real-time overlays in OBS,
 - **SQLite vs. PostgreSQL:** Moving to SQLite (Prisma + libSQL) eliminated database container overhead and simplified backups while easily handling single-channel stream concurrency.
 - **Typed `Socket.io` events:** Sharing event payload contracts between the Nuxt app and the bot prevented silent mismatches when adding new stream interactions.
 
+::case-callout{title="Key trade-off" variant="tradeoff"}
+Replaced an over-engineered Docker + PostgreSQL + Express multi-service monorepo with **Nuxt 4 + SQLite (Prisma + libSQL) + one bot process**. Trading horizontal multi-tenant scaling for single-channel simplicity cut maintenance overhead dramatically and sped up shipping stream features.
+::
+
 ## Outcome
 
-Running live in production during Twitch streams, with faster iteration cycles and a practical engineering lesson on matching infrastructure complexity to actual product scope.
+::case-callout{title="Outcome" variant="outcome"}
+Running live in production during Twitch streams, delivering faster iteration cycles and a practical engineering lesson on matching infrastructure complexity to actual product scope.
+::

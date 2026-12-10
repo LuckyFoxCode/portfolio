@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { TocLink } from '~/components/CaseTableOfContents.vue';
+
 const route = useRoute();
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
@@ -7,6 +9,7 @@ const pageRef = ref<HTMLElement | null>(null);
 useGsap(pageRef, () => {
   revealHero();
   revealBatch('[data-motion="case-body"]', { stagger: 0.08 });
+  animateScrollScale('[data-motion="case-visual"]');
 });
 
 const slug = computed(() => String(route.params.slug));
@@ -28,6 +31,21 @@ if (!project.value) {
   });
 }
 
+const previewLabel = computed(() => {
+  const liveUrl = project.value?.liveUrl;
+  if (!liveUrl) return project.value?.title;
+  try {
+    return new URL(liveUrl).host;
+  } catch {
+    return project.value?.title;
+  }
+});
+
+const tocLinks = computed<TocLink[]>(() => {
+  const body = project.value?.body as { toc?: { links?: TocLink[] } } | undefined;
+  return body?.toc?.links ?? [];
+});
+
 usePageSeo({
   title: () => project.value?.title ?? t('seo.projects.title'),
   description: () => project.value?.description ?? '',
@@ -47,10 +65,12 @@ useSchemaOrg([
 
 <template>
   <div ref="pageRef">
+    <ReadingProgress />
+
     <UContainer class="py-12 md:py-16">
       <div
         v-if="project"
-        class="mx-auto max-w-3xl"
+        class="mx-auto max-w-5xl"
       >
         <UButton
           data-motion="hero"
@@ -66,7 +86,7 @@ useSchemaOrg([
 
         <header
           data-motion="hero"
-          class="space-y-4"
+          class="max-w-3xl space-y-4"
         >
           <div class="flex flex-wrap items-center gap-3">
             <time
@@ -77,7 +97,7 @@ useSchemaOrg([
             </time>
           </div>
 
-          <h1 class="text-3xl font-bold sm:text-4xl">
+          <h1 class="text-3xl font-bold sm:text-4xl lg:text-5xl">
             {{ project.title }}
           </h1>
 
@@ -134,24 +154,55 @@ useSchemaOrg([
 
         <USeparator class="my-8" />
 
-        <NuxtImg
+        <div
           v-if="project.image"
           data-motion="case-body"
-          :src="project.image"
-          :alt="project.title"
-          width="1200"
-          height="675"
-          sizes="100vw md:768px"
-          format="webp"
-          class="mb-8 aspect-video w-full rounded-lg border border-default object-cover"
-        />
-
-        <article
-          data-motion="case-body"
-          class="space-y-4 text-base leading-relaxed [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:text-muted [&_p]:text-muted [&_strong]:font-semibold [&_strong]:text-default [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
+          class="mb-10"
         >
-          <ContentRenderer :value="project" />
-        </article>
+          <div data-motion="case-visual">
+            <BrowserFrame
+              :label="previewLabel"
+              glow
+            >
+              <NuxtImg
+                :src="project.image"
+                :alt="project.title"
+                width="1200"
+                height="675"
+                sizes="100vw lg:1024px"
+                format="webp"
+                class="aspect-video w-full object-cover"
+              />
+            </BrowserFrame>
+          </div>
+        </div>
+
+        <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_220px] lg:items-start lg:gap-12">
+          <div class="max-w-3xl">
+            <CaseMetrics
+              v-if="project.metrics?.length"
+              data-motion="case-body"
+              :items="project.metrics"
+            />
+
+            <article
+              data-motion="case-body"
+              class="space-y-4 text-base leading-relaxed [&_h2]:mt-10 [&_h2]:scroll-mt-24 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:text-muted [&_p]:text-muted [&_strong]:font-semibold [&_strong]:text-default [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
+            >
+              <ContentRenderer :value="project" />
+            </article>
+          </div>
+
+          <aside
+            v-if="tocLinks.length"
+            class="sticky top-24 hidden lg:block"
+          >
+            <CaseTableOfContents
+              :links="tocLinks"
+              :title="t('projects.onThisPage')"
+            />
+          </aside>
+        </div>
       </div>
     </UContainer>
   </div>

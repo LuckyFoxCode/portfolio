@@ -10,6 +10,15 @@ function createProjectSchema(name: string) {
     featured: z.boolean().default(false),
     image: z.string().optional(),
     stack: z.array(z.string()).default([]),
+    metrics: z
+      .array(
+        z.object({
+          value: z.string(),
+          label: z.string(),
+          detail: z.string().optional(),
+        }),
+      )
+      .default([]),
     repoUrl: z.string().url().optional(),
     liveUrl: z.string().url().optional(),
     sitemap: defineSitemapSchema({
