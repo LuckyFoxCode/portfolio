@@ -90,7 +90,7 @@
   view-transition-name: page-content;
 }
 
-html.motion-ready [data-motion] {
+html.motion-ready [data-motion]:not([data-motion='hero']):not([data-motion='hero-card']) {
   opacity: 0;
 }
 

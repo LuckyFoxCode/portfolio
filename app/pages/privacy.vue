@@ -10,7 +10,6 @@ usePageSeo({
 });
 
 useGsap(pageRef, () => {
-  revealHero();
   revealBatch('[data-motion="privacy-section"]', { stagger: 0.08 });
 });
 
