@@ -1,22 +1,9 @@
 <script setup lang="ts">
-const props = defineProps<{
-  target?: HTMLElement | null;
-}>();
-
 const progress = ref(0);
 let rafId: number | null = null;
 
 function computeProgress() {
   rafId = null;
-
-  const targetEl = props.target;
-  if (targetEl) {
-    const rect = targetEl.getBoundingClientRect();
-    const total = Math.max(rect.height - window.innerHeight * 0.6, 1);
-    const scrolled = -rect.top + window.innerHeight * 0.2;
-    progress.value = Math.min(1, Math.max(0, scrolled / total));
-    return;
-  }
 
   const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
   progress.value = Math.min(1, Math.max(0, window.scrollY / maxScroll));

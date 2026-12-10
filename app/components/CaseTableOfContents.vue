@@ -11,57 +11,69 @@ const props = defineProps<{
 }>();
 
 const activeId = ref<string>(props.links[0]?.id ?? '');
-let observer: IntersectionObserver | null = null;
+let rafId: number | null = null;
 
-function setupObserver() {
-  observer?.disconnect();
-  observer = null;
+const HEADER_OFFSET = 130;
+const BOTTOM_THRESHOLD = 24;
 
+function updateActiveHeading() {
+  rafId = null;
   if (!props.links.length) return;
-  activeId.value = props.links[0]?.id ?? '';
 
-  const elements = props.links
-    .map((link) => document.getElementById(link.id))
-    .filter((el): el is HTMLElement => el !== null);
+  const isAtBottom =
+    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - BOTTOM_THRESHOLD;
 
-  if (!elements.length) return;
+  if (isAtBottom) {
+    activeId.value = props.links[props.links.length - 1]?.id ?? activeId.value;
+    return;
+  }
 
-  observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+  let current = props.links[0]?.id ?? '';
+  for (const link of props.links) {
+    const el = document.getElementById(link.id);
+    if (!el) continue;
 
-      const first = visible[0];
-      if (first?.target.id) {
-        activeId.value = first.target.id;
-      }
-    },
-    {
-      rootMargin: '-96px 0px -65% 0px',
-      threshold: 0,
-    },
-  );
+    if (el.getBoundingClientRect().top <= HEADER_OFFSET) {
+      current = link.id;
+    } else {
+      break;
+    }
+  }
 
-  for (const el of elements) {
-    observer.observe(el);
+  activeId.value = current;
+}
+
+function scheduleUpdate() {
+  if (rafId === null) {
+    rafId = window.requestAnimationFrame(updateActiveHeading);
   }
 }
 
+function onSelectLink(id: string) {
+  activeId.value = id;
+}
+
 onMounted(() => {
-  nextTick(setupObserver);
+  nextTick(updateActiveHeading);
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
 });
 
 watch(
   () => props.links,
   () => {
-    nextTick(setupObserver);
+    activeId.value = props.links[0]?.id ?? '';
+    nextTick(updateActiveHeading);
   },
 );
 
 onUnmounted(() => {
-  observer?.disconnect();
-  observer = null;
+  window.removeEventListener('scroll', scheduleUpdate);
+  window.removeEventListener('resize', scheduleUpdate);
+  if (rafId !== null) {
+    window.cancelAnimationFrame(rafId);
+    rafId = null;
+  }
 });
 </script>
 
@@ -88,6 +100,7 @@ onUnmounted(() => {
               ? 'border-emerald-500 font-medium text-emerald-700 dark:border-emerald-400 dark:text-emerald-400'
               : 'border-transparent text-muted hover:border-zinc-400 hover:text-default dark:hover:border-zinc-600'
           "
+          @click="onSelectLink(link.id)"
         >
           {{ link.text }}
         </a>

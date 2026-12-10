@@ -5,7 +5,6 @@ const route = useRoute();
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const pageRef = ref<HTMLElement | null>(null);
-const articleRef = ref<HTMLElement | null>(null);
 
 useGsap(pageRef, () => {
   revealHero();
@@ -66,7 +65,7 @@ useSchemaOrg([
 
 <template>
   <div ref="pageRef">
-    <ReadingProgress :target="articleRef" />
+    <ReadingProgress />
 
     <UContainer class="py-12 md:py-16">
       <div
@@ -187,7 +186,6 @@ useSchemaOrg([
             />
 
             <article
-              ref="articleRef"
               data-motion="case-body"
               class="space-y-4 text-base leading-relaxed [&_h2]:mt-10 [&_h2]:scroll-mt-24 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:text-muted [&_p]:text-muted [&_strong]:font-semibold [&_strong]:text-default [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
             >
