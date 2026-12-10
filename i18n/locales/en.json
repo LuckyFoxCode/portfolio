@@ -4,6 +4,7 @@
     "projects": "Projects",
     "about": "About",
     "contact": "Contact",
+    "privacy": "Privacy",
     "skipToContent": "Skip to main content",
     "changeLanguage": "Change language"
   },
@@ -151,6 +152,8 @@
       },
       "submit": "Send message",
       "submitting": "Sending...",
+      "privacyNotice": "Your message is only used to reply to you. See the {link}.",
+      "privacyLink": "Privacy Policy",
       "status": {
         "successTitle": "Message sent",
         "successDescription": "Thanks for reaching out. I will reply as soon as possible.",
@@ -158,6 +161,45 @@
         "errorDescription": "Something went wrong while sending your message. Please try again later."
       }
     }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "How personal data is handled on this website.",
+    "contactLink": "contact page",
+    "sections": {
+      "dataCollected": {
+        "title": "1. Data collected",
+        "body": "This site does not require registration or user accounts. The only personal data collected is what you voluntarily submit through the contact form: your name, email address, and message."
+      },
+      "purpose": {
+        "title": "2. Purpose of processing",
+        "body": "Your contact form details are used solely to read your inquiry and reply to you regarding job opportunities, projects, or collaboration. Your data is never sold or used for marketing newsletters."
+      },
+      "thirdParties": {
+        "title": "3. Third-party services",
+        "body": "Contact form submissions are delivered via Resend (email delivery provider) directly to the site owner's inbox and are not stored in a separate database on this site. The site is hosted on Vercel, which may process standard technical server logs (such as IP address and user agent) to ensure security and reliability."
+      },
+      "cookies": {
+        "title": "4. Cookies and browser storage",
+        "body": "This site does not use advertising or cross-site tracking cookies. Only essential browser storage may be used to remember interface preferences such as your selected color theme (light or dark)."
+      },
+      "rights": {
+        "title": "5. Retention and your rights",
+        "body": "Messages are kept in the owner's email inbox only as long as needed to communicate with you. You can request access to, correction of, or deletion of your personal data at any time via the {link}."
+      }
+    }
+  },
+  "error": {
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has been moved."
+    },
+    "server": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred while loading this page. Please try again or return to the home page."
+    },
+    "backHome": "Back to home",
+    "viewProjects": "View projects"
   },
   "seo": {
     "home": {
@@ -175,6 +217,10 @@
     "contact": {
       "title": "Contact",
       "description": "Get in touch regarding Junior Frontend Developer opportunities or collaboration."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How personal data from the contact form and technical browser settings are handled on LuckyFoxCode."
     },
     "caseStudyBadge": "Case Study"
   }
