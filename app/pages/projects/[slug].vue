@@ -171,6 +171,7 @@ useSchemaOrg([
                 height="675"
                 sizes="100vw lg:1024px"
                 format="webp"
+                preload
                 class="aspect-video w-full object-cover"
               />
             </BrowserFrame>

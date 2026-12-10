@@ -48,6 +48,6 @@ Replaced an over-engineered Docker + PostgreSQL + Express multi-service monorepo
 
 ## Outcome
 
-::case-callout{title="Outcome" variant="outcome"}
+::case-callout{title="Live impact" variant="outcome"}
 Running live in production during Twitch streams, delivering faster iteration cycles and a practical engineering lesson on matching infrastructure complexity to actual product scope.
 ::

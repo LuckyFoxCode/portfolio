@@ -53,6 +53,6 @@ metrics:
 
 ## Результат
 
-::case-callout{title="Результат" variant="outcome"}
+::case-callout{title="У продакшні" variant="outcome"}
 Задеплоєно в продакшн на Vercel: 46 спререндерених маршрутів, 100% покриття unit-тестами спільних контрактів валідації та автоматичні перевірки CI на кожен Pull Request.
 ::

@@ -1,0 +1,22 @@
+{
+  "name": "Serhii Shabala · LuckyFoxCode",
+  "short_name": "LuckyFoxCode",
+  "description": "Frontend Developer portfolio featuring Vue 3, Nuxt 4, and TypeScript case studies.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
