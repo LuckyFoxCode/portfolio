@@ -116,3 +116,37 @@ export function revealBatch(targets: gsap.DOMTarget, options: RevealOptions = {}
     },
   });
 }
+
+export interface ScrollLineOptions {
+  start?: string;
+  end?: string;
+  scrub?: number | boolean;
+}
+
+/**
+ * Progressively draws a vertical line via GPU-friendly `scaleY` tied to scroll.
+ * Must be called inside a `useGsap` setup callback.
+ */
+export function animateScrollLine(
+  target: gsap.DOMTarget,
+  trigger: gsap.DOMTarget,
+  options: ScrollLineOptions = {},
+) {
+  const { start = 'top 78%', end = 'bottom 65%', scrub = 0.4 } = options;
+  if (!gsap.utils.toArray(target).length || !gsap.utils.toArray(trigger).length) return;
+
+  return gsap.fromTo(
+    target,
+    { scaleY: 0 },
+    {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger,
+        start,
+        end,
+        scrub,
+      },
+    },
+  );
+}

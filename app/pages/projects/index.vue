@@ -9,6 +9,8 @@ usePageSeo({
   badge: 'LuckyFoxCode',
 });
 
+useSpotlight(pageRef);
+
 useGsap(pageRef, () => {
   revealHero();
   revealBatch('[data-motion="project-card"]', { stagger: 0.08 });
