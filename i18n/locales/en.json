@@ -154,9 +154,18 @@
       "submitting": "Sending...",
       "privacyNotice": "Your message is only used to reply to you. See the {link}.",
       "privacyLink": "Privacy Policy",
+      "validation": {
+        "nameMin": "Name must be at least 2 characters.",
+        "nameMax": "Name must be at most 100 characters.",
+        "emailInvalid": "Please enter a valid email address.",
+        "messageMin": "Message must be at least 10 characters.",
+        "messageMax": "Message must be at most 2000 characters."
+      },
       "status": {
         "successTitle": "Message sent",
         "successDescription": "Thanks for reaching out. I will reply as soon as possible.",
+        "rateLimitedTitle": "Too many messages",
+        "rateLimitedDescription": "You have sent several messages recently. Please wait a few minutes and try again.",
         "errorTitle": "Could not send message",
         "errorDescription": "Something went wrong while sending your message. Please try again later."
       }
