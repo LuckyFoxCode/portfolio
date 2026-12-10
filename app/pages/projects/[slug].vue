@@ -7,7 +7,6 @@ const localePath = useLocalePath();
 const pageRef = ref<HTMLElement | null>(null);
 
 useGsap(pageRef, () => {
-  revealHero();
   revealBatch('[data-motion="case-body"]', { stagger: 0.08 });
   animateScrollScale('[data-motion="case-visual"]');
 });
