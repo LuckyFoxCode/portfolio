@@ -15,16 +15,23 @@ repoUrl: https://github.com/LuckyFoxCode/note-flow
 liveUrl: https://luckyfoxcode.github.io/note-flow/
 ---
 
-## Problem
+## Problem & Context
 
-Build a practical Vue 3 single-page application to move beyond vanilla DOM exercises and practice typed component architecture, client-side routing, and state persistence.
+Everyday note-taking apps are often either too barebones or overloaded with nested workspaces. The goal of Note Flow was to design a fast, zero-backend note management SPA with clear categorization, archive workflows, and lightweight productivity analytics that works offline in the browser.
 
-## Architecture
+## Key Features
 
-- **State & Persistence:** Pinia stores with `pinia-plugin-persistedstate` for notes, categories, archive, and theme state.
-- **UI & Visualization:** Custom responsive components styled with Tailwind CSS v4, dark/light theme support, and productivity charts via `chart.js` / `vue-chartjs`.
-- **Tooling:** Strict `vue-tsc` type checking, ESLint, Oxlint, and Prettier configured in Vite.
+- **Structured notes & categories:** Create, edit, filter, and organize notes by category with dedicated active and archive views.
+- **Instant local persistence:** Notes, categories, archive state, and theme preferences persist automatically across browser sessions.
+- **Analytics dashboard:** Visualizes note activity and category distribution using `chart.js` and `vue-chartjs`.
+- **Responsive dark/light UI:** Custom Tailwind CSS v4 components adapted for mobile and desktop viewports.
+
+## Architecture, Challenges & Trade-offs
+
+- **Client-side persistence vs. backend:** Choosing Pinia with `pinia-plugin-persistedstate` over a custom backend kept the app instant and deployable as a static site on GitHub Pages, with the trade-off of single-device storage.
+- **Typed domain state:** Separating notes, categories, archive, and UI preferences into dedicated Pinia stores with strict TypeScript types kept mutations predictable and prevented coupling between views.
+- **Quality gates in Vite:** Configured `vue-tsc`, ESLint, Oxlint, and Prettier so type and formatting issues surface before builds.
 
 ## Outcome
 
-Deployed a working live demo to GitHub Pages and solidified day-to-day confidence with Vue 3 Composition API, Pinia, and TypeScript.
+Shipped a live interactive demo on GitHub Pages with clean Vue 3 Composition API architecture, predictable Pinia state management, and strict TypeScript checking.

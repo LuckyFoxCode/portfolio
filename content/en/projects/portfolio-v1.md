@@ -1,27 +1,42 @@
 ---
 title: Portfolio Website
-description: Personal engineering portfolio built with Nuxt 4, Nuxt UI, and TypeScript.
+description: Bilingual engineering portfolio built with Nuxt 4, Nuxt UI, TypeScript, Zod, Resend, GSAP, and hybrid rendering on Vercel.
 date: '2026-12-05'
 featured: true
 image: /images/projects/portfolio-v1.svg
 stack:
   - Nuxt 4
+  - Vue 3
   - TypeScript
   - Nuxt UI
-  - Tailwind CSS
+  - Tailwind CSS v4
+  - Zod
+  - Resend
+  - GSAP
+  - Vitest
+  - '@nuxtjs/seo'
+  - Vercel
 repoUrl: https://github.com/LuckyFoxCode/portfolio
+liveUrl: https://portfolio-luckyfoxcodes.vercel.app
 ---
 
-## Problem
+## Problem & Context
 
-Build a fast, bilingual engineering portfolio that showcases technical case studies with clean typography and strict type safety.
+Needed a fast, accessible, bilingual (EN/UK) portfolio designed specifically for technical hiring — showcasing real engineering decisions and trade-offs instead of generic template cards, with a working server-side contact flow and strong SEO defaults.
 
-## Architecture
+## Key Features
 
-- **Framework:** Nuxt 4 with strict TypeScript and modular layers (`app/`, `content/`, `shared/`, `server/`).
-- **Content & i18n:** Localized Markdown collections powered by `@nuxt/content` and `@nuxtjs/i18n`.
-- **UI System:** Nuxt UI with Tailwind CSS v4 and an emerald/zinc theme.
+- **Bilingual Markdown case studies:** Localized EN/UK project collections managed via `@nuxt/content` and `@nuxtjs/i18n` with automatic route localization.
+- **End-to-end validated contact form:** Shared Zod schema validates payloads on both the client (`ContactForm.vue`) and Nitro server (`server/api/contact.post.ts`) before sending emails through Resend.
+- **Motion with accessibility guardrails:** GSAP entrance and scroll animations plus View Transitions API, all respecting `prefers-reduced-motion` and cleaned up via `gsap.context()`.
+- **Full SEO & dynamic OG images:** Automated `sitemap.xml`, `robots.txt`, Schema.org (`WebSite` + `Person`), and Satori-based dynamic Open Graph images via `@nuxtjs/seo`.
+
+## Architecture, Challenges & Trade-offs
+
+- **Strict layer boundaries:** Separated code into `app/`, `content/`, `shared/`, and `server/`. Pure validation logic and types live in `shared/` with zero Nuxt/runtime coupling, making unit testing straightforward.
+- **Hybrid rendering on Vercel:** Configured `routeRules` to prerender static pages and localized routes at build time for instant loads, while keeping `/api/contact` and dynamic OG images running as Serverless functions.
+- **Test coverage & CI:** Enforced 90%+ Vitest coverage thresholds on `shared/` (currently 100%) alongside Prettier, ESLint, `nuxt typecheck`, and production build checks in GitHub Actions.
 
 ## Outcome
 
-A maintainable codebase with automated linting, formatting, and CI checks ready for incremental feature delivery.
+Deployed to production on Vercel with 40 prerendered routes, 100% unit test coverage on shared validation contracts, and a clean foundation for incremental v1.1 iterations.

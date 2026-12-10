@@ -17,14 +17,14 @@
     "twitch": "Twitch · Лайв-кодинг"
   },
   "home": {
-    "eyebrow": "Junior / Trainee Frontend Developer",
+    "eyebrow": "Junior Frontend Developer · Vue / Nuxt / TypeScript",
     "title": "Роблю чисті та адаптивні інтерфейси на Vue, Nuxt і TypeScript.",
-    "subtitle": "Маю ~9 місяців комерційного досвіду на позиції Junior Frontend Developer (React і Webflow) у Merge Rocks. Повертаюся в розробку з сучасними проєктами на Vue 3, TypeScript і Nuxt 4.",
+    "subtitle": "Маю ~9 місяців комерційного досвіду в Merge Rocks (React, TypeScript, Storybook). Фокусуюся на сучасних вебдодатках на Vue 3, Nuxt 4 і TypeScript.",
     "ctaPrimary": "Дивитись проєкти",
     "ctaSecondary": "Зв'язатися",
     "profileCard": {
       "statusLabel": "Статус",
-      "statusValue": "Відкритий до Junior / Trainee ролей",
+      "statusValue": "Відкритий до Junior Frontend ролей",
       "location": "Україна · Remote",
       "focusLabel": "Поточний фокус",
       "focusValue": "Vue 3, Nuxt 4, TypeScript, Tailwind CSS",
@@ -34,36 +34,36 @@
     },
     "featured": {
       "title": "Вибрані проєкти",
-      "description": "Реальні додатки та пет-проєкти, на яких я практикую сучасний фронтенд.",
+      "description": "Продакшн-додатки та інженерні кейси на Vue 3, Nuxt 4 і TypeScript.",
       "viewAll": "Усі проєкти"
     },
     "approach": {
       "title": "На чому фокусуюсь",
-      "description": "Базові речі, які відпрацьовую в кожному проєкті.",
+      "description": "Інженерні підходи, яких дотримуюсь у кожному проєкті.",
       "cards": {
         "ui": {
           "title": "Чистий та адаптивний UI",
           "description": "Верстаю інтерфейси від 390px до десктопа на Tailwind CSS з увагою до читабельності та доступності."
         },
         "types": {
-          "title": "TypeScript і стан",
-          "description": "Використовую суворий TypeScript, Pinia і валідацію через Zod, щоб потоки даних залишалися передбачуваними."
+          "title": "TypeScript і передбачуваний стан",
+          "description": "Використовую суворий TypeScript, Pinia і валідацію через Zod, щоб потоки даних між клієнтом і сервером були надійними."
         },
         "growth": {
-          "title": "Послідовна практика",
-          "description": "Крок за кроком доводжу проєкти до робочого стану, підключаю лінтери, форматування та базові тести."
+          "title": "Підтримуваний процес розробки",
+          "description": "Доставляю фічі ітеративно з ESLint, Prettier, тестами Vitest і перевірками у GitHub Actions CI."
         }
       }
     },
     "cta": {
-      "title": "Шукаю позицію Junior / Trainee Frontend Developer",
-      "description": "Готовий приєднатися до віддаленої команди, брати реальні продуктові задачі й рости поруч із досвідченими розробниками.",
+      "title": "Шукаю позицію Junior Frontend Developer",
+      "description": "Готовий приєднатися до віддаленої продуктової команди, брати реальні UI- та продуктові задачі й проходити повний цикл code review та QA.",
       "button": "Написати мені"
     }
   },
   "projects": {
     "title": "Проєкти",
-    "description": "Особисті та практичні проєкти на Vue, Nuxt і TypeScript.",
+    "description": "Інженерні кейси на Vue 3, Nuxt 4 і TypeScript.",
     "empty": "Проєктів поки немає.",
     "featuredBadge": "Вибране",
     "backToProjects": "Назад до проєктів",
@@ -73,21 +73,21 @@
   },
   "about": {
     "title": "Про мене",
-    "subtitle": "Junior / Trainee Frontend Developer з України, повертаюся до активної розробки на Vue, Nuxt і TypeScript.",
+    "subtitle": "Junior Frontend Developer з України з фокусом на Vue 3, Nuxt 4 і TypeScript.",
     "bento": {
       "story": {
         "eyebrow": "Історія",
-        "title": "Повернення у фронтенд з чітким фокусом",
-        "body": "Комерційний старт був у 2021 році в компанії Merge Rocks (~9 місяців на React і Webflow) після курсів Front-End у Beetroot Academy. Після перерви у 2022–2025 роках я повернувся до коду наприкінці 2025-го з дому в Україні — щодня відновлюю та поглиблюю навички через реальні проєкти на Vue 3, TypeScript, Tailwind CSS і Nuxt 4, а також ділюся процесом навчання на лайв-кодинг стрімах у Twitch і в нотатках у Telegram."
+        "title": "Комерційна база та сфокусоване повернення у фронтенд",
+        "body": "Комерційний старт був у 2021 році в компанії Merge Rocks (~9 місяців на React, TypeScript, Storybook і Webflow) після курсів Front-End у Beetroot Academy. Після вимушеної паузи у 2022–2025 роках через війну в Україні я повернувся до розробки наприкінці 2025-го — створюю продакшн-додатки на Vue 3, Nuxt 4, TypeScript і Tailwind CSS, а також ділюся процесом на лайв-кодинг стрімах у Twitch і в нотатках у Telegram."
       },
       "status": {
         "eyebrow": "Доступність",
         "title": "Відкритий до пропозицій",
-        "body": "Розглядаю позиції Junior або Trainee Frontend Developer (remote). Впевнено працюю з англомовною документацією.",
+        "body": "Розглядаю віддалені позиції Junior Frontend Developer. Впевнено працюю з англомовною документацією, Git/PR-процесами, code review та QA.",
         "tags": {
           "remote": "Remote",
           "location": "Україна · UTC+2",
-          "level": "Junior / Trainee"
+          "level": "Junior Frontend"
         }
       },
       "timeline": {
@@ -96,13 +96,18 @@
         "items": {
           "current": {
             "period": "Кінець 2025 — зараз",
-            "role": "Самостійна практика у фронтенді",
-            "details": "Створюю Note Flow (Vue 3 + Pinia), FoxSphere (Nuxt 4) і це портфоліо з TypeScript та автоперевірками."
+            "role": "Фронтенд-розробка · Vue / Nuxt / TypeScript",
+            "details": "Спроєктував і довів до деплою Note Flow (Vue 3 + Pinia), FoxSphere Overlay (Nuxt 4 + Socket.io в продакшні на Twitch-стрімах) і це портфоліо з суворим TypeScript, Zod, Vitest та CI."
           },
           "mergeRocks": {
             "period": "2021 (~9 місяців)",
             "role": "Junior Frontend Developer · Merge Rocks",
-            "details": "Комерційна веб-розробка на React та Webflow у продуктовій команді."
+            "details": "Працював над редизайном сайту компанії та окремим SPA у продуктовій команді:",
+            "points": {
+              "redesign": "Верстав перевикористовувані UI-компоненти за макетами Figma на React, TypeScript та Storybook (після початкового прототипування редизайну на Webflow).",
+              "spa": "Розробляв окремий SPA-додаток на React у парі з middle-розробником.",
+              "workflow": "Працював у командному процесі: щоденні мітинги, таск-трекінг, Pull Requests, code review із senior-ментором і правки за фідбеком QA."
+            }
           },
           "beetroot": {
             "period": "База",
@@ -113,9 +118,9 @@
       },
       "stack": {
         "eyebrow": "Технічний стек",
-        "title": "Навички та фокус",
-        "usedLabel": "Використовую в проєктах",
-        "learningLabel": "Вивчаю та практикую зараз"
+        "title": "Навички та інструменти",
+        "coreLabel": "Основний стек",
+        "toolingLabel": "Інструменти та додатковий досвід"
       },
       "cta": {
         "title": "Хочете подивитися код або обговорити співпрацю?",
@@ -126,10 +131,10 @@
   },
   "contact": {
     "title": "Контакти",
-    "description": "Є позиція Junior / Trainee, стажування або запитання щодо проєктів? Напишіть через форму або напряму.",
+    "description": "Є позиція Junior Frontend Developer або запитання щодо проєктів? Напишіть через форму або напряму.",
     "direct": {
       "title": "Прямі посилання",
-      "description": "Тут можна подивитися мій код, нотатки з розробки та стріми."
+      "description": "Тут можна подивитися мій код, профіль LinkedIn, нотатки з розробки та стріми."
     },
     "form": {
       "name": {
@@ -156,20 +161,20 @@
   },
   "seo": {
     "home": {
-      "title": "Портфоліо Frontend-розробника",
-      "description": "Портфоліо Junior / Trainee Frontend-розробника: кейси та проєкти на Vue 3, Nuxt 4, TypeScript і Tailwind CSS."
+      "title": "Портфоліо Junior Frontend-розробника",
+      "description": "Портфоліо Junior Frontend-розробника: кейси та проєкти на Vue 3, Nuxt 4, TypeScript і Tailwind CSS."
     },
     "projects": {
       "title": "Проєкти",
-      "description": "Інженерні кейси та пет-проєкти на Vue 3, Nuxt 4, TypeScript і Tailwind CSS."
+      "description": "Інженерні кейси на Vue 3, Nuxt 4, TypeScript і Tailwind CSS."
     },
     "about": {
       "title": "Про мене",
-      "description": "Досвід роботи в Merge Rocks, поточний стек технологій і шлях у фронтенд-розробці."
+      "description": "Досвід роботи в Merge Rocks, технічний стек і шлях у фронтенд-розробці."
     },
     "contact": {
       "title": "Контакти",
-      "description": "Зв'яжіться зі мною щодо Junior / Trainee Frontend позицій або співпраці."
+      "description": "Зв'яжіться зі мною щодо позицій Junior Frontend Developer або співпраці."
     },
     "caseStudyBadge": "Кейс"
   }
