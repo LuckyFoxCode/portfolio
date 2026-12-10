@@ -10,6 +10,8 @@ usePageSeo({
   tags: ['Vue 3', 'Nuxt 4', 'TypeScript', 'Tailwind CSS'],
 });
 
+useSpotlight(pageRef);
+
 useGsap(pageRef, () => {
   revealHero('[data-motion="hero"]', { duration: 0.55 });
   revealHero('[data-motion="hero-card"]', { y: 20, duration: 0.6, delay: 0.2, stagger: 0 });
@@ -36,18 +38,21 @@ const approachCards = computed(() => [
   {
     key: 'ui',
     icon: 'i-lucide-layout-grid',
+    metric: t('home.approach.cards.ui.metric'),
     title: t('home.approach.cards.ui.title'),
     description: t('home.approach.cards.ui.description'),
   },
   {
     key: 'types',
     icon: 'i-lucide-file-code-2',
+    metric: t('home.approach.cards.types.metric'),
     title: t('home.approach.cards.types.title'),
     description: t('home.approach.cards.types.description'),
   },
   {
     key: 'growth',
     icon: 'i-lucide-git-commit-horizontal',
+    metric: t('home.approach.cards.growth.metric'),
     title: t('home.approach.cards.growth.title'),
     description: t('home.approach.cards.growth.description'),
   },
@@ -70,14 +75,19 @@ const approachCards = computed(() => [
           >
             <span
               aria-hidden="true"
-              class="size-1.5 rounded-full bg-emerald-500"
-            />
+              class="relative flex size-2"
+            >
+              <span
+                class="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping"
+              />
+              <span class="relative inline-flex size-2 rounded-full bg-emerald-500" />
+            </span>
             <span>{{ t('home.eyebrow') }}</span>
           </div>
 
           <h1
             data-motion="hero"
-            class="text-3xl leading-tight font-bold sm:text-4xl md:text-5xl"
+            class="text-3xl leading-[1.12] font-bold tracking-tight sm:text-5xl lg:text-6xl dark:bg-linear-to-b dark:from-white dark:via-zinc-100 dark:to-zinc-400 dark:bg-clip-text dark:text-transparent"
           >
             {{ t('home.title') }}
           </h1>
@@ -248,22 +258,33 @@ const approachCards = computed(() => [
             v-for="card in approachCards"
             :key="card.key"
             data-motion="approach-card"
-            class="bento-card space-y-3 p-6"
           >
-            <div
-              class="inline-flex size-10 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-            >
-              <UIcon
-                :name="card.icon"
-                class="size-5"
-              />
+            <div class="bento-card-spotlight flex h-full flex-col justify-between gap-5 p-6">
+              <div class="flex items-start justify-between gap-4">
+                <div
+                  class="inline-flex size-10 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                >
+                  <UIcon
+                    :name="card.icon"
+                    class="size-5"
+                  />
+                </div>
+                <span
+                  class="font-mono text-lg font-semibold tracking-tight text-emerald-700/90 tabular-nums dark:text-emerald-400/90"
+                >
+                  {{ card.metric }}
+                </span>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="text-lg font-semibold">
+                  {{ card.title }}
+                </h3>
+                <p class="text-sm leading-relaxed text-muted">
+                  {{ card.description }}
+                </p>
+              </div>
             </div>
-            <h3 class="text-lg font-semibold">
-              {{ card.title }}
-            </h3>
-            <p class="text-sm leading-relaxed text-muted">
-              {{ card.description }}
-            </p>
           </div>
         </div>
       </section>

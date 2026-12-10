@@ -43,14 +43,17 @@
       "description": "Інженерні підходи, яких дотримуюсь у кожному проєкті.",
       "cards": {
         "ui": {
+          "metric": "390px+",
           "title": "Чистий та адаптивний UI",
           "description": "Верстаю інтерфейси від 390px до десктопа на Tailwind CSS з увагою до читабельності та доступності."
         },
         "types": {
+          "metric": "strict",
           "title": "TypeScript і передбачуваний стан",
           "description": "Використовую суворий TypeScript, Pinia і валідацію через Zod, щоб потоки даних між клієнтом і сервером були надійними."
         },
         "growth": {
+          "metric": "90%+ cov",
           "title": "Підтримуваний процес розробки",
           "description": "Доставляю фічі ітеративно з ESLint, Prettier, тестами Vitest і перевірками у GitHub Actions CI."
         }
@@ -89,6 +92,20 @@
           "remote": "Remote",
           "location": "Україна · UTC+2",
           "level": "Junior Frontend"
+        }
+      },
+      "highlights": {
+        "stack": {
+          "value": "Vue / Nuxt",
+          "label": "Основний фокус"
+        },
+        "projects": {
+          "value": "3",
+          "label": "Запущені кейси"
+        },
+        "quality": {
+          "value": "90%+",
+          "label": "Покриття тестами"
         }
       },
       "timeline": {

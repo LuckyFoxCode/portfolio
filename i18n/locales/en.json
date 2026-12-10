@@ -43,14 +43,17 @@
       "description": "Engineering habits I bring to every project.",
       "cards": {
         "ui": {
+          "metric": "390px+",
           "title": "Clean & Responsive UI",
           "description": "Building readable interfaces from 390px mobile screens to desktop with Tailwind CSS and accessible components."
         },
         "types": {
+          "metric": "strict",
           "title": "TypeScript & Predictable State",
           "description": "Using strict TypeScript, Pinia stores, and Zod validation so client and server data flows stay reliable."
         },
         "growth": {
+          "metric": "90%+ cov",
           "title": "Maintainable Workflow",
           "description": "Shipping features iteratively with ESLint, Prettier, Vitest coverage, and GitHub Actions CI checks."
         }
@@ -89,6 +92,20 @@
           "remote": "Remote",
           "location": "Ukraine · UTC+2",
           "level": "Junior Frontend"
+        }
+      },
+      "highlights": {
+        "stack": {
+          "value": "Vue / Nuxt",
+          "label": "Core focus"
+        },
+        "projects": {
+          "value": "3",
+          "label": "Shipped apps"
+        },
+        "quality": {
+          "value": "90%+",
+          "label": "Test coverage"
         }
       },
       "timeline": {
