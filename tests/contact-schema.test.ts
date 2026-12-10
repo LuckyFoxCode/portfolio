@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contactSchema } from '#shared/schemas/contact';
+import { contactSchema, createContactSchema } from '#shared/schemas/contact';
 
 const validPayload = {
   name: 'Serhii',
@@ -74,5 +74,34 @@ describe('contactSchema', () => {
   it('rejects missing fields or wrong types', () => {
     expect(contactSchema.safeParse({}).success).toBe(false);
     expect(contactSchema.safeParse({ ...validPayload, name: 123 }).success).toBe(false);
+  });
+
+  it('accepts an optional honeypot website field', () => {
+    expect(contactSchema.safeParse({ ...validPayload, website: '' }).success).toBe(true);
+    expect(
+      contactSchema.safeParse({ ...validPayload, website: 'https://spam.example' }).success,
+    ).toBe(true);
+  });
+
+  it('supports custom localized validation messages via createContactSchema', () => {
+    const ukSchema = createContactSchema({
+      nameMin: 'Мінімум 2 символи',
+      emailInvalid: 'Некоректний email',
+      messageMin: 'Мінімум 10 символів',
+    });
+
+    const result = ukSchema.safeParse({
+      name: 'A',
+      email: 'bad',
+      message: 'short',
+    });
+
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      const messages = result.error.issues.map((issue) => issue.message);
+      expect(messages).toContain('Мінімум 2 символи');
+      expect(messages).toContain('Некоректний email');
+      expect(messages).toContain('Мінімум 10 символів');
+    }
   });
 });

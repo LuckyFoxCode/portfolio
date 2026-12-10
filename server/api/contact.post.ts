@@ -1,7 +1,32 @@
 import { contactSchema } from '#shared/schemas/contact';
 
+function isHoneypotTriggered(body: unknown): boolean {
+  if (!body || typeof body !== 'object') {
+    return false;
+  }
+
+  const website = (body as Record<string, unknown>).website;
+  return typeof website === 'string' && website.trim().length > 0;
+}
+
 export default defineEventHandler(async (event) => {
   const rawBody = await readBody(event);
+
+  if (isHoneypotTriggered(rawBody)) {
+    return { ok: true };
+  }
+
+  const clientIp = getRequestIP(event, { xForwardedFor: true }) ?? 'unknown';
+  const rateLimit = contactRateLimiter.check(clientIp);
+
+  if (!rateLimit.allowed) {
+    setResponseHeader(event, 'Retry-After', rateLimit.retryAfterSeconds);
+    throw createError({
+      statusCode: 429,
+      statusMessage: 'Too many requests. Please try again later.',
+    });
+  }
+
   const parsed = contactSchema.safeParse(rawBody);
 
   if (!parsed.success) {
