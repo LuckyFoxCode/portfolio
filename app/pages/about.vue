@@ -62,6 +62,9 @@ const timeline = computed(() => [
         data-motion="hero"
         class="max-w-2xl space-y-2"
       >
+        <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400">
+          {{ t('person.fullName') }} · LuckyFoxCode
+        </p>
         <h1 class="text-3xl font-bold sm:text-4xl">{{ t('about.title') }}</h1>
         <p class="text-muted">{{ t('about.subtitle') }}</p>
       </div>

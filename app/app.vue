@@ -8,7 +8,9 @@ useSchemaOrg([
     name: 'LuckyFoxCode',
   }),
   definePerson({
-    name: 'LuckyFoxCode',
+    name: 'Serhii Shabala',
+    alternateName: 'LuckyFoxCode',
+    jobTitle: 'Frontend Developer',
     sameAs: SOCIAL_LINKS.map((item) => item.to),
   }),
 ]);

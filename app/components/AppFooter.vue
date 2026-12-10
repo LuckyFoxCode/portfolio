@@ -5,7 +5,9 @@ const { t } = useI18n();
 <template>
   <UFooter>
     <template #left>
-      <p class="text-sm text-muted">© {{ new Date().getFullYear() }} LuckyFoxCode</p>
+      <p class="text-sm text-muted">
+        © {{ new Date().getFullYear() }} {{ t('person.fullName') }} · LuckyFoxCode
+      </p>
     </template>
 
     <template #right>
