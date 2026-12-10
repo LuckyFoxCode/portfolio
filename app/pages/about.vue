@@ -14,21 +14,28 @@ useGsap(pageRef, () => {
   revealBatch('[data-motion="bento-card"]', { stagger: 0.08 });
 });
 
-const usedStack = [
+const coreStack = [
   'Vue 3',
+  'Nuxt 4',
   'TypeScript',
   'JavaScript',
   'Tailwind CSS v4',
-  'HTML / CSS / SCSS',
+  'Nuxt UI',
   'Pinia',
   'Vue Router',
-  'Vite',
-  'React (base)',
-  'Webflow',
-  'Git & GitHub',
+  'HTML / CSS / SCSS',
 ];
 
-const learningStack = ['Nuxt 4', 'Nuxt UI', 'Zod', 'Vitest', 'GitHub Actions CI'];
+const toolingStack = [
+  'Zod',
+  'Vitest',
+  'Vite',
+  'GitHub Actions CI',
+  'Git & GitHub',
+  'React',
+  'Storybook',
+  'Webflow',
+];
 
 const timeline = computed(() => [
   {
@@ -36,6 +43,7 @@ const timeline = computed(() => [
     period: t('about.bento.timeline.items.current.period'),
     role: t('about.bento.timeline.items.current.role'),
     details: t('about.bento.timeline.items.current.details'),
+    points: [] as string[],
     active: true,
   },
   {
@@ -43,6 +51,11 @@ const timeline = computed(() => [
     period: t('about.bento.timeline.items.mergeRocks.period'),
     role: t('about.bento.timeline.items.mergeRocks.role'),
     details: t('about.bento.timeline.items.mergeRocks.details'),
+    points: [
+      t('about.bento.timeline.items.mergeRocks.points.redesign'),
+      t('about.bento.timeline.items.mergeRocks.points.spa'),
+      t('about.bento.timeline.items.mergeRocks.points.workflow'),
+    ],
     active: false,
   },
   {
@@ -50,6 +63,7 @@ const timeline = computed(() => [
     period: t('about.bento.timeline.items.beetroot.period'),
     role: t('about.bento.timeline.items.beetroot.role'),
     details: t('about.bento.timeline.items.beetroot.details'),
+    points: [] as string[],
     active: false,
   },
 ]);
@@ -150,6 +164,17 @@ const timeline = computed(() => [
               <p class="font-mono text-xs text-muted">{{ item.period }}</p>
               <h3 class="text-base font-semibold">{{ item.role }}</h3>
               <p class="text-sm leading-relaxed text-muted">{{ item.details }}</p>
+              <ul
+                v-if="item.points.length"
+                class="list-disc space-y-1.5 pt-1 pl-4 text-sm leading-relaxed text-muted marker:text-emerald-500"
+              >
+                <li
+                  v-for="(point, index) in item.points"
+                  :key="index"
+                >
+                  {{ point }}
+                </li>
+              </ul>
             </li>
           </ol>
         </div>
@@ -172,13 +197,13 @@ const timeline = computed(() => [
 
           <div class="space-y-2">
             <p class="font-mono text-xs text-muted">
-              {{ t('about.bento.stack.usedLabel') }}
+              {{ t('about.bento.stack.coreLabel') }}
             </p>
             <div class="flex flex-wrap gap-1.5">
               <span
-                v-for="item in usedStack"
+                v-for="item in coreStack"
                 :key="item"
-                class="tech-pill"
+                class="inline-flex items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-300"
               >
                 {{ item }}
               </span>
@@ -187,13 +212,13 @@ const timeline = computed(() => [
 
           <div class="space-y-2">
             <p class="font-mono text-xs text-muted">
-              {{ t('about.bento.stack.learningLabel') }}
+              {{ t('about.bento.stack.toolingLabel') }}
             </p>
             <div class="flex flex-wrap gap-1.5">
               <span
-                v-for="item in learningStack"
+                v-for="item in toolingStack"
                 :key="item"
-                class="inline-flex items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-300"
+                class="tech-pill"
               >
                 {{ item }}
               </span>

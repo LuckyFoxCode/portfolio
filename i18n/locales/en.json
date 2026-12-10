@@ -17,14 +17,14 @@
     "twitch": "Twitch · Live Coding"
   },
   "home": {
-    "eyebrow": "Junior / Trainee Frontend Developer",
+    "eyebrow": "Junior Frontend Developer · Vue / Nuxt / TypeScript",
     "title": "Building clean, responsive interfaces with Vue, Nuxt, and TypeScript.",
-    "subtitle": "Previously worked ~9 months as a Junior Frontend Developer (React & Webflow) at Merge Rocks. Returning to development with modern TypeScript, Vue 3, and Nuxt 4 projects.",
+    "subtitle": "Commercial frontend experience (~9 months at Merge Rocks with React, TypeScript, and Storybook). Focused on modern Vue 3, Nuxt 4, and TypeScript applications.",
     "ctaPrimary": "View projects",
     "ctaSecondary": "Get in touch",
     "profileCard": {
       "statusLabel": "Current status",
-      "statusValue": "Open to Junior / Trainee roles",
+      "statusValue": "Open to Junior Frontend roles",
       "location": "Ukraine · Remote",
       "focusLabel": "Current focus",
       "focusValue": "Vue 3, Nuxt 4, TypeScript, Tailwind CSS",
@@ -34,36 +34,36 @@
     },
     "featured": {
       "title": "Selected Projects",
-      "description": "Real apps and pet projects I built to practice modern frontend architecture and UI.",
+      "description": "Production apps and engineering case studies built with Vue 3, Nuxt 4, and TypeScript.",
       "viewAll": "All projects"
     },
     "approach": {
       "title": "What I Focus On",
-      "description": "Core habits I practice in every project.",
+      "description": "Engineering habits I bring to every project.",
       "cards": {
         "ui": {
           "title": "Clean & Responsive UI",
-          "description": "Building readable layouts from 390px mobile screens to desktop with Tailwind CSS and accessible components."
+          "description": "Building readable interfaces from 390px mobile screens to desktop with Tailwind CSS and accessible components."
         },
         "types": {
-          "title": "TypeScript & State",
-          "description": "Using strict TypeScript, Pinia stores, and Zod validation so data flows stay predictable."
+          "title": "TypeScript & Predictable State",
+          "description": "Using strict TypeScript, Pinia stores, and Zod validation so client and server data flows stay reliable."
         },
         "growth": {
-          "title": "Consistent Practice",
-          "description": "Shipping real projects step by step, reviewing code, and improving linting, formatting, and test coverage."
+          "title": "Maintainable Workflow",
+          "description": "Shipping features iteratively with ESLint, Prettier, Vitest coverage, and GitHub Actions CI checks."
         }
       }
     },
     "cta": {
-      "title": "Looking for a Junior / Trainee Frontend role",
-      "description": "Ready to join a remote team, contribute to real product tasks, and keep growing alongside experienced developers.",
+      "title": "Looking for a Junior Frontend Developer role",
+      "description": "Ready to join a remote product team, take on real UI and feature tasks, and deliver clean code through code reviews and QA cycles.",
       "button": "Contact me"
     }
   },
   "projects": {
     "title": "Projects",
-    "description": "Personal and practical projects built with Vue, Nuxt, and TypeScript.",
+    "description": "Engineering case studies built with Vue 3, Nuxt 4, and TypeScript.",
     "empty": "No projects found.",
     "featuredBadge": "Featured",
     "backToProjects": "Back to projects",
@@ -73,21 +73,21 @@
   },
   "about": {
     "title": "About",
-    "subtitle": "Junior / Trainee Frontend Developer from Ukraine, returning to active development with Vue, Nuxt, and TypeScript.",
+    "subtitle": "Junior Frontend Developer from Ukraine focused on Vue 3, Nuxt 4, and TypeScript.",
     "bento": {
       "story": {
         "eyebrow": "Story",
-        "title": "Returning to frontend with a clearer focus",
-        "body": "I started in commercial frontend development in 2021 at Merge Rocks (~9 months with React and Webflow) after completing a Front-End course at Beetroot Academy. After a break between 2022 and 2025, I returned to coding in late 2025 from home in Ukraine — rebuilding momentum daily through real projects on Vue 3, TypeScript, Tailwind CSS, and Nuxt 4, while sharing my learning process via live-coding streams on Twitch and dev notes on Telegram."
+        "title": "Commercial foundation and a focused return to frontend",
+        "body": "I started in commercial frontend development in 2021 at Merge Rocks (~9 months with React, TypeScript, Storybook, and Webflow) after graduating from Beetroot Academy. After pausing development during 2022–2025 due to the war in Ukraine, I returned in late 2025 with a sharper engineering focus — building production applications on Vue 3, Nuxt 4, TypeScript, and Tailwind CSS while sharing my work on Twitch live-coding streams and Telegram dev notes."
       },
       "status": {
         "eyebrow": "Availability",
         "title": "Open for work",
-        "body": "Looking for Junior or Trainee Frontend Developer positions (remote). Comfortable with English documentation and team workflows.",
+        "body": "Looking for remote Junior Frontend Developer roles. Comfortable with English documentation, Git/PR workflows, code reviews, and QA collaboration.",
         "tags": {
           "remote": "Remote",
           "location": "Ukraine · UTC+2",
-          "level": "Junior / Trainee"
+          "level": "Junior Frontend"
         }
       },
       "timeline": {
@@ -96,13 +96,18 @@
         "items": {
           "current": {
             "period": "Late 2025 — Present",
-            "role": "Self-driven Frontend Practice",
-            "details": "Building Note Flow (Vue 3 + Pinia), FoxSphere (Nuxt 4), and this portfolio with TypeScript and automated checks."
+            "role": "Frontend Engineering · Vue / Nuxt / TypeScript",
+            "details": "Designed and shipped Note Flow (Vue 3 + Pinia), FoxSphere Overlay (Nuxt 4 + Socket.io in production on Twitch streams), and this portfolio with strict TypeScript, Zod, Vitest, and CI."
           },
           "mergeRocks": {
             "period": "2021 (~9 months)",
             "role": "Junior Frontend Developer · Merge Rocks",
-            "details": "Commercial web development with React and Webflow in a product team."
+            "details": "Worked on the company website redesign and a standalone SPA in a product team:",
+            "points": {
+              "redesign": "Built reusable UI components from Figma mockups in React, TypeScript, and Storybook (after initially prototyping the redesign in Webflow).",
+              "spa": "Developed a standalone React SPA in collaboration with a mid-level frontend developer.",
+              "workflow": "Worked in an Agile team process: daily stand-ups, task tracking, Pull Requests, code reviews with a senior mentor, and QA feedback cycles."
+            }
           },
           "beetroot": {
             "period": "Foundation",
@@ -113,9 +118,9 @@
       },
       "stack": {
         "eyebrow": "Tech Stack",
-        "title": "Skills & Current Focus",
-        "usedLabel": "Used in projects",
-        "learningLabel": "Learning & practicing now"
+        "title": "Skills & Tooling",
+        "coreLabel": "Core stack",
+        "toolingLabel": "Tooling & prior experience"
       },
       "cta": {
         "title": "Want to check out my code or talk about a role?",
@@ -126,10 +131,10 @@
   },
   "contact": {
     "title": "Contact",
-    "description": "Have a Junior / Trainee role, internship, or project question? Send a message or reach out directly.",
+    "description": "Have a Junior Frontend Developer role or project question? Send a message or reach out directly.",
     "direct": {
       "title": "Direct links",
-      "description": "You can also find my code, dev updates, and streams here."
+      "description": "You can also find my code, LinkedIn profile, dev updates, and streams here."
     },
     "form": {
       "name": {
@@ -156,20 +161,20 @@
   },
   "seo": {
     "home": {
-      "title": "Frontend Developer Portfolio",
-      "description": "Junior / Trainee Frontend Developer portfolio: Vue 3, Nuxt 4, TypeScript, Tailwind CSS, and engineering case studies."
+      "title": "Junior Frontend Developer Portfolio",
+      "description": "Junior Frontend Developer portfolio: Vue 3, Nuxt 4, TypeScript, Tailwind CSS, and engineering case studies."
     },
     "projects": {
       "title": "Projects",
-      "description": "Engineering case studies and pet projects built with Vue 3, Nuxt 4, TypeScript, and Tailwind CSS."
+      "description": "Engineering case studies built with Vue 3, Nuxt 4, TypeScript, and Tailwind CSS."
     },
     "about": {
       "title": "About",
-      "description": "Background, commercial experience at Merge Rocks, current tech stack, and frontend development path."
+      "description": "Background, commercial experience at Merge Rocks, tech stack, and frontend development path."
     },
     "contact": {
       "title": "Contact",
-      "description": "Get in touch regarding Junior / Trainee Frontend Developer opportunities or collaboration."
+      "description": "Get in touch regarding Junior Frontend Developer opportunities or collaboration."
     },
     "caseStudyBadge": "Case Study"
   }
