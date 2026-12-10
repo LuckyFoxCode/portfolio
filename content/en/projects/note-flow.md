@@ -13,6 +13,16 @@ stack:
   - Vite
 repoUrl: https://github.com/LuckyFoxCode/note-flow
 liveUrl: https://luckyfoxcode.github.io/note-flow/
+metrics:
+  - value: Offline
+    label: Zero-backend UX
+    detail: Instant persistence via Pinia
+  - value: Chart.js
+    label: Activity analytics
+    detail: Category & note trend charts
+  - value: Strict
+    label: Type & lint gates
+    detail: vue-tsc, ESLint, Oxlint & Prettier
 ---
 
 ## Problem & Context
@@ -32,6 +42,12 @@ Everyday note-taking apps are often either too barebones or overloaded with nest
 - **Typed domain state:** Separating notes, categories, archive, and UI preferences into dedicated Pinia stores with strict TypeScript types kept mutations predictable and prevented coupling between views.
 - **Quality gates in Vite:** Configured `vue-tsc`, ESLint, Oxlint, and Prettier so type and formatting issues surface before builds.
 
+::case-callout{title="Key trade-off" variant="tradeoff"}
+Chose **client-side Pinia persistence** (`pinia-plugin-persistedstate`) instead of a custom backend. That makes interactions instant and allows free static hosting on GitHub Pages, with the deliberate trade-off of single-device storage.
+::
+
 ## Outcome
 
+::case-callout{title="Outcome" variant="outcome"}
 Shipped a live interactive demo on GitHub Pages with clean Vue 3 Composition API architecture, predictable Pinia state management, and strict TypeScript checking.
+::

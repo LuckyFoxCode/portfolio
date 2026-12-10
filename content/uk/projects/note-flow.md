@@ -13,6 +13,16 @@ stack:
   - Vite
 repoUrl: https://github.com/LuckyFoxCode/note-flow
 liveUrl: https://luckyfoxcode.github.io/note-flow/
+metrics:
+  - value: Offline
+    label: Робота без бекенду
+    detail: Миттєве збереження через Pinia
+  - value: Chart.js
+    label: Дашборд аналітики
+    detail: Графіки активності й категорій
+  - value: Strict
+    label: Контроль якості
+    detail: vue-tsc, ESLint, Oxlint і Prettier
 ---
 
 ## Задача та контекст
@@ -32,6 +42,12 @@ liveUrl: https://luckyfoxcode.github.io/note-flow/
 - **Типізований стан:** поділ нотаток, категорій, архіву та налаштувань UI на окремі Pinia-стори з суворим TypeScript забезпечив передбачувані мутації без зайвої зв'язаності між екранами.
 - **Контроль якості у Vite:** налаштовані `vue-tsc`, ESLint, Oxlint і Prettier відловлюють помилки типів та стилю ще до збірки.
 
+::case-callout{title="Головний компроміс" variant="tradeoff"}
+Обрано **клієнтське збереження в Pinia** (`pinia-plugin-persistedstate`) замість власного бекенду. Це дає миттєвий офлайн-відгук і безкоштовний статичний хостинг на GitHub Pages ціною збереження даних у межах одного пристрою.
+::
+
 ## Результат
 
+::case-callout{title="Результат" variant="outcome"}
 Задеплоєно робоче інтерактивне демо на GitHub Pages із чистою архітектурою Vue 3 Composition API, передбачуваним станом у Pinia та суворою перевіркою типів.
+::
