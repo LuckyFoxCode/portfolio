@@ -17,7 +17,7 @@ stack:
   - '@nuxtjs/seo'
   - Vercel
 repoUrl: https://github.com/LuckyFoxCode/portfolio
-liveUrl: https://portfolio-luckyfoxcodes.vercel.app
+liveUrl: https://luckyfoxcode-portfolio.vercel.app
 metrics:
   - value: '46'
     label: Спререндерених маршрутів
