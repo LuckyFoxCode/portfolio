@@ -4,7 +4,7 @@
 
 Personal frontend developer portfolio built with Nuxt 4, TypeScript, and Nuxt UI — featuring localized engineering case studies, an About page, dark/light themes, dynamic Open Graph images, and a contact form backed by Nitro and Resend.
 
-**Live:** [portfolio-luckyfoxcodes.vercel.app](https://portfolio-luckyfoxcodes.vercel.app)
+**Live:** [luckyfoxcode-portfolio.vercel.app](https://luckyfoxcode-portfolio.vercel.app)
 
 ## Tech Stack
 
