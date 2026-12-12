@@ -3,7 +3,7 @@ title: Сайт-портфоліо
 description: Двомовне інженерне портфоліо на Nuxt 4, Nuxt UI, TypeScript, Zod, Resend, GSAP і гібридному рендерингу на Vercel.
 date: '2026-12-05'
 featured: true
-image: /images/projects/portfolio-v1.svg
+image: /images/projects/portfolio-v1.webp
 stack:
   - Nuxt 4
   - Vue 3

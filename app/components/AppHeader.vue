@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { NavigationMenuItem, DropdownMenuItem } from '@nuxt/ui';
 
+const route = useRoute();
 const { t, locale, locales, setLocale } = useI18n();
 const localePath = useLocalePath();
 
@@ -8,12 +9,19 @@ const localeItems = computed<DropdownMenuItem[]>(() =>
   locales.value.map((loc) => ({ label: loc.name, onSelect: () => setLocale(loc.code) })),
 );
 
-const items = computed<NavigationMenuItem[]>(() => [
-  { label: t('nav.home'), to: localePath('/') },
-  { label: t('nav.projects'), to: localePath('/projects') },
-  { label: t('nav.about'), to: localePath('/about') },
-  { label: t('nav.contact'), to: localePath('/contact') },
-]);
+const items = computed<NavigationMenuItem[]>(() => {
+  const projectsPath = localePath('/projects');
+  return [
+    { label: t('nav.home'), to: localePath('/') },
+    {
+      label: t('nav.projects'),
+      to: projectsPath,
+      active: route.path === projectsPath || route.path.startsWith(`${projectsPath}/`),
+    },
+    { label: t('nav.about'), to: localePath('/about') },
+    { label: t('nav.contact'), to: localePath('/contact') },
+  ];
+});
 </script>
 
 <template>

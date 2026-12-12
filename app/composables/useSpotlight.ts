@@ -5,10 +5,7 @@ import type { Ref } from 'vue';
  * `--spotlight-x` / `--spotlight-y` CSS variables directly on the hovered card.
  * Active only on fine-pointer devices when `prefers-reduced-motion` is not set.
  */
-export function useSpotlight(
-  scope: Ref<HTMLElement | null>,
-  selector = '.bento-card-interactive, .bento-card-spotlight',
-) {
+export function useSpotlight(scope: Ref<HTMLElement | null>, selector = '.bento-card-interactive') {
   let rafId: number | null = null;
   let cleanup: (() => void) | null = null;
 

@@ -66,21 +66,12 @@ const approachCards = computed(() => [
           class="hero-dot-grid pointer-events-none absolute -inset-x-6 -inset-y-10 -z-10"
         />
         <div class="space-y-6 lg:col-span-7">
-          <div
+          <p
             data-motion="hero"
-            class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-700 dark:text-emerald-400"
+            class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
           >
-            <span
-              aria-hidden="true"
-              class="relative flex size-2"
-            >
-              <span
-                class="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping"
-              />
-              <span class="relative inline-flex size-2 rounded-full bg-emerald-500" />
-            </span>
-            <span>{{ t('home.eyebrow') }}</span>
-          </div>
+            {{ t('home.eyebrow') }}
+          </p>
 
           <h1
             data-motion="hero"
@@ -145,31 +136,40 @@ const approachCards = computed(() => [
 
           <div class="space-y-4 border-y border-zinc-200/70 py-4 dark:border-zinc-800/70">
             <div class="space-y-1">
-              <p
-                class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
-              >
+              <p class="font-mono text-xs tracking-wider text-muted uppercase">
                 {{ t('home.profileCard.statusLabel') }}
               </p>
+              <div class="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  class="relative flex size-2 shrink-0"
+                >
+                  <span
+                    class="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping"
+                  />
+                  <span class="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                </span>
+                <p class="text-sm font-medium">
+                  {{ t('home.profileCard.statusValue') }}
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <p class="font-mono text-xs tracking-wider text-muted uppercase">
+                {{ t('home.profileCard.languagesLabel') }}
+              </p>
               <p class="text-sm font-medium">
-                {{ t('home.profileCard.statusValue') }}
+                {{ t('home.profileCard.languagesValue') }}
               </p>
             </div>
 
             <div class="space-y-1">
-              <p class="font-mono text-xs text-muted">
-                {{ t('home.profileCard.focusLabel') }}
+              <p class="font-mono text-xs tracking-wider text-muted uppercase">
+                {{ t('home.profileCard.workflowLabel') }}
               </p>
               <p class="text-sm font-medium">
-                {{ t('home.profileCard.focusValue') }}
-              </p>
-            </div>
-
-            <div class="space-y-1">
-              <p class="font-mono text-xs text-muted">
-                {{ t('home.profileCard.experienceLabel') }}
-              </p>
-              <p class="text-sm font-medium">
-                {{ t('home.profileCard.experienceValue') }}
+                {{ t('home.profileCard.workflowValue') }}
               </p>
             </div>
           </div>
@@ -256,7 +256,7 @@ const approachCards = computed(() => [
             :key="card.key"
             data-motion="approach-card"
           >
-            <div class="bento-card-spotlight flex h-full flex-col justify-between gap-5 p-6">
+            <div class="bento-card flex h-full flex-col gap-5 p-6">
               <div class="flex items-start justify-between gap-4">
                 <div
                   class="inline-flex size-10 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
