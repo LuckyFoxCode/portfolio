@@ -27,10 +27,10 @@
       "statusLabel": "Статус",
       "statusValue": "Відкритий до Junior Frontend ролей",
       "location": "Україна · Remote",
-      "focusLabel": "Поточний фокус",
-      "focusValue": "Vue 3, Nuxt 4, TypeScript, Tailwind CSS",
-      "experienceLabel": "Комерційний досвід",
-      "experienceValue": "~9 місяців у Merge Rocks (2021)",
+      "languagesLabel": "Мови",
+      "languagesValue": "Українська (рідна) · Англійська (технічна документація)",
+      "workflowLabel": "Командна робота",
+      "workflowValue": "Git / PRs · Code review · QA",
       "linksLabel": "Профілі"
     },
     "featured": {

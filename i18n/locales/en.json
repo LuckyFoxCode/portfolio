@@ -24,13 +24,13 @@
     "ctaPrimary": "View projects",
     "ctaSecondary": "Get in touch",
     "profileCard": {
-      "statusLabel": "Current status",
+      "statusLabel": "Status",
       "statusValue": "Open to Junior Frontend roles",
       "location": "Ukraine · Remote",
-      "focusLabel": "Current focus",
-      "focusValue": "Vue 3, Nuxt 4, TypeScript, Tailwind CSS",
-      "experienceLabel": "Commercial background",
-      "experienceValue": "~9 months at Merge Rocks (2021)",
+      "languagesLabel": "Languages",
+      "languagesValue": "Ukrainian (native) · English (technical docs)",
+      "workflowLabel": "Team process",
+      "workflowValue": "Git / PRs · Code reviews · QA",
       "linksLabel": "Profiles"
     },
     "featured": {

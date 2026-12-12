@@ -33,6 +33,11 @@ export default defineNuxtConfig({
     '/uk': { prerender: true },
     '/uk/**': { prerender: true },
   },
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+    },
+  },
   runtimeConfig: {
     resendApiKey: '',
     contactEmailFrom: 'Portfolio <onboarding@resend.dev>',

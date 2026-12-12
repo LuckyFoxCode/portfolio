@@ -3,7 +3,7 @@ title: Portfolio Website
 description: Bilingual engineering portfolio built with Nuxt 4, Nuxt UI, TypeScript, Zod, Resend, GSAP, and hybrid rendering on Vercel.
 date: '2026-12-05'
 featured: true
-image: /images/projects/portfolio-v1.svg
+image: /images/projects/portfolio-v1.webp
 stack:
   - Nuxt 4
   - Vue 3

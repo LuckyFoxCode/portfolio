@@ -20,7 +20,14 @@ const props = withDefaults(
   },
 );
 
+const MAX_VISIBLE_TAGS = 5;
+
 const { t } = useI18n();
+
+const visibleStack = computed(() => props.project.stack?.slice(0, MAX_VISIBLE_TAGS) ?? []);
+const extraStackCount = computed(() =>
+  Math.max(0, (props.project.stack?.length ?? 0) - MAX_VISIBLE_TAGS),
+);
 </script>
 
 <template>
@@ -40,12 +47,14 @@ const { t } = useI18n();
           <NuxtImg
             :src="props.project.image"
             alt=""
-            width="800"
-            height="450"
-            sizes="100vw md:50vw"
+            :width="props.highlighted ? 1600 : 960"
+            :height="props.highlighted ? 900 : 540"
+            :sizes="props.highlighted ? '100vw lg:1280px' : '100vw md:640px'"
+            densities="x1 x2"
+            quality="90"
             format="webp"
             loading="lazy"
-            class="w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            class="w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
             :class="props.highlighted ? 'aspect-video md:aspect-[21/9]' : 'aspect-video'"
           />
         </BrowserFrame>
@@ -89,15 +98,21 @@ const { t } = useI18n();
       </div>
 
       <div
-        v-if="props.project.stack?.length"
+        v-if="visibleStack.length"
         class="flex flex-wrap gap-1.5 pt-1"
       >
         <span
-          v-for="tech in props.project.stack"
+          v-for="tech in visibleStack"
           :key="tech"
           class="tech-pill"
         >
           {{ tech }}
+        </span>
+        <span
+          v-if="extraStackCount > 0"
+          class="tech-pill text-muted"
+        >
+          +{{ extraStackCount }}
         </span>
       </div>
     </article>

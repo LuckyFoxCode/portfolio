@@ -9,8 +9,6 @@ usePageSeo({
   badge: 'LuckyFoxCode',
 });
 
-useSpotlight(pageRef);
-
 useGsap(pageRef, () => {
   revealBatch('[data-motion="bento-card"]', { stagger: 0.08 });
   animateScrollLine('[data-motion="timeline-line"]', '[data-motion="timeline-list"]');
@@ -107,7 +105,7 @@ const timeline = computed(() => [
         <!-- Story (2 cols) -->
         <div
           data-motion="bento-card"
-          class="bento-card-spotlight flex flex-col justify-between gap-6 p-6 md:col-span-2 md:p-8"
+          class="bento-card flex flex-col justify-between gap-6 p-6 md:col-span-2 md:p-8"
         >
           <div class="space-y-3">
             <p
@@ -146,7 +144,7 @@ const timeline = computed(() => [
         <!-- Availability (1 col) -->
         <div
           data-motion="bento-card"
-          class="bento-card-spotlight flex flex-col justify-between gap-4 p-6 md:p-8"
+          class="bento-card flex flex-col justify-between gap-4 p-6 md:p-8"
         >
           <div class="space-y-3">
             <p

@@ -41,11 +41,15 @@ const { data: projects } = await useAsyncData(
         class="mt-10 grid gap-5 md:grid-cols-2"
       >
         <ProjectCard
-          v-for="project in projects"
+          v-for="(project, index) in projects"
           :key="project.path"
           data-motion="project-card"
           :project="project"
           :to="localePath(`/projects/${getProjectSlug(project.path)}`)"
+          :highlighted="index === 0 && projects.length % 2 === 1 && projects.length > 1"
+          :class="
+            index === 0 && projects.length % 2 === 1 && projects.length > 1 ? 'md:col-span-2' : ''
+          "
         />
       </div>
 
