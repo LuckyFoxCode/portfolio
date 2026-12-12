@@ -32,10 +32,12 @@ export default defineNuxtConfig({
     '/projects/**': { prerender: true },
     '/uk': { prerender: true },
     '/uk/**': { prerender: true },
+    '/_vercel/**': { prerender: false },
   },
   nitro: {
     prerender: {
       crawlLinks: true,
+      ignore: ['/_vercel'],
     },
   },
   runtimeConfig: {
