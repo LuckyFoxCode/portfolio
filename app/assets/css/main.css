@@ -26,17 +26,12 @@
     @apply rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-colors duration-200 dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)];
   }
 
-  .bento-card-spotlight {
-    @apply relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-colors duration-200 hover:border-emerald-500/35 dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] dark:hover:border-emerald-400/35;
-  }
-
   .bento-card-interactive {
     @apply relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-emerald-500/45 hover:bg-white/95 hover:shadow-md dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] dark:hover:border-emerald-400/45 dark:hover:bg-zinc-900/85 dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_16px_36px_-14px_rgba(16,185,129,0.22)];
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .bento-card-interactive::before,
-    .bento-card-spotlight::before {
+    .bento-card-interactive::before {
       content: '';
       pointer-events: none;
       position: absolute;
@@ -51,8 +46,7 @@
       transition: opacity 250ms ease;
     }
 
-    .dark .bento-card-interactive::before,
-    .dark .bento-card-spotlight::before {
+    .dark .bento-card-interactive::before {
       background: radial-gradient(
         420px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
         rgba(16, 185, 129, 0.15),
@@ -60,8 +54,7 @@
       );
     }
 
-    .bento-card-interactive:hover::before,
-    .bento-card-spotlight:hover::before {
+    .bento-card-interactive:hover::before {
       opacity: 1;
     }
   }
@@ -175,8 +168,7 @@ html.motion-ready [data-motion]:not([data-motion='hero']):not([data-motion='hero
     transition: none;
   }
 
-  .bento-card-interactive::before,
-  .bento-card-spotlight::before {
+  .bento-card-interactive::before {
     display: none;
   }
 

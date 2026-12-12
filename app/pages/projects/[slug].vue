@@ -166,12 +166,14 @@ useSchemaOrg([
               <NuxtImg
                 :src="project.image"
                 :alt="project.title"
-                width="1200"
-                height="675"
+                width="1600"
+                height="900"
                 sizes="100vw lg:1024px"
+                densities="x1 x2"
+                quality="90"
                 format="webp"
                 preload
-                class="aspect-video w-full object-cover"
+                class="aspect-video w-full object-cover object-top"
               />
             </BrowserFrame>
           </div>
