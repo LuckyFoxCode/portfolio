@@ -147,7 +147,8 @@
         "eyebrow": "Tech Stack",
         "title": "Skills & Tooling",
         "coreLabel": "Core stack",
-        "toolingLabel": "Tooling & prior experience"
+        "toolingLabel": "Tooling & prior experience",
+        "aiWorkflowLabel": "AI-assisted workflow"
       },
       "cta": {
         "title": "Want to check out my code or talk about a role?",
