@@ -77,28 +77,52 @@ function scheduleUpdate() {
   }
 }
 
-onMounted(() => {
+let listenersAttached = false;
+
+function attachListeners() {
+  if (listenersAttached) return;
+  listenersAttached = true;
   updateMetrics();
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate, { passive: true });
-});
+}
 
-watch(
-  () => route.fullPath,
-  () => {
-    if (import.meta.client) {
-      nextTick(scheduleUpdate);
-    }
-  },
-);
-
-onUnmounted(() => {
+function detachListeners() {
+  if (!listenersAttached) return;
+  listenersAttached = false;
   window.removeEventListener('scroll', scheduleUpdate);
   window.removeEventListener('resize', scheduleUpdate);
   if (rafId !== null) {
     window.cancelAnimationFrame(rafId);
     rafId = null;
   }
+}
+
+onMounted(() => {
+  watch(
+    isHoliday,
+    (active) => {
+      if (active) {
+        attachListeners();
+      } else {
+        detachListeners();
+      }
+    },
+    { immediate: true },
+  );
+});
+
+watch(
+  () => route.fullPath,
+  () => {
+    if (import.meta.client && isHoliday.value) {
+      nextTick(scheduleUpdate);
+    }
+  },
+);
+
+onUnmounted(() => {
+  detachListeners();
 });
 </script>
 

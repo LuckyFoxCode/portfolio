@@ -20,20 +20,20 @@ const props = defineProps<{
       :key="index"
       class="bento-card flex flex-col justify-between gap-1.5 p-4"
     >
-      <dd
-        class="text-2xl font-bold tracking-tight text-emerald-700 tabular-nums dark:text-emerald-400"
-      >
-        {{ item.value }}
-      </dd>
       <dt class="font-mono text-xs font-medium text-default">
         {{ item.label }}
       </dt>
-      <p
+      <dd
+        class="order-first text-2xl font-bold tracking-tight text-emerald-700 tabular-nums dark:text-emerald-400"
+      >
+        {{ item.value }}
+      </dd>
+      <dd
         v-if="item.detail"
         class="text-xs leading-snug text-muted"
       >
         {{ item.detail }}
-      </p>
+      </dd>
     </div>
   </dl>
 </template>

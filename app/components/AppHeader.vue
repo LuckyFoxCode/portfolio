@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import type { NavigationMenuItem, DropdownMenuItem } from '@nuxt/ui';
+import type { NavigationMenuItem } from '@nuxt/ui';
 
 const route = useRoute();
-const { t, locale, locales, setLocale } = useI18n();
+const { t, locale, setLocale } = useI18n();
 const localePath = useLocalePath();
 
-const localeItems = computed<DropdownMenuItem[]>(() =>
-  locales.value.map((loc) => ({ label: loc.name, onSelect: () => setLocale(loc.code) })),
+const nextLocale = computed<'en' | 'uk'>(() => (locale.value === 'en' ? 'uk' : 'en'));
+const toggleLocaleLabel = computed(() =>
+  locale.value === 'en' ? t('nav.switchToUk') : t('nav.switchToEn'),
 );
 
 const items = computed<NavigationMenuItem[]>(() => {
@@ -34,20 +35,30 @@ const items = computed<NavigationMenuItem[]>(() => {
 
     <template #right>
       <ClientOnly>
-        <UColorModeButton />
+        <UColorModeButton class="min-h-11 min-w-11 justify-center sm:min-h-9 sm:min-w-9" />
         <template #fallback>
-          <div class="size-8" />
+          <div class="size-11 sm:size-9" />
         </template>
       </ClientOnly>
-      <UDropdownMenu :items="localeItems">
+      <UTooltip :text="toggleLocaleLabel">
         <UButton
-          icon="i-lucide-globe"
-          :label="locale.toUpperCase()"
-          :aria-label="t('nav.changeLanguage')"
+          type="button"
+          :aria-label="toggleLocaleLabel"
           color="neutral"
           variant="ghost"
-        />
-      </UDropdownMenu>
+          class="min-h-11 gap-1 px-2.5 font-mono text-xs sm:min-h-9"
+          @click="setLocale(nextLocale)"
+        >
+          <span :class="locale === 'en' ? 'font-semibold text-default' : 'text-muted'">EN</span>
+          <span
+            aria-hidden="true"
+            class="text-muted/60"
+          >
+            /
+          </span>
+          <span :class="locale === 'uk' ? 'font-semibold text-default' : 'text-muted'">UK</span>
+        </UButton>
+      </UTooltip>
     </template>
 
     <template #body>

@@ -25,14 +25,14 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
     key: 'telegram',
     labelKey: 'social.telegram',
     handle: '@TheCodingFox',
-    icon: 'i-lucide-newspaper',
+    icon: 'i-lucide-send',
     to: 'https://t.me/TheCodingFox',
   },
   {
     key: 'twitch',
     labelKey: 'social.twitch',
     handle: 'luckyfoxcode',
-    icon: 'i-lucide-tv',
+    icon: 'i-lucide-twitch',
     to: 'https://www.twitch.tv/luckyfoxcode',
   },
 ];

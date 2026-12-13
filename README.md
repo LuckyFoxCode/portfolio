@@ -48,6 +48,8 @@ See [`.env.example`](.env.example):
 - `NUXT_RESEND_API_KEY` — Resend API key for the contact form
 - `NUXT_CONTACT_EMAIL_FROM` — sender address (e.g. `Portfolio <onboarding@resend.dev>`)
 - `NUXT_CONTACT_EMAIL_TO` — recipient email address
+- `NUXT_PUBLIC_CONTACT_EMAIL_USER` _(optional)_ — local part of the direct-contact email (assembled only on client click)
+- `NUXT_PUBLIC_CONTACT_EMAIL_DOMAIN` _(optional)_ — domain part of the direct-contact email
 
 ## Scripts
 

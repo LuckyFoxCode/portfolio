@@ -6,10 +6,13 @@
     "contact": "Contact",
     "privacy": "Privacy",
     "skipToContent": "Skip to main content",
-    "changeLanguage": "Change language"
+    "changeLanguage": "Change language",
+    "switchToUk": "Switch language to Українська",
+    "switchToEn": "Switch language to English"
   },
   "person": {
-    "fullName": "Serhii Shabala"
+    "fullName": "Serhii Shabala",
+    "jobTitle": "Junior Frontend Developer"
   },
   "social": {
     "github": "GitHub",
@@ -27,8 +30,8 @@
       "statusLabel": "Status",
       "statusValue": "Open to Junior Frontend roles",
       "location": "Ukraine · Remote",
-      "languagesLabel": "Languages",
-      "languagesValue": "Ukrainian (native) · English (technical docs)",
+      "experienceLabel": "Experience",
+      "experienceValue": "~9 months commercial · React / Vue",
       "workflowLabel": "Team process",
       "workflowValue": "Git / PRs · Code reviews · QA",
       "linksLabel": "Profiles"
@@ -60,7 +63,7 @@
       }
     },
     "cta": {
-      "title": "Looking for a Junior Frontend Developer role",
+      "title": "Hiring a Junior Frontend Developer?",
       "description": "Ready to join a remote product team, take on real UI and feature tasks, and deliver clean code through code reviews and QA cycles.",
       "button": "Contact me"
     }
@@ -74,7 +77,12 @@
     "sourceCode": "Source code",
     "liveDemo": "Live demo",
     "onThisPage": "On this page",
-    "notFound": "Project not found"
+    "notFound": "Project not found",
+    "previousProject": "Previous project",
+    "nextProject": "Next project",
+    "ctaTitle": "Want to discuss this project or a role?",
+    "ctaDescription": "I am open to remote Junior Frontend Developer opportunities. Let's talk about your team or product.",
+    "ctaButton": "Get in touch"
   },
   "about": {
     "title": "About",
@@ -153,7 +161,12 @@
     "description": "Have a Junior Frontend Developer role or project question? Send a message or reach out directly.",
     "direct": {
       "title": "Direct links",
-      "description": "You can also find my code, LinkedIn profile, dev updates, and streams here."
+      "description": "You can also find my code, LinkedIn profile, dev updates, and streams here.",
+      "emailLabel": "Email",
+      "emailHint": "Direct contact",
+      "copyEmail": "Copy email",
+      "emailCopied": "Copied!",
+      "openMailApp": "Open mail app"
     },
     "form": {
       "name": {
@@ -170,6 +183,7 @@
       },
       "submit": "Send message",
       "submitting": "Sending...",
+      "responseHint": "Usually replies within 24 hours",
       "privacyNotice": "Your message is only used to reply to you. See the {link}.",
       "privacyLink": "Privacy Policy",
       "validation": {
@@ -225,6 +239,7 @@
       "title": "Something went wrong",
       "description": "An unexpected error occurred while loading this page. Please try again or return to the home page."
     },
+    "retry": "Try again",
     "backHome": "Back to home",
     "viewProjects": "View projects"
   },

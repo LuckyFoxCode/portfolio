@@ -90,10 +90,7 @@ const timeline = computed(() => [
 <template>
   <div ref="pageRef">
     <UContainer class="space-y-10 py-12 md:py-16">
-      <div
-        data-motion="hero"
-        class="max-w-2xl space-y-2"
-      >
+      <div class="max-w-2xl space-y-2">
         <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400">
           {{ t('person.fullName') }} · LuckyFoxCode
         </p>
@@ -287,13 +284,13 @@ const timeline = computed(() => [
         <!-- CTA (full row) -->
         <div
           data-motion="bento-card"
-          class="glass-surface flex flex-col justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center md:col-span-3 md:p-8"
+          class="glass-surface flex flex-col justify-between gap-6 rounded-2xl p-6 md:col-span-3 md:flex-row md:items-center md:p-8"
         >
-          <h2 class="text-lg font-semibold sm:text-xl">
+          <h2 class="max-w-xl text-lg font-semibold sm:text-xl">
             {{ t('about.bento.cta.title') }}
           </h2>
 
-          <div class="flex flex-wrap gap-3">
+          <div class="flex shrink-0 flex-wrap gap-3 md:justify-end">
             <UButton
               :to="localePath('/projects')"
               color="primary"

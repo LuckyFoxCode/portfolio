@@ -6,10 +6,13 @@
     "contact": "Контакти",
     "privacy": "Конфіденційність",
     "skipToContent": "Перейти до основного вмісту",
-    "changeLanguage": "Змінити мову"
+    "changeLanguage": "Змінити мову",
+    "switchToUk": "Перемкнути мову на українську",
+    "switchToEn": "Перемкнути мову на англійську"
   },
   "person": {
-    "fullName": "Сергій Шабала"
+    "fullName": "Сергій Шабала",
+    "jobTitle": "Junior Frontend-розробник"
   },
   "social": {
     "github": "GitHub",
@@ -27,8 +30,8 @@
       "statusLabel": "Статус",
       "statusValue": "Відкритий до Junior Frontend ролей",
       "location": "Україна · Remote",
-      "languagesLabel": "Мови",
-      "languagesValue": "Українська (рідна) · Англійська (технічна документація)",
+      "experienceLabel": "Досвід",
+      "experienceValue": "~9 міс. комерційного · React / Vue",
       "workflowLabel": "Командна робота",
       "workflowValue": "Git / PRs · Code review · QA",
       "linksLabel": "Профілі"
@@ -60,7 +63,7 @@
       }
     },
     "cta": {
-      "title": "Шукаю позицію Junior Frontend Developer",
+      "title": "Шукаєте Junior Frontend Developer у команду?",
       "description": "Готовий приєднатися до віддаленої продуктової команди, брати реальні UI- та продуктові задачі й проходити повний цикл code review та QA.",
       "button": "Написати мені"
     }
@@ -74,7 +77,12 @@
     "sourceCode": "Вихідний код",
     "liveDemo": "Демо",
     "onThisPage": "На цій сторінці",
-    "notFound": "Проєкт не знайдено"
+    "notFound": "Проєкт не знайдено",
+    "previousProject": "Попередній проєкт",
+    "nextProject": "Наступний проєкт",
+    "ctaTitle": "Хочете обговорити проєкт або вакансію?",
+    "ctaDescription": "Відкритий до віддалених позицій Junior Frontend Developer. Напишіть, щоб обговорити вашу команду чи продукт.",
+    "ctaButton": "Зв'язатися"
   },
   "about": {
     "title": "Про мене",
@@ -153,7 +161,12 @@
     "description": "Є позиція Junior Frontend Developer або запитання щодо проєктів? Напишіть через форму або напряму.",
     "direct": {
       "title": "Прямі посилання",
-      "description": "Тут можна подивитися мій код, профіль LinkedIn, нотатки з розробки та стріми."
+      "description": "Тут можна подивитися мій код, профіль LinkedIn, нотатки з розробки та стріми.",
+      "emailLabel": "Email",
+      "emailHint": "Прямий зв'язок",
+      "copyEmail": "Скопіювати email",
+      "emailCopied": "Скопійовано!",
+      "openMailApp": "Відкрити пошту"
     },
     "form": {
       "name": {
@@ -170,6 +183,7 @@
       },
       "submit": "Надіслати",
       "submitting": "Надсилання...",
+      "responseHint": "Зазвичай відповідаю протягом 24 годин",
       "privacyNotice": "Ваше повідомлення використовується лише для відповіді. Детальніше — у {link}.",
       "privacyLink": "Політиці конфіденційності",
       "validation": {
@@ -225,6 +239,7 @@
       "title": "Щось пішло не так",
       "description": "Під час завантаження сторінки сталася непередбачена помилка. Спробуйте ще раз або поверніться на головну."
     },
+    "retry": "Спробувати ще раз",
     "backHome": "На головну",
     "viewProjects": "Дивитись проєкти"
   },

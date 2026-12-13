@@ -11,7 +11,7 @@ const localePath = useLocalePath();
         <span aria-hidden="true">·</span>
         <NuxtLink
           :to="localePath('/privacy')"
-          class="transition-colors hover:text-default focus-visible:rounded focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none"
+          class="inline-flex items-center py-1.5 transition-colors hover:text-default focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           {{ t('nav.privacy') }}
         </NuxtLink>
@@ -19,17 +19,22 @@ const localePath = useLocalePath();
     </template>
 
     <template #right>
-      <UButton
+      <UTooltip
         v-for="link in SOCIAL_LINKS"
         :key="link.key"
-        color="neutral"
-        variant="ghost"
-        :icon="link.icon"
-        :to="link.to"
-        target="_blank"
-        rel="noopener noreferrer"
-        :aria-label="t(link.labelKey)"
-      />
+        :text="t(link.labelKey)"
+      >
+        <UButton
+          color="neutral"
+          variant="ghost"
+          :icon="link.icon"
+          :to="link.to"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="t(link.labelKey)"
+          class="min-h-11 min-w-11 justify-center transition-colors hover:text-primary focus-visible:text-primary sm:min-h-9 sm:min-w-9"
+        />
+      </UTooltip>
     </template>
   </UFooter>
 </template>

@@ -28,10 +28,7 @@ const { data: projects } = await useAsyncData(
 <template>
   <div ref="pageRef">
     <UContainer class="py-12 md:py-16">
-      <div
-        data-motion="hero"
-        class="max-w-2xl space-y-2"
-      >
+      <div class="max-w-2xl space-y-2">
         <h1 class="text-3xl font-bold sm:text-4xl">{{ t('projects.title') }}</h1>
         <p class="text-muted">{{ t('projects.description') }}</p>
       </div>
@@ -46,6 +43,9 @@ const { data: projects } = await useAsyncData(
           data-motion="project-card"
           :project="project"
           :to="localePath(`/projects/${getProjectSlug(project.path)}`)"
+          heading-tag="h2"
+          :eager="index === 0"
+          :show-featured="false"
           :highlighted="index === 0 && projects.length % 2 === 1 && projects.length > 1"
           :class="
             index === 0 && projects.length % 2 === 1 && projects.length > 1 ? 'md:col-span-2' : ''

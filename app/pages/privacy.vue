@@ -20,10 +20,7 @@ const plainSections = ['dataCollected', 'purpose', 'thirdParties', 'cookies'] as
   <div ref="pageRef">
     <UContainer class="py-12 md:py-16">
       <div class="mx-auto max-w-3xl space-y-10">
-        <header
-          data-motion="hero"
-          class="space-y-3"
-        >
+        <header class="space-y-3">
           <h1 class="text-3xl font-bold sm:text-4xl">
             {{ t('privacy.title') }}
           </h1>
@@ -62,7 +59,7 @@ const plainSections = ['dataCollected', 'purpose', 'thirdParties', 'cookies'] as
               <template #link>
                 <NuxtLink
                   :to="localePath('/contact')"
-                  class="font-medium text-default underline decoration-emerald-500/60 underline-offset-4 transition-colors hover:text-primary"
+                  class="font-medium text-default underline decoration-emerald-500/60 underline-offset-4 transition-colors hover:text-primary focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   {{ t('privacy.contactLink') }}
                 </NuxtLink>

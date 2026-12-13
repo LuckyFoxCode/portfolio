@@ -94,7 +94,8 @@ onUnmounted(() => {
       >
         <a
           :href="`#${link.id}`"
-          class="-ml-px block border-l-2 py-1 pl-3 text-sm leading-snug transition-colors"
+          :aria-current="activeId === link.id ? 'location' : undefined"
+          class="-ml-px block border-l-2 py-1 pl-3 text-sm leading-snug transition-colors focus-visible:rounded-r focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
           :class="
             activeId === link.id
               ? 'border-emerald-500 font-medium text-emerald-700 dark:border-emerald-400 dark:text-emerald-400'

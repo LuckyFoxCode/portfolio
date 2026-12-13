@@ -48,7 +48,7 @@ const props = withDefaults(
 
         <span
           v-if="props.label"
-          class="mx-auto truncate font-mono text-[11px] text-muted"
+          class="mx-auto truncate font-mono text-[11px] text-zinc-600 dark:text-zinc-400"
         >
           {{ props.label }}
         </span>

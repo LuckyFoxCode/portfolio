@@ -18,48 +18,26 @@ export function useGsap(scope: Ref<HTMLElement | null>, setup: (context: gsap.Co
   let mm: gsap.MatchMedia | null = null;
 
   onMounted(() => {
-    if (!scope.value) return;
+    if (!scope.value) {
+      document.documentElement.classList.remove('motion-ready');
+      return;
+    }
 
     mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context((self) => {
         setup(self);
-        document.documentElement.classList.remove('motion-ready');
       }, scope.value ?? undefined);
       return () => ctx.revert();
     });
+
+    document.documentElement.classList.remove('motion-ready');
   });
 
   onUnmounted(() => {
     mm?.revert();
     mm = null;
   });
-}
-
-/**
- * Animates above-the-fold hero elements immediately on mount.
- * Must be called inside a `useGsap` setup callback.
- */
-export function revealHero(
-  targets: gsap.TweenTarget = '[data-motion="hero"]',
-  options: RevealOptions = {},
-) {
-  const { y = 18, duration = 0.5, stagger = 0.08, delay = 0 } = options;
-  if (!gsap.utils.toArray(targets).length) return;
-
-  return gsap.fromTo(
-    targets,
-    { y, opacity: 0 },
-    {
-      y: 0,
-      opacity: 1,
-      duration,
-      stagger,
-      delay,
-      ease: 'power2.out',
-      clearProps: 'transform,opacity',
-    },
-  );
 }
 
 /**
