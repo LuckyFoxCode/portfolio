@@ -6,10 +6,13 @@
     "contact": "Контакти",
     "privacy": "Конфіденційність",
     "skipToContent": "Перейти до основного вмісту",
-    "changeLanguage": "Змінити мову"
+    "changeLanguage": "Змінити мову",
+    "switchToUk": "Перемкнути мову на українську",
+    "switchToEn": "Перемкнути мову на англійську"
   },
   "person": {
-    "fullName": "Сергій Шабала"
+    "fullName": "Сергій Шабала",
+    "jobTitle": "Junior Frontend-розробник"
   },
   "social": {
     "github": "GitHub",
@@ -27,8 +30,8 @@
       "statusLabel": "Статус",
       "statusValue": "Відкритий до Junior Frontend ролей",
       "location": "Україна · Remote",
-      "languagesLabel": "Мови",
-      "languagesValue": "Українська (рідна) · Англійська (технічна документація)",
+      "experienceLabel": "Досвід",
+      "experienceValue": "~9 міс. комерційного · React / Vue",
       "workflowLabel": "Командна робота",
       "workflowValue": "Git / PRs · Code review · QA",
       "linksLabel": "Профілі"
@@ -180,6 +183,7 @@
       },
       "submit": "Надіслати",
       "submitting": "Надсилання...",
+      "responseHint": "Зазвичай відповідаю протягом 24 годин",
       "privacyNotice": "Ваше повідомлення використовується лише для відповіді. Детальніше — у {link}.",
       "privacyLink": "Політиці конфіденційності",
       "validation": {
@@ -235,6 +239,7 @@
       "title": "Щось пішло не так",
       "description": "Під час завантаження сторінки сталася непередбачена помилка. Спробуйте ще раз або поверніться на головну."
     },
+    "retry": "Спробувати ще раз",
     "backHome": "На головну",
     "viewProjects": "Дивитись проєкти"
   },

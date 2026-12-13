@@ -28,7 +28,7 @@ const props = withDefaults(
 
 const MAX_VISIBLE_TAGS = 5;
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const visibleStack = computed(() => props.project.stack?.slice(0, MAX_VISIBLE_TAGS) ?? []);
 const extraStackCount = computed(() =>
@@ -81,7 +81,7 @@ const extraStackCount = computed(() =>
                 :datetime="props.project.date"
                 class="font-mono text-xs text-muted"
               >
-                {{ props.project.date }}
+                {{ formatProjectDate(props.project.date, locale) }}
               </time>
             </div>
 

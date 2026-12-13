@@ -18,16 +18,21 @@ export function useSpotlight(scope: Ref<HTMLElement | null>, selector = '.bento-
     if (!canHover || prefersReduced) return;
 
     let activeCard: HTMLElement | null = null;
+    let cachedRect: DOMRect | null = null;
     let clientX = 0;
     let clientY = 0;
+
+    const invalidateRect = () => {
+      cachedRect = null;
+    };
 
     const update = () => {
       rafId = null;
       if (!activeCard) return;
 
-      const rect = activeCard.getBoundingClientRect();
-      activeCard.style.setProperty('--spotlight-x', `${clientX - rect.left}px`);
-      activeCard.style.setProperty('--spotlight-y', `${clientY - rect.top}px`);
+      cachedRect ??= activeCard.getBoundingClientRect();
+      activeCard.style.setProperty('--spotlight-x', `${clientX - cachedRect.left}px`);
+      activeCard.style.setProperty('--spotlight-y', `${clientY - cachedRect.top}px`);
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -35,10 +40,15 @@ export function useSpotlight(scope: Ref<HTMLElement | null>, selector = '.bento-
       const card = target?.closest<HTMLElement>(selector) ?? null;
       if (!card || !root.contains(card)) {
         activeCard = null;
+        cachedRect = null;
         return;
       }
 
-      activeCard = card;
+      if (activeCard !== card) {
+        activeCard = card;
+        cachedRect = null;
+      }
+
       clientX = event.clientX;
       clientY = event.clientY;
 
@@ -48,8 +58,12 @@ export function useSpotlight(scope: Ref<HTMLElement | null>, selector = '.bento-
     };
 
     root.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('scroll', invalidateRect, { passive: true });
+    window.addEventListener('resize', invalidateRect, { passive: true });
     cleanup = () => {
       root.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('scroll', invalidateRect);
+      window.removeEventListener('resize', invalidateRect);
     };
   });
 

@@ -86,27 +86,23 @@ useSchemaOrg([
         class="mx-auto max-w-5xl"
       >
         <UButton
-          data-motion="hero"
           :to="localePath('/projects')"
           variant="ghost"
           color="neutral"
           icon="i-lucide-arrow-left"
           size="sm"
-          class="mb-8 -ml-2.5"
+          class="mb-8 -ml-2.5 min-h-11 sm:min-h-9"
         >
           {{ t('projects.backToProjects') }}
         </UButton>
 
-        <header
-          data-motion="hero"
-          class="max-w-3xl space-y-4"
-        >
+        <header class="max-w-3xl space-y-4">
           <div class="flex flex-wrap items-center gap-3">
             <time
               :datetime="project.date"
               class="font-mono text-xs text-muted"
             >
-              {{ project.date }}
+              {{ formatProjectDate(project.date, locale) }}
             </time>
           </div>
 
@@ -194,8 +190,42 @@ useSchemaOrg([
           </div>
         </div>
 
+        <details
+          v-if="tocLinks.length"
+          class="bento-card group mb-8 p-4 lg:hidden"
+        >
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-2 font-mono text-xs tracking-wider text-muted uppercase focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none [&::-webkit-details-marker]:hidden"
+          >
+            <span>{{ t('projects.onThisPage') }}</span>
+            <UIcon
+              name="i-lucide-chevron-down"
+              aria-hidden="true"
+              class="size-4 transition-transform duration-200 group-open:rotate-180"
+            />
+          </summary>
+          <nav
+            :aria-label="t('projects.onThisPage')"
+            class="mt-3 border-t border-zinc-200/80 pt-3 dark:border-white/10"
+          >
+            <ul class="space-y-1.5">
+              <li
+                v-for="link in tocLinks"
+                :key="link.id"
+              >
+                <a
+                  :href="`#${link.id}`"
+                  class="block py-1 text-sm text-muted transition-colors hover:text-primary focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                >
+                  {{ link.text }}
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </details>
+
         <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_220px] lg:items-start lg:gap-12">
-          <div class="max-w-3xl">
+          <div class="max-w-3xl min-w-0">
             <CaseMetrics
               v-if="project.metrics?.length"
               data-motion="case-body"
@@ -204,7 +234,7 @@ useSchemaOrg([
 
             <article
               data-motion="case-body"
-              class="space-y-4 text-base leading-relaxed [&_h2]:mt-10 [&_h2]:scroll-mt-24 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:text-muted [&_p]:text-muted [&_strong]:font-semibold [&_strong]:text-default [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
+              class="space-y-4 text-base leading-relaxed break-words [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a]:transition-colors [&_a]:hover:opacity-80 [&_a]:focus-visible:rounded [&_a]:focus-visible:ring-2 [&_a]:focus-visible:ring-primary [&_a]:focus-visible:outline-none [&_code]:rounded [&_code]:bg-zinc-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-sm [&_code]:text-default dark:[&_code]:bg-zinc-800/90 [&_h2]:mt-10 [&_h2]:scroll-mt-24 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:mt-7 [&_h3]:scroll-mt-24 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:tracking-tight [&_li]:text-muted [&_p]:text-muted [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-zinc-200/80 [&_pre]:bg-zinc-950 [&_pre]:p-4 [&_pre]:text-sm [&_pre]:text-zinc-100 dark:[&_pre]:border-white/10 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit [&_strong]:font-semibold [&_strong]:text-default [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:text-sm [&_td]:border-b [&_td]:border-zinc-200/70 [&_td]:px-3 [&_td]:py-2 [&_td]:text-muted dark:[&_td]:border-white/10 [&_th]:border-b [&_th]:border-zinc-300/80 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold [&_th]:text-default dark:[&_th]:border-white/15 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5"
             >
               <ContentRenderer :value="project" />
             </article>

@@ -17,10 +17,7 @@ useGsap(pageRef, () => {
 <template>
   <div ref="pageRef">
     <UContainer class="space-y-10 py-12 md:py-16">
-      <div
-        data-motion="hero"
-        class="max-w-2xl space-y-2"
-      >
+      <div class="max-w-2xl space-y-2">
         <h1 class="text-3xl font-bold sm:text-4xl">{{ t('contact.title') }}</h1>
         <p class="text-muted">{{ t('contact.description') }}</p>
       </div>

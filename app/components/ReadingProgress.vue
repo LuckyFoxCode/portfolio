@@ -16,19 +16,43 @@ function scheduleUpdate() {
   }
 }
 
-onMounted(() => {
+let listenersAttached = false;
+
+function attachListeners() {
+  if (listenersAttached) return;
+  listenersAttached = true;
   computeProgress();
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate, { passive: true });
-});
+}
 
-onUnmounted(() => {
+function detachListeners() {
+  if (!listenersAttached) return;
+  listenersAttached = false;
   window.removeEventListener('scroll', scheduleUpdate);
   window.removeEventListener('resize', scheduleUpdate);
   if (rafId !== null) {
     window.cancelAnimationFrame(rafId);
     rafId = null;
   }
+}
+
+onMounted(() => {
+  watch(
+    isHoliday,
+    (holiday) => {
+      if (!holiday) {
+        attachListeners();
+      } else {
+        detachListeners();
+      }
+    },
+    { immediate: true },
+  );
+});
+
+onUnmounted(() => {
+  detachListeners();
 });
 </script>
 

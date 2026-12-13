@@ -12,6 +12,18 @@ withDefaults(
     tags: () => [],
   },
 );
+
+const siteConfig = useSiteConfig();
+
+const siteHost = computed(() => {
+  const url = siteConfig.url;
+  if (!url) return 'LuckyFoxCode';
+  try {
+    return new URL(url).host;
+  } catch {
+    return url.replace(/^https?:\/\//, '');
+  }
+});
 </script>
 
 <template>
@@ -86,7 +98,7 @@ withDefaults(
         class="text-lg font-medium"
         style="color: #34d399"
       >
-        Vue 3 · Nuxt 4 · TypeScript
+        {{ siteHost }}
       </span>
     </div>
   </div>

@@ -6,10 +6,13 @@
     "contact": "Contact",
     "privacy": "Privacy",
     "skipToContent": "Skip to main content",
-    "changeLanguage": "Change language"
+    "changeLanguage": "Change language",
+    "switchToUk": "Switch language to Українська",
+    "switchToEn": "Switch language to English"
   },
   "person": {
-    "fullName": "Serhii Shabala"
+    "fullName": "Serhii Shabala",
+    "jobTitle": "Junior Frontend Developer"
   },
   "social": {
     "github": "GitHub",
@@ -27,8 +30,8 @@
       "statusLabel": "Status",
       "statusValue": "Open to Junior Frontend roles",
       "location": "Ukraine · Remote",
-      "languagesLabel": "Languages",
-      "languagesValue": "Ukrainian (native) · English (technical docs)",
+      "experienceLabel": "Experience",
+      "experienceValue": "~9 months commercial · React / Vue",
       "workflowLabel": "Team process",
       "workflowValue": "Git / PRs · Code reviews · QA",
       "linksLabel": "Profiles"
@@ -180,6 +183,7 @@
       },
       "submit": "Send message",
       "submitting": "Sending...",
+      "responseHint": "Usually replies within 24 hours",
       "privacyNotice": "Your message is only used to reply to you. See the {link}.",
       "privacyLink": "Privacy Policy",
       "validation": {
@@ -235,6 +239,7 @@
       "title": "Something went wrong",
       "description": "An unexpected error occurred while loading this page. Please try again or return to the home page."
     },
+    "retry": "Try again",
     "backHome": "Back to home",
     "viewProjects": "View projects"
   },

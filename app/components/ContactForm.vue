@@ -24,6 +24,7 @@ const state = reactive<ContactInput>({
 });
 
 const status = ref<'idle' | 'submitting' | 'success' | 'rateLimited' | 'error'>('idle');
+const MESSAGE_MAX_LENGTH = 2000;
 
 watch(
   () => [state.name, state.email, state.message],
@@ -116,6 +117,7 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
 
     <UFormField
       :label="t('contact.form.message.label')"
+      :hint="`${state.message.length} / ${MESSAGE_MAX_LENGTH}`"
       name="message"
       required
     >
@@ -123,6 +125,7 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
         v-model="state.message"
         :placeholder="t('contact.form.message.placeholder')"
         :rows="5"
+        :maxlength="MESSAGE_MAX_LENGTH"
         :disabled="status === 'submitting'"
         class="w-full"
       />
@@ -220,13 +223,18 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
     </div>
 
     <div class="space-y-3">
-      <UButton
-        type="submit"
-        icon="i-lucide-send"
-        :loading="status === 'submitting'"
-      >
-        {{ status === 'submitting' ? t('contact.form.submitting') : t('contact.form.submit') }}
-      </UButton>
+      <div class="flex flex-wrap items-center gap-3">
+        <UButton
+          type="submit"
+          icon="i-lucide-send"
+          :loading="status === 'submitting'"
+        >
+          {{ status === 'submitting' ? t('contact.form.submitting') : t('contact.form.submit') }}
+        </UButton>
+        <span class="text-xs text-muted">
+          {{ t('contact.form.responseHint') }}
+        </span>
+      </div>
 
       <i18n-t
         keypath="contact.form.privacyNotice"
