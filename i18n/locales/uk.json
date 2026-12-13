@@ -60,7 +60,7 @@
       }
     },
     "cta": {
-      "title": "Шукаю позицію Junior Frontend Developer",
+      "title": "Шукаєте Junior Frontend Developer у команду?",
       "description": "Готовий приєднатися до віддаленої продуктової команди, брати реальні UI- та продуктові задачі й проходити повний цикл code review та QA.",
       "button": "Написати мені"
     }
@@ -74,7 +74,12 @@
     "sourceCode": "Вихідний код",
     "liveDemo": "Демо",
     "onThisPage": "На цій сторінці",
-    "notFound": "Проєкт не знайдено"
+    "notFound": "Проєкт не знайдено",
+    "previousProject": "Попередній проєкт",
+    "nextProject": "Наступний проєкт",
+    "ctaTitle": "Хочете обговорити проєкт або вакансію?",
+    "ctaDescription": "Відкритий до віддалених позицій Junior Frontend Developer. Напишіть, щоб обговорити вашу команду чи продукт.",
+    "ctaButton": "Зв'язатися"
   },
   "about": {
     "title": "Про мене",
@@ -153,7 +158,12 @@
     "description": "Є позиція Junior Frontend Developer або запитання щодо проєктів? Напишіть через форму або напряму.",
     "direct": {
       "title": "Прямі посилання",
-      "description": "Тут можна подивитися мій код, профіль LinkedIn, нотатки з розробки та стріми."
+      "description": "Тут можна подивитися мій код, профіль LinkedIn, нотатки з розробки та стріми.",
+      "emailLabel": "Email",
+      "emailHint": "Прямий зв'язок",
+      "copyEmail": "Скопіювати email",
+      "emailCopied": "Скопійовано!",
+      "openMailApp": "Відкрити пошту"
     },
     "form": {
       "name": {

@@ -179,17 +179,22 @@ const approachCards = computed(() => [
               {{ t('home.profileCard.linksLabel') }}
             </span>
             <div class="flex items-center gap-1.5">
-              <UButton
+              <UTooltip
                 v-for="link in SOCIAL_LINKS"
                 :key="link.key"
-                :to="link.to"
-                target="_blank"
-                rel="noopener noreferrer"
-                color="neutral"
-                variant="ghost"
-                :icon="link.icon"
-                :aria-label="t(link.labelKey)"
-              />
+                :text="t(link.labelKey)"
+              >
+                <UButton
+                  :to="link.to"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  color="neutral"
+                  variant="ghost"
+                  :icon="link.icon"
+                  :aria-label="t(link.labelKey)"
+                  class="transition-colors hover:text-primary focus-visible:text-primary"
+                />
+              </UTooltip>
             </div>
           </div>
         </aside>
@@ -263,6 +268,7 @@ const approachCards = computed(() => [
                 >
                   <UIcon
                     :name="card.icon"
+                    aria-hidden="true"
                     class="size-5"
                   />
                 </div>

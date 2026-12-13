@@ -60,7 +60,7 @@
       }
     },
     "cta": {
-      "title": "Looking for a Junior Frontend Developer role",
+      "title": "Hiring a Junior Frontend Developer?",
       "description": "Ready to join a remote product team, take on real UI and feature tasks, and deliver clean code through code reviews and QA cycles.",
       "button": "Contact me"
     }
@@ -74,7 +74,12 @@
     "sourceCode": "Source code",
     "liveDemo": "Live demo",
     "onThisPage": "On this page",
-    "notFound": "Project not found"
+    "notFound": "Project not found",
+    "previousProject": "Previous project",
+    "nextProject": "Next project",
+    "ctaTitle": "Want to discuss this project or a role?",
+    "ctaDescription": "I am open to remote Junior Frontend Developer opportunities. Let's talk about your team or product.",
+    "ctaButton": "Get in touch"
   },
   "about": {
     "title": "About",
@@ -153,7 +158,12 @@
     "description": "Have a Junior Frontend Developer role or project question? Send a message or reach out directly.",
     "direct": {
       "title": "Direct links",
-      "description": "You can also find my code, LinkedIn profile, dev updates, and streams here."
+      "description": "You can also find my code, LinkedIn profile, dev updates, and streams here.",
+      "emailLabel": "Email",
+      "emailHint": "Direct contact",
+      "copyEmail": "Copy email",
+      "emailCopied": "Copied!",
+      "openMailApp": "Open mail app"
     },
     "form": {
       "name": {

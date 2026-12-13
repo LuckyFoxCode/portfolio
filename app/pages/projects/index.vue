@@ -46,6 +46,9 @@ const { data: projects } = await useAsyncData(
           data-motion="project-card"
           :project="project"
           :to="localePath(`/projects/${getProjectSlug(project.path)}`)"
+          heading-tag="h2"
+          :eager="index === 0"
+          :show-featured="false"
           :highlighted="index === 0 && projects.length % 2 === 1 && projects.length > 1"
           :class="
             index === 0 && projects.length % 2 === 1 && projects.length > 1 ? 'md:col-span-2' : ''

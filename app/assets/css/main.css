@@ -23,11 +23,11 @@
 
 @layer components {
   .bento-card {
-    @apply rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-colors duration-200 dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)];
+    @apply rounded-2xl border border-zinc-200/90 bg-white/95 shadow-xs transition-colors duration-200 dark:border-white/9 dark:bg-zinc-900/90 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)];
   }
 
   .bento-card-interactive {
-    @apply relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/75 shadow-xs backdrop-blur-md transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-emerald-500/45 hover:bg-white/95 hover:shadow-md dark:border-white/9 dark:bg-zinc-900/60 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] dark:hover:border-emerald-400/45 dark:hover:bg-zinc-900/85 dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_16px_36px_-14px_rgba(16,185,129,0.22)];
+    @apply relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/95 shadow-xs transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-emerald-500/45 hover:bg-white hover:shadow-md dark:border-white/9 dark:bg-zinc-900/90 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] dark:hover:border-emerald-400/45 dark:hover:bg-zinc-900 dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_16px_36px_-14px_rgba(16,185,129,0.22)];
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -164,6 +164,10 @@ html.motion-ready [data-motion]:not([data-motion='hero']):not([data-motion='hero
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-motion] {
+    opacity: 1 !important;
+  }
+
   .bento-card-interactive {
     transition: none;
   }
