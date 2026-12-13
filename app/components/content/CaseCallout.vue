@@ -48,6 +48,7 @@ const variantConfig = computed(() => {
     >
       <UIcon
         :name="variantConfig.icon"
+        aria-hidden="true"
         class="size-4 shrink-0"
       />
       <span>{{ props.title }}</span>

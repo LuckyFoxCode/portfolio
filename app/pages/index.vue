@@ -67,30 +67,22 @@ const approachCards = computed(() => [
         />
         <div class="space-y-6 lg:col-span-7">
           <p
-            data-motion="hero"
             class="font-mono text-xs tracking-wider text-emerald-700 uppercase dark:text-emerald-400"
           >
             {{ t('home.eyebrow') }}
           </p>
 
           <h1
-            data-motion="hero"
             class="text-3xl leading-[1.12] font-bold tracking-tight sm:text-5xl lg:text-6xl dark:bg-linear-to-b dark:from-white dark:via-zinc-100 dark:to-zinc-400 dark:bg-clip-text dark:text-transparent"
           >
             {{ t('home.title') }}
           </h1>
 
-          <p
-            data-motion="hero"
-            class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
-          >
+          <p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             {{ t('home.subtitle') }}
           </p>
 
-          <div
-            data-motion="hero"
-            class="flex flex-wrap items-center gap-3 pt-2"
-          >
+          <div class="flex flex-wrap items-center gap-3 pt-2">
             <UButton
               :to="localePath('/projects')"
               color="primary"
@@ -113,7 +105,6 @@ const approachCards = computed(() => [
 
         <!-- Compact Profile Bento Card -->
         <aside
-          data-motion="hero-card"
           :aria-label="t('home.profileCard.statusLabel')"
           class="glass-surface space-y-5 rounded-2xl p-6 lg:col-span-5"
         >
@@ -157,10 +148,10 @@ const approachCards = computed(() => [
 
             <div class="space-y-1">
               <p class="font-mono text-xs tracking-wider text-muted uppercase">
-                {{ t('home.profileCard.languagesLabel') }}
+                {{ t('home.profileCard.experienceLabel') }}
               </p>
               <p class="text-sm font-medium">
-                {{ t('home.profileCard.languagesValue') }}
+                {{ t('home.profileCard.experienceValue') }}
               </p>
             </div>
 
@@ -192,7 +183,7 @@ const approachCards = computed(() => [
                   variant="ghost"
                   :icon="link.icon"
                   :aria-label="t(link.labelKey)"
-                  class="transition-colors hover:text-primary focus-visible:text-primary"
+                  class="min-h-11 min-w-11 justify-center transition-colors hover:text-primary focus-visible:text-primary sm:min-h-9 sm:min-w-9"
                 />
               </UTooltip>
             </div>

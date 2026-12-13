@@ -41,32 +41,6 @@ export function useGsap(scope: Ref<HTMLElement | null>, setup: (context: gsap.Co
 }
 
 /**
- * Animates above-the-fold hero elements immediately on mount.
- * Must be called inside a `useGsap` setup callback.
- */
-export function revealHero(
-  targets: gsap.TweenTarget = '[data-motion="hero"]',
-  options: RevealOptions = {},
-) {
-  const { y = 18, duration = 0.5, stagger = 0.08, delay = 0 } = options;
-  if (!gsap.utils.toArray(targets).length) return;
-
-  return gsap.fromTo(
-    targets,
-    { y, opacity: 0 },
-    {
-      y: 0,
-      opacity: 1,
-      duration,
-      stagger,
-      delay,
-      ease: 'power2.out',
-      clearProps: 'transform,opacity',
-    },
-  );
-}
-
-/**
  * Animates a single element or tight group into view using ScrollTrigger.
  * Must be called inside a `useGsap` setup callback.
  */

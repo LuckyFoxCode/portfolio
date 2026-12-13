@@ -32,10 +32,15 @@ useSeoMeta({
 function navigateAway(path: string) {
   clearError({ redirect: localePath(path) });
 }
+
+function retry() {
+  clearError();
+}
 </script>
 
 <template>
   <UApp>
+    <NuxtRouteAnnouncer />
     <NuxtLayout>
       <UContainer class="flex min-h-[60vh] items-center justify-center py-16 md:py-24">
         <div class="bento-card w-full max-w-lg space-y-6 p-8 text-center md:p-10">
@@ -60,6 +65,16 @@ function navigateAway(path: string) {
 
           <div class="flex flex-wrap items-center justify-center gap-3">
             <UButton
+              v-if="!isNotFound"
+              icon="i-lucide-rotate-cw"
+              @click="retry"
+            >
+              {{ t('error.retry') }}
+            </UButton>
+
+            <UButton
+              :variant="isNotFound ? 'solid' : 'outline'"
+              :color="isNotFound ? 'primary' : 'neutral'"
               icon="i-lucide-home"
               @click="navigateAway('/')"
             >

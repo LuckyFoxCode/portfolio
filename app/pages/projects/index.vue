@@ -28,10 +28,7 @@ const { data: projects } = await useAsyncData(
 <template>
   <div ref="pageRef">
     <UContainer class="py-12 md:py-16">
-      <div
-        data-motion="hero"
-        class="max-w-2xl space-y-2"
-      >
+      <div class="max-w-2xl space-y-2">
         <h1 class="text-3xl font-bold sm:text-4xl">{{ t('projects.title') }}</h1>
         <p class="text-muted">{{ t('projects.description') }}</p>
       </div>

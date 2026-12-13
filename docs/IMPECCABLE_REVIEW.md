@@ -31,21 +31,21 @@
 
 #### P1 — Major (исправить до релиза)
 
-- [ ] **A1. [P1 · Accessibility / Resilience] Ловушка `motion-ready` с вечным `opacity: 0`**
+- [x] **A1. [P1 · Accessibility / Resilience] Ловушка `motion-ready` с вечным `opacity: 0`**
   - **Где:** `nuxt.config.ts:64-69`, `app/assets/css/main.css:86-88, 166-189`, `app/composables/useMotion.ts:23-30`
   - **Проблема:** Inline-скрипт в `<head>` вешает класс `html.motion-ready`, скрывающий `[data-motion]` в `opacity: 0`. Снятие класса происходит только внутри `mm.add('(prefers-reduced-motion: no-preference)')`. При сбое загрузки JS или динамическом включении `prefers-reduced-motion: reduce` до гидрации секции навсегда остаются невидимыми.
   - **Стандарт:** WCAG 2.1 SC 2.3.3 / Progressive Enhancement
   - **Фикс:** Добавить в `@media (prefers-reduced-motion: reduce)` правило `html.motion-ready [data-motion] { opacity: 1 !important; }` и снимать `motion-ready` безусловно в `onMounted` (с безопасным fallback).
   - **Команда:** `/impeccable harden`
 
-- [ ] **A2. [P1 · Accessibility] Невалидная семантика `<dl>` и перевёрнутый DOM-порядок `<dd>` / `<dt>`**
+- [x] **A2. [P1 · Accessibility] Невалидная семантика `<dl>` и перевёрнутый DOM-порядок `<dd>` / `<dt>`**
   - **Где:** `app/components/CaseMetrics.vue:14-38`
   - **Проблема:** Внутри `<div>` в `<dl>` по HTML Living Standard допустимы только `<dt>` и `<dd>` (`<p>` там невалиден), а `<dd>` идёт перед `<dt>`, из-за чего скринридеры озвучивают значение до названия метрики.
   - **Стандарт:** HTML Living Standard, WCAG 1.3.1 (Info and Relationships)
   - **Фикс:** Поставить `<dt>` первым в DOM (подняв `<dd>` визуально через `order-first`), а `item.detail` отрендерить вторым `<dd>` — либо заменить `<dl>` на `<ul>` с карточками `<li>`.
   - **Команда:** `/impeccable harden`
 
-- [ ] **A3. [P1 · Performance / Design-System Drift] Массовый `backdrop-blur-md` на всех `.bento-card`, включая длинные тексты**
+- [x] **A3. [P1 · Performance / Design-System Drift] Массовый `backdrop-blur-md` на всех `.bento-card`, включая длинные тексты**
   - **Где:** `app/assets/css/main.css:25-31`, `app/pages/about.vue:108-243`, `app/pages/privacy.vue:40-52`, `app/pages/index.vue:259`, `app/components/CaseMetrics.vue:21`, `docs/DESIGN.md:14-15`
   - **Проблема:** На главной одновременно монтируется до 8+ слоёв с `backdrop-blur`, что нагружает GPU при скролле на мобильных и прямо нарушает правило из `docs/DESIGN.md` (не класть глассморфизм под длинные тексты).
   - **Фикс:** Убрать `backdrop-blur-md` из базового `.bento-card` (оставить плотную высококонтрастную подложку), оставив глассморфизм только на `.glass-surface` (хедер, форма, CTA).
@@ -53,42 +53,42 @@
 
 #### P2 — Minor (исправить в следующем проходе)
 
-- [ ] **A4. [P2 · Accessibility / Contrast] Контраст `< 4.5:1` в светлой теме**
+- [x] **A4. [P2 · Accessibility / Contrast] Контраст `< 4.5:1` в светлой теме**
   - **Где:** `app/components/BrowserFrame.vue:28, 51` (`4.47:1`), `app/components/ProjectCard.vue:111-116` (`4.44:1`)
   - **Фикс:** Заменить `text-muted` на `text-zinc-600 dark:text-zinc-400` (или `text-toned`).
   - **Команда:** `/impeccable colorize`
 
-- [ ] **A5. [P2 · Accessibility / Headings] Пропуск уровня заголовков `h1` → `h3` на `/projects`**
+- [x] **A5. [P2 · Accessibility / Headings] Пропуск уровня заголовков `h1` → `h3` на `/projects`**
   - **Где:** `app/pages/projects/index.vue:35, 43-53`, `app/components/ProjectCard.vue:87-92`
   - **Фикс:** Добавить проп `headingTag?: 'h2' | 'h3'` в `ProjectCard.vue` (по умолчанию `'h3'`, на `/projects` передавать `'h2'`).
   - **Команда:** `/impeccable harden`
 
-- [ ] **A6. [P2 · Accessibility / ARIA & Focus] Нет `aria-current="location"` в TOC и нет единого `focus-visible` на инлайн-ссылках**
+- [x] **A6. [P2 · Accessibility / ARIA & Focus] Нет `aria-current="location"` в TOC и нет единого `focus-visible` на инлайн-ссылках**
   - **Где:** `app/components/CaseTableOfContents.vue:95-106`, `app/components/ContactForm.vue:166-171`, `app/pages/privacy.vue:63-68`
   - **Фикс:** Добавить `:aria-current="activeId === link.id ? 'location' : undefined"` и единый стиль `focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none`.
   - **Команда:** `/impeccable harden`
 
-- [ ] **A7. [P2 · Accessibility / ARIA] Декоративные `<UIcon>` без `aria-hidden="true"`**
+- [x] **A7. [P2 · Accessibility / ARIA] Декоративные `<UIcon>` без `aria-hidden="true"`**
   - **Где:** `app/components/ProjectCard.vue:81-84`, `app/pages/index.vue:264-267`, `app/pages/contact.vue:56-59`, `app/components/content/CaseCallout.vue:49-52`
   - **Фикс:** Добавить `aria-hidden="true"` на все декоративные иконки рядом с текстом.
   - **Команда:** `/impeccable harden`
 
-- [ ] **A8. [P2 · Performance] `HolidayGarland.vue` слушает `scroll`/`resize` круглый год (а `ReadingProgress.vue` — в праздники)**
+- [x] **A8. [P2 · Performance] `HolidayGarland.vue` слушает `scroll`/`resize` круглый год (а `ReadingProgress.vue` — в праздники)**
   - **Где:** `app/components/HolidayGarland.vue:65-84`, `app/components/ReadingProgress.vue:19-23`
   - **Фикс:** Вешать слушатели через `watch(isHoliday, ...)` с очисткой либо монтировать `<HolidayGarland v-if="isHoliday" />` на уровне layout.
   - **Команда:** `/impeccable optimize`
 
-- [ ] **A9. [P2 · Performance] `getBoundingClientRect()` на каждом `rAF` при движении мыши**
+- [x] **A9. [P2 · Performance] `getBoundingClientRect()` на каждом `rAF` при движении мыши**
   - **Где:** `app/composables/useSpotlight.ts:24-31`
   - **Фикс:** Кэшировать `rect` при входе курсора в карточку и сбрасывать кэш на `scroll`/`resize`.
   - **Команда:** `/impeccable optimize`
 
-- [ ] **A10. [P2 · Performance / LCP] Безусловный `loading="lazy"` на первом `ProjectCard` и нет `fetchpriority="high"` на hero кейса**
+- [x] **A10. [P2 · Performance / LCP] Безусловный `loading="lazy"` на первом `ProjectCard` и нет `fetchpriority="high"` на hero кейса**
   - **Где:** `app/components/ProjectCard.vue:56`, `app/pages/projects/[slug].vue:166-177`
   - **Фикс:** Добавить проп `eager?: boolean` в `ProjectCard.vue` (передавать `true` для `index === 0` на `/projects`) и `fetchpriority="high"` + `loading="eager"` в `[slug].vue`.
   - **Команда:** `/impeccable optimize`
 
-- [ ] **A11. [P2 · Theming] `theme-color` зашит в `#09090b` для обеих тем**
+- [x] **A11. [P2 · Theming] `theme-color` зашит в `#09090b` для обеих тем**
   - **Где:** `nuxt.config.ts:63`
   - **Фикс:** Синхронизировать `theme-color` реактивно с `useColorMode()` (или задать пару мета-тегов с `media="(prefers-color-scheme: ...)"`).
   - **Команда:** `/impeccable colorize`
@@ -98,22 +98,22 @@
   - **Фикс:** Постепенно перевести на семантические токены (`text-primary`, `ring-primary`, `border-default`, `bg-elevated`).
   - **Команда:** `/impeccable colorize`
 
-- [ ] **A13. [P2 · Responsive / Touch Targets] Малые тач-таргеты и отсутствие мобильного TOC**
+- [x] **A13. [P2 · Responsive / Touch Targets] Малые тач-таргеты и отсутствие мобильного TOC**
   - **Где:** `app/components/AppFooter.vue:12-17, 22-32`, `app/components/AppHeader.vue:37, 43-49`, `app/pages/index.vue:181-193`, `app/pages/projects/[slug].vue:74-84, 127-150, 198-206`
   - **Проблема:** Ссылка Privacy в футере ~20px (нарушает WCAG 2.5.8 24×24px); иконочные кнопки 28–32px (<44px); TOC скрыт на `<lg` (`hidden lg:block`).
   - **Фикс:** Добавить вертикальный padding ссылке Privacy (`py-1.5`), расширить мобильные тач-таргеты до ≥44px и добавить мобильный сворачиваемый `<details>`/`UCollapsible` TOC на странице кейса.
   - **Команда:** `/impeccable adapt`
 
-- [ ] **A14. [P2 · Responsive / Prose] Нет prose-стилей для `code`, `pre`, `a`, `h3`, `table` в теле кейсов**
+- [x] **A14. [P2 · Responsive / Prose] Нет prose-стилей для `code`, `pre`, `a`, `h3`, `table` в теле кейсов**
   - **Где:** `app/pages/projects/[slug].vue:190-195`
   - **Фикс:** Добавить стили для `[&_code]`, `[&_pre]:overflow-x-auto`, `[&_a]`, `[&_h3]`, `[&_table]` (с `break-words` для защиты от горизонтального скролла на 390px).
   - **Команда:** `/impeccable typeset`
 
 #### P3 — Polish
 
-- [ ] **A15. [P3 · Implementation Integrity]** Мёртвый экспорт `revealHero()` в `app/composables/useMotion.ts:43-63` и неиспользуемые `data-motion="hero"` на 6 страницах (`/impeccable distill`).
-- [ ] **A16. [P3 · Accessibility]** `UAlert` с `role="status"` в `app/components/ContactForm.vue:121-129` монтируется через `v-if` без постоянного `aria-live="polite"` контейнера (`/impeccable harden`).
-- [ ] **A17. [P3 · Performance]** `@nuxt/eslint` и `eslint` находятся в `dependencies` вместо `devDependencies` в `package.json:23, 30` (`/impeccable optimize`).
+- [x] **A15. [P3 · Implementation Integrity]** Мёртвый экспорт `revealHero()` в `app/composables/useMotion.ts:43-63` и неиспользуемые `data-motion="hero"` на 6 страницах (`/impeccable distill`).
+- [x] **A16. [P3 · Accessibility]** `UAlert` с `role="status"` в `app/components/ContactForm.vue:121-129` монтируется через `v-if` без постоянного `aria-live="polite"` контейнера (`/impeccable harden`).
+- [x] **A17. [P3 · Performance]** `@nuxt/eslint` и `eslint` находятся в `dependencies` вместо `devDependencies` в `package.json:23, 30` (`/impeccable optimize`).
 - [ ] **A18. [P3 · Theming]** Светлые блики `#fef3c7` / `#ffffff` в `app/components/HolidayGarland.vue:193, 259` почти незаметны в светлой теме (`/impeccable polish`).
 - [ ] **A19. [P3 · Implementation Integrity]** Английский `jobTitle` в `definePerson` на `/uk` (`app/app.vue:13`); отсутствие `<NuxtRouteAnnouncer />` в `app/error.vue:38-40`; расхождение с `docs/DESIGN.md:32` (упомянута фильтрация на `/projects`, которой сейчас нет). _(Примечание: `https://luckyfoxcode.dev` в `nuxt.config.ts:13` — временный fallback, а реальный URL задаётся через `NUXT_SITE_URL` / домен Vercel)._
 
