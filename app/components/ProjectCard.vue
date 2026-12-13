@@ -14,9 +14,15 @@ const props = withDefaults(
     project: ProjectCardItem;
     to: string;
     highlighted?: boolean;
+    headingTag?: 'h2' | 'h3';
+    eager?: boolean;
+    showFeatured?: boolean;
   }>(),
   {
     highlighted: false,
+    headingTag: 'h3',
+    eager: false,
+    showFeatured: true,
   },
 );
 
@@ -53,7 +59,8 @@ const extraStackCount = computed(() =>
             densities="x1 x2"
             quality="90"
             format="webp"
-            loading="lazy"
+            :loading="props.eager ? 'eager' : 'lazy'"
+            :fetchpriority="props.eager ? 'high' : undefined"
             class="w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
             :class="props.highlighted ? 'aspect-video md:aspect-[21/9]' : 'aspect-video'"
           />
@@ -61,12 +68,12 @@ const extraStackCount = computed(() =>
 
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2.5">
               <UBadge
-                v-if="props.project.featured"
+                v-if="props.showFeatured && props.project.featured"
                 color="primary"
                 variant="subtle"
-                size="xs"
+                size="md"
               >
                 {{ t('projects.featuredBadge') }}
               </UBadge>
@@ -80,16 +87,18 @@ const extraStackCount = computed(() =>
 
             <UIcon
               name="i-lucide-arrow-up-right"
-              class="size-4 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+              aria-hidden="true"
+              class="size-5 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
             />
           </div>
 
-          <h3
+          <component
+            :is="props.headingTag"
             class="font-semibold tracking-tight transition-colors group-hover:text-primary"
             :class="props.highlighted ? 'text-xl md:text-2xl' : 'text-lg'"
           >
             {{ props.project.title }}
-          </h3>
+          </component>
 
           <p class="line-clamp-2 text-sm leading-relaxed text-muted">
             {{ props.project.description }}
@@ -110,7 +119,7 @@ const extraStackCount = computed(() =>
         </span>
         <span
           v-if="extraStackCount > 0"
-          class="tech-pill text-muted"
+          class="tech-pill text-zinc-600 dark:text-zinc-400"
         >
           +{{ extraStackCount }}
         </span>

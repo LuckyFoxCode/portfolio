@@ -18,16 +18,20 @@ export function useGsap(scope: Ref<HTMLElement | null>, setup: (context: gsap.Co
   let mm: gsap.MatchMedia | null = null;
 
   onMounted(() => {
-    if (!scope.value) return;
+    if (!scope.value) {
+      document.documentElement.classList.remove('motion-ready');
+      return;
+    }
 
     mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context((self) => {
         setup(self);
-        document.documentElement.classList.remove('motion-ready');
       }, scope.value ?? undefined);
       return () => ctx.revert();
     });
+
+    document.documentElement.classList.remove('motion-ready');
   });
 
   onUnmounted(() => {

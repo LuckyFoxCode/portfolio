@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t } = useI18n();
+const { hasEmail, copied, copyEmail, openMailApp } = useDirectEmail();
 const pageRef = ref<HTMLElement | null>(null);
 
 usePageSeo({
@@ -44,17 +45,60 @@ useGsap(pageRef, () => {
           </div>
 
           <div class="space-y-2.5">
+            <div
+              v-if="hasEmail"
+              class="space-y-3 rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 dark:border-emerald-400/25 dark:bg-emerald-500/8"
+            >
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex items-center gap-2.5 text-sm font-medium">
+                  <UIcon
+                    name="i-lucide-mail"
+                    aria-hidden="true"
+                    class="size-4 shrink-0 text-primary"
+                  />
+                  <span>{{ t('contact.direct.emailLabel') }}</span>
+                </span>
+                <span class="font-mono text-xs text-muted">
+                  {{ t('contact.direct.emailHint') }}
+                </span>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <UButton
+                  type="button"
+                  size="sm"
+                  color="primary"
+                  variant="soft"
+                  :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+                  @click="copyEmail"
+                >
+                  {{ copied ? t('contact.direct.emailCopied') : t('contact.direct.copyEmail') }}
+                </UButton>
+                <UButton
+                  type="button"
+                  size="sm"
+                  color="neutral"
+                  variant="outline"
+                  icon="i-lucide-external-link"
+                  @click="openMailApp"
+                >
+                  {{ t('contact.direct.openMailApp') }}
+                </UButton>
+              </div>
+            </div>
+
             <NuxtLink
               v-for="link in SOCIAL_LINKS"
               :key="link.key"
               :to="link.to"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center justify-between gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-4 py-3 text-sm transition-colors hover:border-emerald-500/45 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none dark:border-white/8 dark:bg-zinc-950/50 dark:hover:border-emerald-400/45"
+              class="flex items-center justify-between gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-4 py-3 text-sm transition-colors hover:border-emerald-500/45 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none dark:border-white/8 dark:bg-zinc-950/50 dark:hover:border-emerald-400/45"
             >
               <span class="flex min-w-0 items-center gap-3 font-medium">
                 <UIcon
                   :name="link.icon"
+                  aria-hidden="true"
                   class="size-4 shrink-0 text-primary"
                 />
                 <span class="truncate">{{ t(link.labelKey) }}</span>

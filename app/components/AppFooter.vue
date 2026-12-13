@@ -19,17 +19,22 @@ const localePath = useLocalePath();
     </template>
 
     <template #right>
-      <UButton
+      <UTooltip
         v-for="link in SOCIAL_LINKS"
         :key="link.key"
-        color="neutral"
-        variant="ghost"
-        :icon="link.icon"
-        :to="link.to"
-        target="_blank"
-        rel="noopener noreferrer"
-        :aria-label="t(link.labelKey)"
-      />
+        :text="t(link.labelKey)"
+      >
+        <UButton
+          color="neutral"
+          variant="ghost"
+          :icon="link.icon"
+          :to="link.to"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="t(link.labelKey)"
+          class="transition-colors hover:text-primary focus-visible:text-primary"
+        />
+      </UTooltip>
     </template>
   </UFooter>
 </template>

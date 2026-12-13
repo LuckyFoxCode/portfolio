@@ -44,6 +44,10 @@ export default defineNuxtConfig({
     resendApiKey: '',
     contactEmailFrom: 'Portfolio <onboarding@resend.dev>',
     contactEmailTo: '',
+    public: {
+      contactEmailUser: '',
+      contactEmailDomain: '',
+    },
   },
   content: {
     experimental: {
@@ -64,7 +68,7 @@ export default defineNuxtConfig({
       script: [
         {
           innerHTML:
-            "if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-ready')}",
+            "if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-ready');setTimeout(function(){document.documentElement.classList.remove('motion-ready')},2500)}",
         },
       ],
     },

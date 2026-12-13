@@ -4,6 +4,7 @@ import { createContactSchema, type ContactInput } from '#shared/schemas/contact'
 
 const { t } = useI18n();
 const localePath = useLocalePath();
+const { hasEmail, copied, copyEmail, openMailApp } = useDirectEmail();
 
 const schema = computed(() =>
   createContactSchema({
@@ -23,6 +24,15 @@ const state = reactive<ContactInput>({
 });
 
 const status = ref<'idle' | 'submitting' | 'success' | 'rateLimited' | 'error'>('idle');
+
+watch(
+  () => [state.name, state.email, state.message],
+  () => {
+    if (status.value === 'error' || status.value === 'rateLimited') {
+      status.value = 'idle';
+    }
+  },
+);
 
 function getFetchStatusCode(error: unknown): number | undefined {
   if (!error || typeof error !== 'object') {
@@ -118,35 +128,96 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
       />
     </UFormField>
 
-    <UAlert
-      v-if="status === 'success'"
-      role="status"
-      color="success"
-      variant="subtle"
-      icon="i-lucide-circle-check"
-      :title="t('contact.form.status.successTitle')"
-      :description="t('contact.form.status.successDescription')"
-    />
+    <div
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <UAlert
+        v-if="status === 'success'"
+        role="status"
+        color="success"
+        variant="subtle"
+        icon="i-lucide-circle-check"
+        :title="t('contact.form.status.successTitle')"
+        :description="t('contact.form.status.successDescription')"
+      />
 
-    <UAlert
-      v-if="status === 'rateLimited'"
-      role="alert"
-      color="warning"
-      variant="subtle"
-      icon="i-lucide-clock"
-      :title="t('contact.form.status.rateLimitedTitle')"
-      :description="t('contact.form.status.rateLimitedDescription')"
-    />
+      <UAlert
+        v-if="status === 'rateLimited'"
+        role="alert"
+        color="warning"
+        variant="subtle"
+        icon="i-lucide-clock"
+        :title="t('contact.form.status.rateLimitedTitle')"
+      >
+        <template #description>
+          <p>{{ t('contact.form.status.rateLimitedDescription') }}</p>
+          <div
+            v-if="hasEmail"
+            class="mt-2.5 flex flex-wrap gap-2"
+          >
+            <UButton
+              type="button"
+              size="xs"
+              color="warning"
+              variant="soft"
+              :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+              @click="copyEmail"
+            >
+              {{ copied ? t('contact.direct.emailCopied') : t('contact.direct.copyEmail') }}
+            </UButton>
+            <UButton
+              type="button"
+              size="xs"
+              color="neutral"
+              variant="outline"
+              icon="i-lucide-mail"
+              @click="openMailApp"
+            >
+              {{ t('contact.direct.openMailApp') }}
+            </UButton>
+          </div>
+        </template>
+      </UAlert>
 
-    <UAlert
-      v-if="status === 'error'"
-      role="alert"
-      color="error"
-      variant="subtle"
-      icon="i-lucide-circle-alert"
-      :title="t('contact.form.status.errorTitle')"
-      :description="t('contact.form.status.errorDescription')"
-    />
+      <UAlert
+        v-if="status === 'error'"
+        role="alert"
+        color="error"
+        variant="subtle"
+        icon="i-lucide-circle-alert"
+        :title="t('contact.form.status.errorTitle')"
+      >
+        <template #description>
+          <p>{{ t('contact.form.status.errorDescription') }}</p>
+          <div
+            v-if="hasEmail"
+            class="mt-2.5 flex flex-wrap gap-2"
+          >
+            <UButton
+              type="button"
+              size="xs"
+              color="error"
+              variant="soft"
+              :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+              @click="copyEmail"
+            >
+              {{ copied ? t('contact.direct.emailCopied') : t('contact.direct.copyEmail') }}
+            </UButton>
+            <UButton
+              type="button"
+              size="xs"
+              color="neutral"
+              variant="outline"
+              icon="i-lucide-mail"
+              @click="openMailApp"
+            >
+              {{ t('contact.direct.openMailApp') }}
+            </UButton>
+          </div>
+        </template>
+      </UAlert>
+    </div>
 
     <div class="space-y-3">
       <UButton
@@ -165,7 +236,7 @@ async function onSubmit(event: FormSubmitEvent<ContactInput>) {
         <template #link>
           <NuxtLink
             :to="localePath('/privacy')"
-            class="underline decoration-zinc-400/60 underline-offset-4 transition-colors hover:text-default dark:decoration-zinc-500/60"
+            class="underline decoration-zinc-400/60 underline-offset-4 transition-colors hover:text-default focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none dark:decoration-zinc-500/60"
           >
             {{ t('contact.form.privacyLink') }}
           </NuxtLink>

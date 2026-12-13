@@ -30,6 +30,20 @@ if (!project.value) {
   });
 }
 
+const { data: surround } = await useAsyncData(
+  () => `projects-surround-${locale.value}-${slug.value}`,
+  () =>
+    queryCollectionItemSurroundings(
+      `projects_${locale.value}` as 'projects_en' | 'projects_uk',
+      `/${locale.value}/projects/${slug.value}`,
+      { fields: ['title', 'description'] },
+    ).order('date', 'DESC'),
+  { watch: [locale, slug] },
+);
+
+const prevProject = computed(() => surround.value?.[0] ?? null);
+const nextProject = computed(() => surround.value?.[1] ?? null);
+
 const previewLabel = computed(() => {
   const liveUrl = project.value?.liveUrl;
   if (!liveUrl) return project.value?.title;
@@ -155,7 +169,6 @@ useSchemaOrg([
 
         <div
           v-if="project.image"
-          data-motion="case-body"
           class="mb-10"
         >
           <div data-motion="case-visual">
@@ -172,6 +185,8 @@ useSchemaOrg([
                 densities="x1 x2"
                 quality="90"
                 format="webp"
+                loading="eager"
+                fetchpriority="high"
                 preload
                 class="aspect-video w-full object-cover object-top"
               />
@@ -205,6 +220,74 @@ useSchemaOrg([
             />
           </aside>
         </div>
+
+        <USeparator class="my-12" />
+
+        <nav
+          v-if="prevProject || nextProject"
+          :aria-label="t('projects.title')"
+          class="mb-8 grid gap-4 sm:grid-cols-2"
+        >
+          <NuxtLink
+            v-if="prevProject"
+            :to="localePath(`/projects/${getProjectSlug(prevProject.path)}`)"
+            class="bento-card-interactive group flex flex-col gap-1.5 p-5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          >
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
+              <UIcon
+                name="i-lucide-arrow-left"
+                aria-hidden="true"
+                class="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+              />
+              {{ t('projects.previousProject') }}
+            </span>
+            <span class="text-base font-semibold transition-colors group-hover:text-primary">
+              {{ prevProject.title }}
+            </span>
+          </NuxtLink>
+          <div v-else />
+
+          <NuxtLink
+            v-if="nextProject"
+            :to="localePath(`/projects/${getProjectSlug(nextProject.path)}`)"
+            class="bento-card-interactive group flex flex-col gap-1.5 p-5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none sm:items-end sm:text-right"
+          >
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
+              {{ t('projects.nextProject') }}
+              <UIcon
+                name="i-lucide-arrow-right"
+                aria-hidden="true"
+                class="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </span>
+            <span class="text-base font-semibold transition-colors group-hover:text-primary">
+              {{ nextProject.title }}
+            </span>
+          </NuxtLink>
+        </nav>
+
+        <section class="glass-surface rounded-2xl p-6 md:p-8">
+          <div class="flex flex-col justify-between gap-5 md:flex-row md:items-center">
+            <div class="max-w-xl space-y-1.5">
+              <h2 class="text-xl font-semibold">
+                {{ t('projects.ctaTitle') }}
+              </h2>
+              <p class="text-sm leading-relaxed text-muted">
+                {{ t('projects.ctaDescription') }}
+              </p>
+            </div>
+
+            <UButton
+              :to="localePath('/contact')"
+              color="primary"
+              size="lg"
+              trailing-icon="i-lucide-arrow-right"
+              class="shrink-0 self-start md:self-auto"
+            >
+              {{ t('projects.ctaButton') }}
+            </UButton>
+          </div>
+        </section>
       </div>
     </UContainer>
   </div>
