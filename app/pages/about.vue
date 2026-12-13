@@ -55,6 +55,8 @@ const toolingStack = [
   'Webflow',
 ];
 
+const aiWorkflowStack = ['Claude Code', 'Antigravity', 'Agent Rules & Skills'];
+
 const timeline = computed(() => [
   {
     key: 'current',
@@ -272,6 +274,21 @@ const timeline = computed(() => [
             <div class="flex flex-wrap gap-1.5">
               <span
                 v-for="item in toolingStack"
+                :key="item"
+                class="tech-pill"
+              >
+                {{ item }}
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-mono text-xs text-muted">
+              {{ t('about.bento.stack.aiWorkflowLabel') }}
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span
+                v-for="item in aiWorkflowStack"
                 :key="item"
                 class="tech-pill"
               >
