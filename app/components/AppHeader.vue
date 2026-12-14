@@ -20,6 +20,7 @@ const items = computed<NavigationMenuItem[]>(() => {
       active: route.path === projectsPath || route.path.startsWith(`${projectsPath}/`),
     },
     { label: t('nav.about'), to: localePath('/about') },
+    { label: t('nav.cv'), to: localePath('/cv') },
     { label: t('nav.contact'), to: localePath('/contact') },
   ];
 });

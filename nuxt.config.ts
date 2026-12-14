@@ -27,17 +27,23 @@ export default defineNuxtConfig({
     },
     '/': { prerender: true },
     '/about': { prerender: true },
+    '/cv': { prerender: true },
     '/contact': { prerender: true },
     '/privacy': { prerender: true },
     '/projects/**': { prerender: true },
     '/uk': { prerender: true },
     '/uk/**': { prerender: true },
+    '/downloads/**': {
+      headers: {
+        'Cache-Control': 'public, max-age=3600, must-revalidate',
+      },
+    },
     '/_vercel/**': { prerender: false },
   },
   nitro: {
     prerender: {
       crawlLinks: true,
-      ignore: ['/_vercel'],
+      ignore: ['/_vercel', '/downloads'],
     },
   },
   runtimeConfig: {
