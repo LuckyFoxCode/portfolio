@@ -3,6 +3,7 @@
     "home": "Home",
     "projects": "Projects",
     "about": "About",
+    "cv": "CV",
     "contact": "Contact",
     "privacy": "Privacy",
     "skipToContent": "Skip to main content",
@@ -26,6 +27,7 @@
     "subtitle": "Commercial frontend experience (~9 months at Merge Rocks with React, TypeScript, and Storybook). Focused on modern Vue 3, Nuxt 4, and TypeScript applications.",
     "ctaPrimary": "View projects",
     "ctaSecondary": "Get in touch",
+    "ctaCv": "View CV",
     "profileCard": {
       "statusLabel": "Status",
       "statusValue": "Open to Junior Frontend roles",
@@ -153,6 +155,7 @@
       "cta": {
         "title": "Want to check out my code or talk about a role?",
         "projects": "View projects",
+        "cv": "View CV",
         "contact": "Send a message"
       }
     }
@@ -244,7 +247,104 @@
     "backHome": "Back to home",
     "viewProjects": "View projects"
   },
+  "cv": {
+    "toolbar": {
+      "back": "Back to About",
+      "print": "Print",
+      "downloadPdf": "Download PDF"
+    },
+    "header": {
+      "role": "Junior Frontend Developer (Vue / Nuxt / TypeScript)",
+      "location": "Ukraine · Remote (UTC+2)",
+      "portfolio": "Portfolio",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "sections": {
+      "summary": "Summary",
+      "skills": "Technical Skills",
+      "experience": "Commercial Experience",
+      "projects": "Selected Projects",
+      "education": "Education",
+      "languages": "Languages"
+    },
+    "summary": "Junior Frontend Developer with ~9 months of commercial experience (React, TypeScript, Storybook) and a current focus on Vue 3, Nuxt 4, and TypeScript. Experienced in Agile workflows, Pull Requests, code reviews, and QA collaboration. Ready to contribute to a remote product team and deliver clean, maintainable UI.",
+    "skills": {
+      "coreLabel": "Core",
+      "coreValue": "Vue 3, Nuxt 4, TypeScript, JavaScript (ES6+), HTML5, CSS3 / SCSS, Tailwind CSS, Nuxt UI",
+      "stateLabel": "State & Data",
+      "stateValue": "Pinia, Vue Router, Zod, REST APIs, Socket.io",
+      "toolingLabel": "Testing & Tooling",
+      "toolingValue": "Vitest, ESLint, Prettier, Vite, Git, GitHub Actions CI, Storybook",
+      "priorLabel": "Prior Experience",
+      "priorValue": "React, Webflow, Prisma, SQLite"
+    },
+    "experience": {
+      "mergeRocks": {
+        "role": "Junior Frontend Developer",
+        "company": "Merge Rocks",
+        "period": "2021 (~9 months)",
+        "location": "Remote",
+        "points": {
+          "redesign": "Built reusable UI components from Figma mockups using React, TypeScript, and Storybook after initial redesign prototyping in Webflow.",
+          "spa": "Developed a standalone React SPA in collaboration with a mid-level frontend developer.",
+          "workflow": "Worked in an Agile product team: daily stand-ups, task tracking, Pull Requests, code reviews with a senior mentor, and QA feedback cycles."
+        }
+      }
+    },
+    "projects": {
+      "links": {
+        "live": "Live",
+        "code": "GitHub"
+      },
+      "foxSphere": {
+        "name": "FoxSphere Overlay",
+        "stack": "Nuxt 4, Vue 3, TypeScript, Pinia, Tailwind CSS v4, Socket.io, Prisma, SQLite",
+        "period": "2026",
+        "summary": "Real-time Twitch stream overlay, chat games, and admin control dashboard running live in OBS.",
+        "points": {
+          "realtime": "Implemented typed Socket.io events connecting the Nuxt 4 dashboard, OBS overlay, and standalone Twitch bot.",
+          "architecture": "Simplified an earlier multi-container monorepo into a lean 2-process architecture with SQLite + Prisma."
+        }
+      },
+      "portfolio": {
+        "name": "Engineering Portfolio",
+        "stack": "Nuxt 4, Nuxt UI, TypeScript, Zod, Vitest, Resend, GSAP, Vercel",
+        "period": "2026",
+        "summary": "Bilingual (EN/UK) developer portfolio with Markdown case studies, hybrid rendering, and automated SEO.",
+        "points": {
+          "validation": "Built an end-to-end contact API using shared Zod schemas on both client and Nitro server with rate limiting and Resend delivery.",
+          "quality": "Enforced strict TypeScript, ESLint, Prettier, GitHub Actions CI, and 90%+ Vitest coverage for shared logic."
+        }
+      },
+      "noteFlow": {
+        "name": "Note Flow",
+        "stack": "Vue 3, TypeScript, Pinia, Tailwind CSS v4, Chart.js, Vite",
+        "period": "2026",
+        "summary": "Offline-first note management SPA with category filtering, archive workflow, and activity charts.",
+        "points": {
+          "state": "Structured domain state into typed Pinia stores with automatic local persistence across sessions.",
+          "analytics": "Added responsive dark/light UI and category trend visualizations using Chart.js."
+        }
+      }
+    },
+    "education": {
+      "beetroot": {
+        "school": "Beetroot Academy",
+        "program": "Front-End Development Course (Certified)",
+        "period": "Feb – May 2019"
+      }
+    },
+    "languages": {
+      "ukrainian": "Ukrainian — Native",
+      "english": "English — Pre-Intermediate (A2), reading technical documentation"
+    }
+  },
   "seo": {
+    "cv": {
+      "title": "CV — Serhii Shabala",
+      "description": "ATS-friendly Junior Frontend Developer CV (Vue 3, Nuxt 4, TypeScript) available to view and download as PDF."
+    },
     "home": {
       "title": "Junior Frontend Developer Portfolio",
       "description": "Junior Frontend Developer portfolio: Vue 3, Nuxt 4, TypeScript, Tailwind CSS, and engineering case studies."

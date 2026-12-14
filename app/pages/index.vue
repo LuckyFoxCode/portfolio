@@ -100,6 +100,15 @@ const approachCards = computed(() => [
             >
               {{ t('home.ctaSecondary') }}
             </UButton>
+            <UButton
+              :to="localePath('/cv')"
+              color="neutral"
+              variant="ghost"
+              size="lg"
+              icon="i-lucide-file-text"
+            >
+              {{ t('home.ctaCv') }}
+            </UButton>
           </div>
         </div>
 

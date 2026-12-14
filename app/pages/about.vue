@@ -316,6 +316,14 @@ const timeline = computed(() => [
               {{ t('about.bento.cta.projects') }}
             </UButton>
             <UButton
+              :to="localePath('/cv')"
+              color="neutral"
+              variant="outline"
+              icon="i-lucide-file-text"
+            >
+              {{ t('about.bento.cta.cv') }}
+            </UButton>
+            <UButton
               :to="localePath('/contact')"
               color="neutral"
               variant="outline"

@@ -56,6 +56,7 @@ export function useDirectEmail() {
   return {
     hasEmail,
     copied,
+    getEmail,
     copyEmail,
     openMailApp,
   };
