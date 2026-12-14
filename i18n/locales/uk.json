@@ -3,6 +3,7 @@
     "home": "Головна",
     "projects": "Проєкти",
     "about": "Про мене",
+    "cv": "CV",
     "contact": "Контакти",
     "privacy": "Конфіденційність",
     "skipToContent": "Перейти до основного вмісту",
@@ -26,6 +27,7 @@
     "subtitle": "Маю ~9 місяців комерційного досвіду в Merge Rocks (React, TypeScript, Storybook). Фокусуюся на сучасних вебдодатках на Vue 3, Nuxt 4 і TypeScript.",
     "ctaPrimary": "Дивитись проєкти",
     "ctaSecondary": "Зв'язатися",
+    "ctaCv": "Переглянути CV",
     "profileCard": {
       "statusLabel": "Статус",
       "statusValue": "Відкритий до Junior Frontend ролей",
@@ -147,11 +149,13 @@
         "eyebrow": "Технічний стек",
         "title": "Навички та інструменти",
         "coreLabel": "Основний стек",
-        "toolingLabel": "Інструменти та додатковий досвід"
+        "toolingLabel": "Інструменти та додатковий досвід",
+        "aiWorkflowLabel": "AI-воркфлоу"
       },
       "cta": {
         "title": "Хочете подивитися код або обговорити співпрацю?",
         "projects": "Переглянути проєкти",
+        "cv": "Переглянути CV",
         "contact": "Надіслати повідомлення"
       }
     }
@@ -243,7 +247,104 @@
     "backHome": "На головну",
     "viewProjects": "Дивитись проєкти"
   },
+  "cv": {
+    "toolbar": {
+      "back": "Назад до «Про мене»",
+      "print": "Друк",
+      "downloadPdf": "Завантажити PDF"
+    },
+    "header": {
+      "role": "Junior Frontend Developer (Vue / Nuxt / TypeScript)",
+      "location": "Україна · Remote (UTC+2)",
+      "portfolio": "Портфоліо",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "sections": {
+      "summary": "Профіль",
+      "skills": "Технічні навички",
+      "experience": "Комерційний досвід",
+      "projects": "Вибрані проєкти",
+      "education": "Освіта",
+      "languages": "Мови"
+    },
+    "summary": "Junior Frontend Developer із ~9 місяцями комерційного досвіду (React, TypeScript, Storybook) та основним фокусом на Vue 3, Nuxt 4 і TypeScript. Маю досвід роботи в Agile-процесах, Pull Requests, code review та взаємодії з QA. Готовий приєднатися до віддаленої продуктової команди й створювати чистий, підтримуваний UI.",
+    "skills": {
+      "coreLabel": "Основний стек",
+      "coreValue": "Vue 3, Nuxt 4, TypeScript, JavaScript (ES6+), HTML5, CSS3 / SCSS, Tailwind CSS, Nuxt UI",
+      "stateLabel": "Стан і дані",
+      "stateValue": "Pinia, Vue Router, Zod, REST APIs, Socket.io",
+      "toolingLabel": "Тести й інструменти",
+      "toolingValue": "Vitest, ESLint, Prettier, Vite, Git, GitHub Actions CI, Storybook",
+      "priorLabel": "Додатковий досвід",
+      "priorValue": "React, Webflow, Prisma, SQLite"
+    },
+    "experience": {
+      "mergeRocks": {
+        "role": "Junior Frontend Developer",
+        "company": "Merge Rocks",
+        "period": "2021 (~9 місяців)",
+        "location": "Remote",
+        "points": {
+          "redesign": "Верстав перевикористовувані UI-компоненти за макетами Figma на React, TypeScript і Storybook (після прототипування редизайну на Webflow).",
+          "spa": "Розробляв окремий SPA-додаток на React у парі з middle-розробником.",
+          "workflow": "Працював у продуктовій Agile-команді: щоденні мітинги, таск-трекер, Pull Requests, code review із senior-ментором і правки за фідбеком QA."
+        }
+      }
+    },
+    "projects": {
+      "links": {
+        "live": "Демо",
+        "code": "GitHub"
+      },
+      "foxSphere": {
+        "name": "FoxSphere Overlay",
+        "stack": "Nuxt 4, Vue 3, TypeScript, Pinia, Tailwind CSS v4, Socket.io, Prisma, SQLite",
+        "period": "2026",
+        "summary": "Real-time оверлей для Twitch-стрімів, чат-ігри та адмін-панель керування в OBS.",
+        "points": {
+          "realtime": "Реалізував типізовані події Socket.io між адмінкою на Nuxt 4, OBS-оверлеєм та окремим Twitch-ботом.",
+          "architecture": "Спростив початковий багатоконтейнерний монорепозиторій до легкої 2-процесної архітектури на SQLite + Prisma."
+        }
+      },
+      "portfolio": {
+        "name": "Портфоліо-сайт",
+        "stack": "Nuxt 4, Nuxt UI, TypeScript, Zod, Vitest, Resend, GSAP, Vercel",
+        "period": "2026",
+        "summary": "Двомовне (EN/UK) портфоліо розробника з Markdown-кейсами, гібридним рендерингом і SEO.",
+        "points": {
+          "validation": "Зробив наскрізну валідацію контактної форми через спільні Zod-схеми на клієнті й Nitro-сервері з rate limiting та відправкою через Resend.",
+          "quality": "Налаштував суворий TypeScript, ESLint, Prettier, GitHub Actions CI та 90%+ покриття тестами Vitest для спільної логіки."
+        }
+      },
+      "noteFlow": {
+        "name": "Note Flow",
+        "stack": "Vue 3, TypeScript, Pinia, Tailwind CSS v4, Chart.js, Vite",
+        "period": "2026",
+        "summary": "Offline-first SPA для нотаток із категоріями, архівом та графіками активності.",
+        "points": {
+          "state": "Розділив доменний стан на типізовані Pinia-стори з автоматичним збереженням між сесіями.",
+          "analytics": "Реалізував адаптивний dark/light інтерфейс і візуалізацію статистики через Chart.js."
+        }
+      }
+    },
+    "education": {
+      "beetroot": {
+        "school": "Beetroot Academy",
+        "program": "Курс Front-End розробки (сертифікат)",
+        "period": "Лютий – Травень 2019"
+      }
+    },
+    "languages": {
+      "ukrainian": "Українська — рідна",
+      "english": "Англійська — Pre-Intermediate (A2), читання технічної документації"
+    }
+  },
   "seo": {
+    "cv": {
+      "title": "CV — Сергій Шабала",
+      "description": "ATS-сумісне резюме Junior Frontend Developer (Vue 3, Nuxt 4, TypeScript) із можливістю перегляду та завантаження у PDF."
+    },
     "home": {
       "title": "Портфоліо Junior Frontend-розробника",
       "description": "Портфоліо Junior Frontend-розробника: кейси та проєкти на Vue 3, Nuxt 4, TypeScript і Tailwind CSS."

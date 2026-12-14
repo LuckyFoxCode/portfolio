@@ -41,6 +41,7 @@ Everyday note-taking apps are often either too barebones or overloaded with nest
 - **Client-side persistence vs. backend:** Choosing Pinia with `pinia-plugin-persistedstate` over a custom backend kept the app instant and deployable as a static site on GitHub Pages, with the trade-off of single-device storage.
 - **Typed domain state:** Separating notes, categories, archive, and UI preferences into dedicated Pinia stores with strict TypeScript types kept mutations predictable and prevented coupling between views.
 - **Quality gates in Vite:** Configured `vue-tsc`, ESLint, Oxlint, and Prettier so type and formatting issues surface before builds.
+- **Hand-coded foundation:** Written entirely by hand without AI code generation to sharpen core Vue 3 Composition API, Pinia, and strict TypeScript fundamentals.
 
 ::case-callout{title="Key trade-off" variant="tradeoff"}
 Chose **client-side Pinia persistence** (`pinia-plugin-persistedstate`) instead of a custom backend. That makes interactions instant and allows free static hosting on GitHub Pages, with the deliberate trade-off of single-device storage.

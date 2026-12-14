@@ -20,6 +20,7 @@ const items = computed<NavigationMenuItem[]>(() => {
       active: route.path === projectsPath || route.path.startsWith(`${projectsPath}/`),
     },
     { label: t('nav.about'), to: localePath('/about') },
+    { label: t('nav.cv'), to: localePath('/cv') },
     { label: t('nav.contact'), to: localePath('/contact') },
   ];
 });
@@ -29,7 +30,7 @@ const items = computed<NavigationMenuItem[]>(() => {
   <UHeader
     :to="localePath('/')"
     title="LuckyFoxCode"
-    class="glass-surface border-x-0 border-t-0"
+    class="glass-surface border-x-0 border-t-0 print:hidden"
   >
     <UNavigationMenu :items="items" />
 

@@ -46,6 +46,7 @@ Needed a fast, accessible, bilingual (EN/UK) portfolio designed specifically for
 - **Strict layer boundaries:** Separated code into `app/`, `content/`, `shared/`, and `server/`. Pure validation logic and types live in `shared/` with zero Nuxt/runtime coupling, making unit testing straightforward.
 - **Hybrid rendering on Vercel:** Configured `routeRules` to prerender static pages and localized routes at build time for instant loads, while keeping `/api/contact` and dynamic OG images running as Serverless functions.
 - **Test coverage & CI:** Enforced 90%+ Vitest coverage thresholds on `shared/` (currently 100%) alongside Prettier, ESLint, `nuxt typecheck`, and production build checks in GitHub Actions.
+- **Structured AI-assisted workflow:** Built with Antigravity under explicit project rules, layer boundaries, and reusable skills (`CLAUDE.md`, `AGENTS.md`, `.claude/rules/`), paired with manual code review of every change and automated TypeScript, lint, test, and CI gates.
 
 ::case-callout{title="Key trade-off" variant="tradeoff"}
 Chose **hybrid rendering** (`routeRules` prerendering for content pages + Serverless Nitro functions for `/api/contact` and dynamic OG images) over a purely static bundle. This adds a thin server layer on Vercel, but keeps Resend API keys strictly server-side and enables real-time rate limiting and honeypot filtering.

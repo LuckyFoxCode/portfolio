@@ -41,6 +41,7 @@ Running interactive coding streams on Twitch requires real-time overlays in OBS,
 - **Simplifying an over-engineered v1:** The first iteration used a multi-app monorepo with Docker, PostgreSQL, Express, and separate admin/API services. Maintaining that infrastructure solo slowed feature delivery, so the project was rebuilt around Nuxt 4 + one standalone bot process.
 - **SQLite vs. PostgreSQL:** Moving to SQLite (Prisma + libSQL) eliminated database container overhead and simplified backups while easily handling single-channel stream concurrency.
 - **Typed `Socket.io` events:** Sharing event payload contracts between the Nuxt app and the bot prevented silent mismatches when adding new stream interactions.
+- **AI-assisted iteration with Claude Code:** Used Claude Code to accelerate the Nuxt 4 rebuild while owning the architectural simplification, typed `Socket.io` contracts, manual code review, and live verification on Twitch streams.
 
 ::case-callout{title="Key trade-off" variant="tradeoff"}
 Replaced an over-engineered Docker + PostgreSQL + Express multi-service monorepo with **Nuxt 4 + SQLite (Prisma + libSQL) + one bot process**. Trading horizontal multi-tenant scaling for single-channel simplicity cut maintenance overhead dramatically and sped up shipping stream features.

@@ -130,7 +130,7 @@ onUnmounted(() => {
   <div
     v-if="isHoliday"
     aria-hidden="true"
-    class="pointer-events-none fixed inset-x-0 top-(--ui-header-height) z-30 overflow-hidden"
+    class="pointer-events-none fixed inset-x-0 top-(--ui-header-height) z-30 overflow-hidden print:hidden"
   >
     <svg
       :viewBox="`0 0 ${viewportWidth} 28`"

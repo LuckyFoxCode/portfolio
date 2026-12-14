@@ -55,6 +55,8 @@ const toolingStack = [
   'Webflow',
 ];
 
+const aiWorkflowStack = ['Claude Code', 'Antigravity', 'Agent Rules & Skills'];
+
 const timeline = computed(() => [
   {
     key: 'current',
@@ -279,6 +281,21 @@ const timeline = computed(() => [
               </span>
             </div>
           </div>
+
+          <div class="space-y-2">
+            <p class="font-mono text-xs text-muted">
+              {{ t('about.bento.stack.aiWorkflowLabel') }}
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span
+                v-for="item in aiWorkflowStack"
+                :key="item"
+                class="tech-pill"
+              >
+                {{ item }}
+              </span>
+            </div>
+          </div>
         </div>
 
         <!-- CTA (full row) -->
@@ -297,6 +314,14 @@ const timeline = computed(() => [
               icon="i-lucide-folder-git-2"
             >
               {{ t('about.bento.cta.projects') }}
+            </UButton>
+            <UButton
+              :to="localePath('/cv')"
+              color="neutral"
+              variant="outline"
+              icon="i-lucide-file-text"
+            >
+              {{ t('about.bento.cta.cv') }}
             </UButton>
             <UButton
               :to="localePath('/contact')"

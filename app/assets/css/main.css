@@ -67,6 +67,10 @@
     @apply inline-flex items-center rounded-md border border-zinc-200/90 bg-zinc-100/90 px-2.5 py-0.5 font-mono text-xs font-medium text-zinc-700 dark:border-white/10 dark:bg-zinc-800/90 dark:text-zinc-200;
   }
 
+  .cv-section-title {
+    @apply border-b border-zinc-200 pb-0.5 text-xs font-bold tracking-wider text-zinc-950 uppercase print:text-[9.5pt];
+  }
+
   .hero-dot-grid {
     background-image: radial-gradient(rgba(113, 113, 122, 0.25) 1px, transparent 1px);
     background-size: 24px 24px;
@@ -189,5 +193,58 @@ html.motion-ready [data-motion] {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 11mm 13mm;
+}
+
+@media print {
+  body > :not(#__nuxt) {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #__nuxt,
+  #__nuxt > div {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    isolation: auto !important;
+    background: #ffffff !important;
+    color: #18181b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cv-print-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .cv-print-container > * + * {
+    margin-top: 0 !important;
+  }
+
+  .page-transition-content {
+    view-transition-name: none !important;
+  }
+
+  .cv-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
   }
 }
