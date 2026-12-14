@@ -4,7 +4,7 @@ const localePath = useLocalePath();
 </script>
 
 <template>
-  <UFooter>
+  <UFooter class="print:hidden">
     <template #left>
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
         <p>© {{ new Date().getFullYear() }} {{ t('person.fullName') }} · LuckyFoxCode</p>

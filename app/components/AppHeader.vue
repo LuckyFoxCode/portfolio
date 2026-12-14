@@ -30,7 +30,7 @@ const items = computed<NavigationMenuItem[]>(() => {
   <UHeader
     :to="localePath('/')"
     title="LuckyFoxCode"
-    class="glass-surface border-x-0 border-t-0"
+    class="glass-surface border-x-0 border-t-0 print:hidden"
   >
     <UNavigationMenu :items="items" />
 

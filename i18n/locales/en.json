@@ -249,9 +249,8 @@
   "cv": {
     "toolbar": {
       "back": "Back to About",
-      "print": "Print / Save as PDF",
-      "downloadPdf": "Download PDF",
-      "atsHint": "1-page A4 · ATS-friendly layout"
+      "print": "Print",
+      "downloadPdf": "Download PDF"
     },
     "header": {
       "role": "Junior Frontend Developer (Vue / Nuxt / TypeScript)",
@@ -332,7 +331,7 @@
       "beetroot": {
         "school": "Beetroot Academy",
         "program": "Front-End Development Course (Certified)",
-        "period": "2020–2021"
+        "period": "Feb – May 2019"
       }
     },
     "languages": {
