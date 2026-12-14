@@ -2,7 +2,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/LuckyFoxCode/portfolio/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/LuckyFoxCode/portfolio/actions/workflows/ci.yml) ![Nuxt 4](https://img.shields.io/badge/Nuxt_4-00DC82?style=flat&logo=nuxt&logoColor=white) ![Vue 3](https://img.shields.io/badge/Vue_3-4FC08D?style=flat&logo=vuedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat&logo=tailwindcss&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-18181B?style=flat&logo=vercel&logoColor=white)
 
-Personal frontend developer portfolio built with Nuxt 4, TypeScript, and Nuxt UI — featuring localized engineering case studies, an About page, dark/light themes, dynamic Open Graph images, and a contact form backed by Nitro and Resend.
+Personal frontend developer portfolio built with Nuxt 4, TypeScript, and Nuxt UI — featuring localized engineering case studies, an About page, a bilingual ATS-friendly CV page with downloadable PDFs, dark/light themes, dynamic Open Graph images, and a contact form backed by Nitro and Resend.
 
 **Live:** [luckyfoxcode-portfolio.vercel.app](https://luckyfoxcode-portfolio.vercel.app)
 
@@ -24,7 +24,7 @@ Personal frontend developer portfolio built with Nuxt 4, TypeScript, and Nuxt UI
 app/            # Pages, layouts, components, composables, plugins, utils, assets
 content/        # Localized Markdown case studies (en/projects, uk/projects)
 i18n/locales/   # Translation dictionaries (en.json, uk.json)
-shared/         # Shared Zod schemas and types used by both client and server
+shared/         # Shared Zod schemas, types, and pure utilities used by client and server
 server/         # Nitro API routes (contact form handler)
 tests/          # Vitest unit tests
 docs/           # Design notes and development roadmap
